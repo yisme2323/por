@@ -706,6 +706,21 @@
           </button>
         </div>
 
+        <!-- 출력할 프로젝트 선택 체크리스트 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono font-bold text-stone-800 uppercase tracking-wider">출력할 프로젝트 선택</span>
+            <div class="flex items-center gap-2 text-[10.5px] font-mono">
+              <button type="button" onclick="toggleAllPrintProjects(true)" class="text-stone-700 hover:text-stone-950 underline cursor-pointer">전체 선택</button>
+              <span class="text-stone-300">|</span>
+              <button type="button" onclick="toggleAllPrintProjects(false)" class="text-stone-500 hover:text-stone-950 underline cursor-pointer">전체 해제</button>
+            </div>
+          </div>
+          <div id="portfolio-print-checklist" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+            <!-- JS 동적 렌더링 -->
+          </div>
+        </div>
+
         <!-- 예상 페이지 요약 -->
         <div id="portfolio-print-summary" class="bg-[#F6F0E6] border border-[#E6DAC8] px-3.5 py-2.5 text-[11px] text-[#3E342C] font-mono leading-relaxed">
           계산 중...
@@ -727,6 +742,7 @@
           </button>
           <button
             type="button"
+            id="portfolio-print-confirm-btn"
             onclick="confirmPortfolioPrint()"
             class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-stone-950 hover:bg-stone-800 transition-colors cursor-pointer"
           >
@@ -2352,494 +2368,7 @@
     let PORTFOLIO_META = JSON.parse(JSON.stringify(DEFAULT_PORTFOLIO_META));
     let LANDING_DATA = JSON.parse(JSON.stringify(DEFAULT_LANDING_DATA));
 
-    let PROJECTS = [
-  {
-    "id": "proj-01-bakery",
-    "number": "PROJECT 01",
-    "categoryTag": "상업 · 베이커리 카페",
-    "categoryName": "상업 · 베이커리 카페",
-    "title": "소규모 베이커리 카페",
-    "designer": "이해인",
-    "year": "작업시간: 1.5일",
-    "area": "66.12㎡ (20py)",
-    "location": "상업공간 · 베이커리 & 카페 기획",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI"
-    ],
-    "concept": "내추럴하면서도 따뜻한 분위기의 소규모 베이커리 카페 공간입니다. 고객이 편안하게 머물 수 있는 포근한 무드를 조성하는 동시에, 주방·카운터·서빙 동선을 간결하게 정리하여 효율적인 업무 환경을 구현하는 데 중점을 두었습니다.",
-    "features": [
-      "내추럴한 우드와 따뜻한 베이지 톤을 중심으로 아늑한 공간 무드 연출",
-      "베이커리 진열·주문·제조 동선을 최적화한 효율적인 업무 환경 계획",
-      "AutoCAD 1:40 평면도 및 천장도 작성으로 공간 치수와 조명 배치 정합성 확보"
-    ],
-    "materials": [
-      "Natural Oak Wood",
-      "Warm Beige Plaster",
-      "Soft Pendant LED",
-      "Epoxy Floor Finish"
-    ],
-    "renders": [
-      {
-        "id": "r1",
-        "title": "3D 공간 투시도 [임시 유사 이미지]",
-        "desc": "내추럴하고 따뜻한 우드·베이지 톤 분위기의 임시 유사 이미지입니다. 추후 본인 3D 렌더링 파일로 교체 예정입니다.",
-        "image": "assets/renders/residence_render_01.jpg",
-        "isCustom": false
-      },
-      {
-        "id": "r2",
-        "title": "소재 및 공간 무드 [임시 유사 이미지]",
-        "desc": "따뜻한 자연광과 우드·린넨 소재감을 참고한 임시 유사 이미지입니다.",
-        "image": "assets/renders/hero_collaboration.jpg",
-        "isCustom": false
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "1:40",
-        "desc": "소규모 베이커리 카페의 홀 좌석 배치와 주방·카운터 업무 동선을 효율적으로 정리한 2D CAD 평면도입니다.",
-        "image": "assets/cad_drawings/p1_floor.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "1:40",
-        "desc": "따뜻한 공간감을 형성하는 주조명 및 포인트 조명 배치를 계획한 천장도입니다.",
-        "image": "assets/cad_drawings/p1_ceiling.png",
-        "enabled": true,
-        "isCustom": true
-      }
-    ],
-    "isCustom": true
-  },
-  {
-    "id": "proj-02-apparel",
-    "number": "PROJECT 02",
-    "categoryTag": "상업 · 패션 & 의류매장",
-    "categoryName": "상업 · 패션 & 의류매장",
-    "title": "의류매장",
-    "designer": "이해인",
-    "year": "작업시간: 1.5일",
-    "area": "66.12㎡ (20py)",
-    "location": "상업공간 · 패션 리테일 기획",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI"
-    ],
-    "concept": "모호하고 신비한 감성 속에서 자연스럽게 드러나는 고급스러움을 담아낸 20평 규모의 의류매장입니다. 따뜻한 질감의 벽면과 부드러운 간접조명, 곡선형 디스플레이 오브제를 조화롭게 배치해 브랜드의 무드와 의류 실루엣이 돋보이도록 설계했습니다.",
-    "features": [
-      "모호하고 신비한 공간 무드와 절제된 고급스러움을 강조한 텍스처·조명 연출",
-      "입구-디스플레이 라인-행거 존-카운터-피팅룸으로 자연스럽게 이어지는 고객 동선",
-      "D5 Render 실시간 시각화 후 AI 리터칭을 결합해 마감재 질감과 빛 표현 극대화"
-    ],
-    "materials": [
-      "Textured Warm Plaster",
-      "Polished Marble Tile",
-      "Sculptural Linear LED",
-      "Black Metal Frame"
-    ],
-    "renders": [
-      {
-        "id": "r1",
-        "title": "입구 메인 투시도 (AI 보정)",
-        "desc": "매장 진입 시 모호하고 신비로운 고급 감성을 전달하는 중앙 오브제와 디스플레이 메인 투시도입니다.",
-        "image": "assets/web_renders/p2_01_entrance.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r2",
-        "title": "디스플레이 라인 뷰 (AI 보정)",
-        "desc": "제품의 실루엣과 질감을 돋보이게 하는 곡선형 디스플레이 라인과 간접 조명 연출입니다.",
-        "image": "assets/web_renders/p2_02_dpline.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r3",
-        "title": "카운터 & 리셉션 존 (AI 보정)",
-        "desc": "공간의 중심을 잡아주는 조형적 카운터와 부드러운 조도가 어우러진 리셉션 공간입니다.",
-        "image": "assets/web_renders/p2_03_counter.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r4",
-        "title": "의류 행거 존 (AI 보정)",
-        "desc": "절제된 프레임과 벽면 간접조명으로 의류 컬렉션에 시선이 집중되도록 계획한 행거 존입니다.",
-        "image": "assets/web_renders/p2_04_rack.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r5",
-        "title": "사이드 공간 뷰 (AI 보정)",
-        "desc": "벽면 텍스처와 바닥 반사광이 어우러져 깊이감을 자아내는 사이드 공간 투시도입니다.",
-        "image": "assets/web_renders/p2_05_side.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r6",
-        "title": "피팅룸 공간 뷰 (AI 보정)",
-        "desc": "고객이 프라이빗하고 아늑하게 의류를 시착할 수 있도록 배려한 피팅룸 공간입니다.",
-        "image": "assets/web_renders/p2_06_fitting.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r7",
-        "title": "입구 메인 투시도 (D5 Render 원본)",
-        "desc": "D5 Render 실시간 레이트레이싱으로 조명과 마감재 반사를 구현한 입구 원본 렌더링입니다.",
-        "image": "assets/web_renders/p2_d5_01_entrance.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r8",
-        "title": "디스플레이 라인 뷰 (D5 Render 원본)",
-        "desc": "D5 Render로 곡선형 디스플레이와 간접조명의 공간감을 검증한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p2_d5_02_dpline.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r9",
-        "title": "카운터 & 리셉션 존 (D5 Render 원본)",
-        "desc": "D5 Render로 카운터 매스와 조도 분포를 시뮬레이션한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p2_d5_03_counter.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r10",
-        "title": "의류 행거 존 (D5 Render 원본)",
-        "desc": "D5 Render로 행거 프레임과 벽면 간접조명 효과를 확인한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p2_d5_04_rack.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r11",
-        "title": "사이드 공간 뷰 (D5 Render 원본)",
-        "desc": "D5 Render로 마감재 질감과 공간 깊이감을 점검한 사이드 뷰 원본 렌더링입니다.",
-        "image": "assets/web_renders/p2_d5_05_side.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r12",
-        "title": "피팅룸 공간 뷰 (D5 Render 원본)",
-        "desc": "D5 Render로 피팅룸의 아늑한 조도와 동선을 시뮬레이션한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p2_d5_06_fitting.jpg",
-        "isCustom": true
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "1:40",
-        "desc": "20평 의류매장의 진입부, 디스플레이 존, 행거 라인, 카운터 및 피팅룸 동선을 계획한 2D CAD 평면도입니다.",
-        "image": "assets/cad_drawings/p2_floor.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "1:40",
-        "desc": "신비롭고 고급스러운 공간 무드를 형성하는 스포트라이트, 펜던트 및 간접 조명 배치 천장도입니다.",
-        "image": "assets/cad_drawings/p2_ceiling.png",
-        "enabled": true,
-        "isCustom": true
-      }
-    ],
-    "isCustom": true
-  },
-  {
-    "id": "proj-03-cosmetic-popup",
-    "number": "PROJECT 03",
-    "categoryTag": "상업 · 뷰티 팝업스토어",
-    "categoryName": "상업 · 뷰티 팝업스토어",
-    "title": "화장품 팝업스토어",
-    "designer": "이해인",
-    "year": "작업시간: 5일",
-    "area": "330.58㎡ (100py)",
-    "location": "상업공간 · 1020 타깃 뷰티 팝업",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI"
-    ],
-    "concept": "10대와 20대를 겨냥한 경쾌하고 밝은 에너지, 마치 파티에 초대된 듯한 설렘을 담아낸 100평 규모의 화장품 팝업스토어입니다. 입구부터 쉐어존, 케어존, 색조존, 파우더룸, 휴식·라이브 방송 존, 셀프 계산대까지 체험 중심의 다채로운 동선을 구성했습니다.",
-    "features": [
-      "1020 세대의 감각에 맞춘 비비드 컬러와 파티 무드의 포토제닉 공간 연출",
-      "입구-쉐어존-케어존-색조존-파우더룸-휴식·라방존-셀프계산대까지 입체적 조닝",
-      "평면도·천장도·입면도·천장상세도·가구상세도 등 7종 실시도면 세트 완비"
-    ],
-    "materials": [
-      "Vivid Matte Lacquer",
-      "Pastel Epoxy Floor",
-      "Glowing Orb Pendant",
-      "Curved Acrylic Display"
-    ],
-    "renders": [
-      {
-        "id": "r1",
-        "title": "메인 입구 투시도 (AI 보정)",
-        "desc": "파티에 초대된 듯한 밝고 경쾌한 에너지를 한눈에 보여주는 팝업스토어 메인 입구 투시도입니다.",
-        "image": "assets/web_renders/p3_01_entrance.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r2",
-        "title": "입구 서브 앵글 (AI 보정)",
-        "desc": "입구 아치와 컬러 존의 리듬감을 강조한 서브 앵글 투시도입니다.",
-        "image": "assets/web_renders/p3_02_entrance2.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r3",
-        "title": "쉐어존 투시도 1 (AI 보정)",
-        "desc": "방문객이 자유롭게 브랜드를 경험하고 SNS 인증샷을 남길 수 있는 쉐어존 공간입니다.",
-        "image": "assets/web_renders/p3_03_share.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r4",
-        "title": "쉐어존 투시도 2 (AI 보정)",
-        "desc": "다각도에서 체험 동선과 컬러 대비를 확인하는 쉐어존 뷰입니다.",
-        "image": "assets/web_renders/p3_04_share2.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r5",
-        "title": "케어존 투시도 (AI 보정)",
-        "desc": "스킨케어 제품을 직접 테스트하며 머무를 수 있도록 계획한 케어존입니다.",
-        "image": "assets/web_renders/p3_05_care.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r6",
-        "title": "파우더룸 투시도 (AI 보정)",
-        "desc": "1020 타깃이 즐겁게 메이크업을 체험하고 촬영할 수 있는 화사한 파우더룸 공간입니다.",
-        "image": "assets/web_renders/p3_06_powder.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r7",
-        "title": "휴식 & 라이브방송 존 (AI 보정)",
-        "desc": "관람 중 편안히 쉬거나 라이브 커머스·콘텐츠 촬영을 진행할 수 있는 복합 라운지 존입니다.",
-        "image": "assets/web_renders/p3_07_lounge.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r8",
-        "title": "색조존 투시도 (D5 Render)",
-        "desc": "다채로운 색조 화장품의 컬러가 돋보이도록 조도를 계획한 색조존 D5 렌더링입니다.",
-        "image": "assets/web_renders/p3_08_colorzone.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r9",
-        "title": "셀프 계산대 존 (D5 Render)",
-        "desc": "방문객이 빠르고 편리하게 결제할 수 있도록 동선을 정리한 셀프 계산대 D5 렌더링입니다.",
-        "image": "assets/web_renders/p3_09_selfcheckout.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r10",
-        "title": "메인 입구 투시도 (D5 Render 원본)",
-        "desc": "D5 Render로 팝업스토어 입구 컬러감과 조명 배치를 구현한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p3_d5_01_entrance.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r11",
-        "title": "입구 서브 앵글 (D5 Render 원본)",
-        "desc": "D5 Render로 입구 서브 동선과 사인물 시인성을 확인한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p3_d5_02_entrance2.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r12",
-        "title": "쉐어존 투시도 (D5 Render 원본)",
-        "desc": "D5 Render로 쉐어존의 공간 구성과 컬러 대비를 시뮬레이션한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p3_d5_03_share.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r13",
-        "title": "케어존 투시도 (D5 Render 원본)",
-        "desc": "D5 Render로 케어존 집기 배치와 조도를 검증한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p3_d5_04_care.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r14",
-        "title": "파우더룸 뷰 1 (D5 Render 원본)",
-        "desc": "D5 Render로 파우더룸의 밝고 화사한 조명 연출을 확인한 원본 렌더링 1입니다.",
-        "image": "assets/web_renders/p3_d5_05_powder1.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r15",
-        "title": "파우더룸 뷰 2 (D5 Render 원본)",
-        "desc": "D5 Render로 파우더룸의 디테일과 마감재 반사를 검증한 원본 렌더링 2입니다.",
-        "image": "assets/web_renders/p3_d5_06_powder2.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r16",
-        "title": "파우더룸 4K 뷰 (D5 Render 원본)",
-        "desc": "D5 Render 고해상도로 파우더룸 전체 분위기를 담아낸 원본 렌더링입니다.",
-        "image": "assets/web_renders/p3_d5_07_powder4k.jpg",
-        "isCustom": true
-      },
-      {
-        "id": "r17",
-        "title": "휴식 & 라이브방송 존 (D5 Render 원본)",
-        "desc": "D5 Render로 휴식·라이브방송 복합 라운지의 동선과 조명을 확인한 원본 렌더링입니다.",
-        "image": "assets/web_renders/p3_d5_08_lounge.jpg",
-        "isCustom": true
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "1:50",
-        "desc": "100평 규모의 화장품 팝업스토어 전체 조닝과 체험 순환 동선을 계획한 2D CAD 평면도입니다.",
-        "image": "assets/cad_drawings/p3_floor.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "ceiling",
-        "key": "ceiling",
-        "title": "02. 천장도 (Reflected Ceiling Plan)",
-        "scale": "1:50",
-        "desc": "파티 무드의 원형 조명, 펜던트 및 존별 조도 계획을 담은 천장도입니다.",
-        "image": "assets/cad_drawings/p3_ceiling.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "elevation",
-        "key": "elevation",
-        "title": "03. 입면도 (Interior Elevation)",
-        "scale": "1:50",
-        "desc": "주요 벽면 아치 디스플레이와 그래픽 사인물 높이를 검증한 실내 입면도입니다.",
-        "image": "assets/cad_drawings/p3_elevation.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "detail",
-        "key": "detail",
-        "title": "04. 천장 상세도 1 (Ceiling Detail 1)",
-        "scale": "DETAIL",
-        "desc": "천장 조형 구조물과 조명 매립 상세를 표현한 천장 상세도 1입니다.",
-        "image": "assets/cad_drawings/p3_ceiling_detail_1.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "detail2",
-        "key": "detail",
-        "title": "05. 천장 상세도 2 (Ceiling Detail 2)",
-        "scale": "DETAIL",
-        "desc": "서브 구간 천장 마감과 조명 결구를 정리한 천장 상세도 2입니다.",
-        "image": "assets/cad_drawings/p3_ceiling_detail_2.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "furniture1",
-        "key": "detail",
-        "title": "06. 가구 상세도 1 (Furniture Detail 1)",
-        "scale": "DETAIL",
-        "desc": "화장품 진열을 위한 맞춤형 곡선 디스플레이 집기 상세도 1입니다.",
-        "image": "assets/cad_drawings/p3_furniture_1.png",
-        "enabled": true,
-        "isCustom": true
-      },
-      {
-        "id": "furniture2",
-        "key": "detail",
-        "title": "07. 가구 상세도 2 (Furniture Detail 2)",
-        "scale": "DETAIL",
-        "desc": "체험 존과 수납 기능을 결합한 맞춤 가구 상세도 2입니다.",
-        "image": "assets/cad_drawings/p3_furniture_2.png",
-        "enabled": true,
-        "isCustom": true
-      }
-    ],
-    "isCustom": true
-  },
-  {
-    "id": "proj-04-fan-popup",
-    "number": "PROJECT 04",
-    "categoryTag": "상업 · K-컬처 팝업스토어",
-    "categoryName": "상업 · K-컬처 팝업스토어",
-    "title": "부채 팝업스토어",
-    "designer": "이해인",
-    "year": "작업시간: 5일",
-    "area": "264.46㎡ (80py)",
-    "location": "상업공간 · 인사동·북촌 감성 K-전통 팝업",
-    "tools": [
-      "AutoCAD",
-      "SketchUp",
-      "D5 Render",
-      "AI"
-    ],
-    "concept": "인사동과 북촌의 정취를 현대적으로 재해석한 80평 규모의 부채 팝업스토어입니다. K팝 시대를 맞아 한국을 찾는 외국인 방문객과 젠지(Gen Z) 세대에게 한국 고유의 미감과 전통 부채의 아름다움을 세련되고 인상 깊게 전달하고자 기획했습니다.",
-    "features": [
-      "인사동·북촌의 전통 한옥 정취를 현대적 팝업 언어로 재해석한 K-컬처 공간",
-      "외국인 관광객과 젠지 세대가 한국의 미와 부채를 자연스럽게 경험하는 전시·체험 동선",
-      "80평 규모의 공간 조닝을 반영한 AutoCAD 평면도 설계 완성"
-    ],
-    "materials": [
-      "Korean Pine Wood",
-      "Translucent Hanji Light",
-      "Natural Granite Stone",
-      "Warm Accent Spot LED"
-    ],
-    "renders": [
-      {
-        "id": "r1",
-        "title": "3D 전시 공간 무드 [임시 유사 이미지]",
-        "desc": "한국적 여백의 미와 차분한 오브제 전시 감성을 참고한 임시 유사 이미지입니다. 추후 본인 3D 렌더링 파일로 교체 예정입니다.",
-        "image": "assets/renders/furniture_render_01.jpg",
-        "isCustom": false
-      },
-      {
-        "id": "r2",
-        "title": "오브제 디스플레이 무드 [임시 유사 이미지]",
-        "desc": "전통 오브제와 자연 소재감을 참고한 임시 유사 이미지입니다.",
-        "image": "assets/renders/furniture_render_02.jpg",
-        "isCustom": false
-      }
-    ],
-    "drawings": [
-      {
-        "id": "floor",
-        "key": "floor",
-        "title": "01. 평면도 (Floor Plan)",
-        "scale": "1:50",
-        "desc": "인사동·북촌 감성의 80평 부채 팝업스토어 전시 및 체험 동선을 계획한 2D CAD 평면도입니다.",
-        "image": "assets/cad_drawings/p4_floor.png",
-        "enabled": true,
-        "isCustom": true
-      }
-    ],
-    "isCustom": true
-  }
+    let PROJECTS = [{"id":"proj-01-bakery","number":"PROJECT 01","categoryTag":"상업 · 베이커리 카페","categoryName":"상업 · 베이커리 카페","title":"소규모 베이커리 카페","designer":"이해인","year":"작업시간: 1.5일","area":"66.12㎡ (20py)","location":"상업공간 · 베이커리 \u0026 카페 기획","tools":["AutoCAD","SketchUp","D5 Render","AI"],"concept":"내추럴하면서도 따뜻한 분위기의 소규모 베이커리 카페 공간입니다. 고객이 편안하게 머물 수 있는 포근한 무드를 조성하는 동시에, 주방·카운터·서빙 동선을 간결하게 정리하여 효율적인 업무 환경을 구현하는 데 중점을 두었습니다.","features":["내추럴한 우드와 따뜻한 베이지 톤을 중심으로 아늑한 공간 무드 연출","베이커리 진열·주문·제조 동선을 최적화한 효율적인 업무 환경 계획","AutoCAD 1:40 평면도 및 천장도 작성으로 공간 치수와 조명 배치 정합성 확보"],"materials":["Natural Oak Wood","Warm Beige Plaster","Soft Pendant LED","Epoxy Floor Finish"],"renders":[{"id":"r1","title":"3D 공간 투시도 [임시 유사 이미지]","desc":"내추럴하고 따뜻한 우드·베이지 톤 분위기의 임시 유사 이미지입니다. 추후 본인 3D 렌더링 파일로 교체 예정입니다.","image":"assets/renders/residence_render_01.jpg","isCustom":false},{"id":"r2","title":"소재 및 공간 무드 [임시 유사 이미지]","desc":"따뜻한 자연광과 우드·린넨 소재감을 참고한 임시 유사 이미지입니다.","image":"assets/renders/hero_collaboration.jpg","isCustom":false}],"drawings":[{"id":"floor","key":"floor","title":"01. 평면도 (Floor Plan)","scale":"1:40","desc":"소규모 베이커리 카페의 홀 좌석 배치와 주방·카운터 업무 동선을 효율적으로 정리한 2D CAD 평면도입니다.","image":"assets/cad_drawings/p1_floor.png","enabled":true,"isCustom":true},{"id":"ceiling","key":"ceiling","title":"02. 천장도 (Reflected Ceiling Plan)","scale":"1:40","desc":"따뜻한 공간감을 형성하는 주조명 및 포인트 조명 배치를 계획한 천장도입니다.","image":"assets/cad_drawings/p1_ceiling.png","enabled":true,"isCustom":true}],"isCustom":true},{"id":"proj-02-apparel","number":"PROJECT 02","categoryTag":"상업 · 패션 \u0026 의류매장","categoryName":"상업 · 패션 \u0026 의류매장","title":"의류매장","designer":"이해인","year":"작업시간: 1.5일","area":"66.12㎡ (20py)","location":"상업공간 · 패션 리테일 기획","tools":["AutoCAD","SketchUp","D5 Render","AI"],"concept":"모호하고 신비한 감성 속에서 자연스럽게 드러나는 고급스러움을 담아낸 20평 규모의 의류매장입니다. 따뜻한 질감의 벽면과 부드러운 간접조명, 곡선형 디스플레이 오브제를 조화롭게 배치해 브랜드의 무드와 의류 실루엣이 돋보이도록 설계했습니다.","features":["모호하고 신비한 공간 무드와 절제된 고급스러움을 강조한 텍스처·조명 연출","입구-디스플레이 라인-행거 존-카운터-피팅룸으로 자연스럽게 이어지는 고객 동선","D5 Render 실시간 시각화 후 AI 리터칭을 결합해 마감재 질감과 빛 표현 극대화"],"materials":["Textured Warm Plaster","Polished Marble Tile","Sculptural Linear LED","Black Metal Frame"],"renders":[{"id":"r1","title":"입구 메인 투시도 (AI 보정)","desc":"매장 진입 시 모호하고 신비로운 고급 감성을 전달하는 중앙 오브제와 디스플레이 메인 투시도입니다.","image":"assets/web_renders/p2_01_entrance.jpg","isCustom":true},{"id":"r2","title":"디스플레이 라인 뷰 (AI 보정)","desc":"제품의 실루엣과 질감을 돋보이게 하는 곡선형 디스플레이 라인과 간접 조명 연출입니다.","image":"assets/web_renders/p2_02_dpline.jpg","isCustom":true},{"id":"r3","title":"카운터 \u0026 리셉션 존 (AI 보정)","desc":"공간의 중심을 잡아주는 조형적 카운터와 부드러운 조도가 어우러진 리셉션 공간입니다.","image":"assets/web_renders/p2_03_counter.jpg","isCustom":true},{"id":"r4","title":"의류 행거 존 (AI 보정)","desc":"절제된 프레임과 벽면 간접조명으로 의류 컬렉션에 시선이 집중되도록 계획한 행거 존입니다.","image":"assets/web_renders/p2_04_rack.jpg","isCustom":true},{"id":"r5","title":"사이드 공간 뷰 (AI 보정)","desc":"벽면 텍스처와 바닥 반사광이 어우러져 깊이감을 자아내는 사이드 공간 투시도입니다.","image":"assets/web_renders/p2_05_side.jpg","isCustom":true},{"id":"r6","title":"피팅룸 공간 뷰 (AI 보정)","desc":"고객이 프라이빗하고 아늑하게 의류를 시착할 수 있도록 배려한 피팅룸 공간입니다.","image":"assets/web_renders/p2_06_fitting.jpg","isCustom":true},{"id":"r7","title":"입구 메인 투시도 (D5 Render 원본)","desc":"D5 Render 실시간 레이트레이싱으로 조명과 마감재 반사를 구현한 입구 원본 렌더링입니다.","image":"assets/web_renders/p2_d5_01_entrance.jpg","isCustom":true},{"id":"r8","title":"디스플레이 라인 뷰 (D5 Render 원본)","desc":"D5 Render로 곡선형 디스플레이와 간접조명의 공간감을 검증한 원본 렌더링입니다.","image":"assets/web_renders/p2_d5_02_dpline.jpg","isCustom":true},{"id":"r9","title":"카운터 \u0026 리셉션 존 (D5 Render 원본)","desc":"D5 Render로 카운터 매스와 조도 분포를 시뮬레이션한 원본 렌더링입니다.","image":"assets/web_renders/p2_d5_03_counter.jpg","isCustom":true},{"id":"r10","title":"의류 행거 존 (D5 Render 원본)","desc":"D5 Render로 행거 프레임과 벽면 간접조명 효과를 확인한 원본 렌더링입니다.","image":"assets/web_renders/p2_d5_04_rack.jpg","isCustom":true},{"id":"r11","title":"사이드 공간 뷰 (D5 Render 원본)","desc":"D5 Render로 마감재 질감과 공간 깊이감을 점검한 사이드 뷰 원본 렌더링입니다.","image":"assets/web_renders/p2_d5_05_side.jpg","isCustom":true},{"id":"r12","title":"피팅룸 공간 뷰 (D5 Render 원본)","desc":"D5 Render로 피팅룸의 아늑한 조도와 동선을 시뮬레이션한 원본 렌더링입니다.","image":"assets/web_renders/p2_d5_06_fitting.jpg","isCustom":true}],"drawings":[{"id":"floor","key":"floor","title":"01. 평면도 (Floor Plan)","scale":"1:40","desc":"20평 의류매장의 진입부, 디스플레이 존, 행거 라인, 카운터 및 피팅룸 동선을 계획한 2D CAD 평면도입니다.","image":"assets/cad_drawings/p2_floor.png","enabled":true,"isCustom":true},{"id":"ceiling","key":"ceiling","title":"02. 천장도 (Reflected Ceiling Plan)","scale":"1:40","desc":"신비롭고 고급스러운 공간 무드를 형성하는 스포트라이트, 펜던트 및 간접 조명 배치 천장도입니다.","image":"assets/cad_drawings/p2_ceiling.png","enabled":true,"isCustom":true}],"isCustom":true},{"id":"proj-03-cosmetic-popup","number":"PROJECT 03","categoryTag":"상업 · 뷰티 팝업스토어","categoryName":"상업 · 뷰티 팝업스토어","title":"화장품 팝업스토어","designer":"이해인","year":"작업시간: 5일","area":"330.58㎡ (100py)","location":"상업공간 · 1020 타깃 뷰티 팝업","tools":["AutoCAD","SketchUp","D5 Render","AI"],"concept":"10대와 20대를 겨냥한 경쾌하고 밝은 에너지, 마치 파티에 초대된 듯한 설렘을 담아낸 100평 규모의 화장품 팝업스토어입니다. 입구부터 쉐어존, 케어존, 색조존, 파우더룸, 휴식·라이브 방송 존, 셀프 계산대까지 체험 중심의 다채로운 동선을 구성했습니다.","features":["1020 세대의 감각에 맞춘 비비드 컬러와 파티 무드의 포토제닉 공간 연출","입구-쉐어존-케어존-색조존-파우더룸-휴식·라방존-셀프계산대까지 입체적 조닝","평면도·천장도·입면도·천장상세도·가구상세도 등 7종 실시도면 세트 완비"],"materials":["Vivid Matte Lacquer","Pastel Epoxy Floor","Glowing Orb Pendant","Curved Acrylic Display"],"renders":[{"id":"r1","title":"메인 입구 투시도 (AI 보정)","desc":"파티에 초대된 듯한 밝고 경쾌한 에너지를 한눈에 보여주는 팝업스토어 메인 입구 투시도입니다.","image":"assets/web_renders/p3_01_entrance.jpg","isCustom":true},{"id":"r2","title":"입구 서브 앵글 (AI 보정)","desc":"입구 아치와 컬러 존의 리듬감을 강조한 서브 앵글 투시도입니다.","image":"assets/web_renders/p3_02_entrance2.jpg","isCustom":true},{"id":"r3","title":"쉐어존 투시도 1 (AI 보정)","desc":"방문객이 자유롭게 브랜드를 경험하고 SNS 인증샷을 남길 수 있는 쉐어존 공간입니다.","image":"assets/web_renders/p3_03_share.jpg","isCustom":true},{"id":"r4","title":"쉐어존 투시도 2 (AI 보정)","desc":"다각도에서 체험 동선과 컬러 대비를 확인하는 쉐어존 뷰입니다.","image":"assets/web_renders/p3_04_share2.jpg","isCustom":true},{"id":"r5","title":"케어존 투시도 (AI 보정)","desc":"스킨케어 제품을 직접 테스트하며 머무를 수 있도록 계획한 케어존입니다.","image":"assets/web_renders/p3_05_care.jpg","isCustom":true},{"id":"r6","title":"파우더룸 투시도 (AI 보정)","desc":"1020 타깃이 즐겁게 메이크업을 체험하고 촬영할 수 있는 화사한 파우더룸 공간입니다.","image":"assets/web_renders/p3_06_powder.jpg","isCustom":true},{"id":"r7","title":"휴식 \u0026 라이브방송 존 (AI 보정)","desc":"관람 중 편안히 쉬거나 라이브 커머스·콘텐츠 촬영을 진행할 수 있는 복합 라운지 존입니다.","image":"assets/web_renders/p3_07_lounge.jpg","isCustom":true},{"id":"r8","title":"색조존 투시도 (D5 Render)","desc":"다채로운 색조 화장품의 컬러가 돋보이도록 조도를 계획한 색조존 D5 렌더링입니다.","image":"assets/web_renders/p3_08_colorzone.jpg","isCustom":true},{"id":"r9","title":"셀프 계산대 존 (D5 Render)","desc":"방문객이 빠르고 편리하게 결제할 수 있도록 동선을 정리한 셀프 계산대 D5 렌더링입니다.","image":"assets/web_renders/p3_09_selfcheckout.jpg","isCustom":true},{"id":"r10","title":"메인 입구 투시도 (D5 Render 원본)","desc":"D5 Render로 팝업스토어 입구 컬러감과 조명 배치를 구현한 원본 렌더링입니다.","image":"assets/web_renders/p3_d5_01_entrance.jpg","isCustom":true},{"id":"r11","title":"입구 서브 앵글 (D5 Render 원본)","desc":"D5 Render로 입구 서브 동선과 사인물 시인성을 확인한 원본 렌더링입니다.","image":"assets/web_renders/p3_d5_02_entrance2.jpg","isCustom":true},{"id":"r12","title":"쉐어존 투시도 (D5 Render 원본)","desc":"D5 Render로 쉐어존의 공간 구성과 컬러 대비를 시뮬레이션한 원본 렌더링입니다.","image":"assets/web_renders/p3_d5_03_share.jpg","isCustom":true},{"id":"r13","title":"케어존 투시도 (D5 Render 원본)","desc":"D5 Render로 케어존 집기 배치와 조도를 검증한 원본 렌더링입니다.","image":"assets/web_renders/p3_d5_04_care.jpg","isCustom":true},{"id":"r14","title":"파우더룸 뷰 1 (D5 Render 원본)","desc":"D5 Render로 파우더룸의 밝고 화사한 조명 연출을 확인한 원본 렌더링 1입니다.","image":"assets/web_renders/p3_d5_05_powder1.jpg","isCustom":true},{"id":"r15","title":"파우더룸 뷰 2 (D5 Render 원본)","desc":"D5 Render로 파우더룸의 디테일과 마감재 반사를 검증한 원본 렌더링 2입니다.","image":"assets/web_renders/p3_d5_06_powder2.jpg","isCustom":true},{"id":"r16","title":"파우더룸 4K 뷰 (D5 Render 원본)","desc":"D5 Render 고해상도로 파우더룸 전체 분위기를 담아낸 원본 렌더링입니다.","image":"assets/web_renders/p3_d5_07_powder4k.jpg","isCustom":true},{"id":"r17","title":"휴식 \u0026 라이브방송 존 (D5 Render 원본)","desc":"D5 Render로 휴식·라이브방송 복합 라운지의 동선과 조명을 확인한 원본 렌더링입니다.","image":"assets/web_renders/p3_d5_08_lounge.jpg","isCustom":true}],"drawings":[{"id":"floor","key":"floor","title":"01. 평면도 (Floor Plan)","scale":"1:50","desc":"100평 규모의 화장품 팝업스토어 전체 조닝과 체험 순환 동선을 계획한 2D CAD 평면도입니다.","image":"assets/cad_drawings/p3_floor.png","enabled":true,"isCustom":true},{"id":"ceiling","key":"ceiling","title":"02. 천장도 (Reflected Ceiling Plan)","scale":"1:50","desc":"파티 무드의 원형 조명, 펜던트 및 존별 조도 계획을 담은 천장도입니다.","image":"assets/cad_drawings/p3_ceiling.png","enabled":true,"isCustom":true},{"id":"elevation","key":"elevation","title":"03. 입면도 (Interior Elevation)","scale":"1:50","desc":"주요 벽면 아치 디스플레이와 그래픽 사인물 높이를 검증한 실내 입면도입니다.","image":"assets/cad_drawings/p3_elevation.png","enabled":true,"isCustom":true},{"id":"detail","key":"detail","title":"04. 천장 상세도 1 (Ceiling Detail 1)","scale":"DETAIL","desc":"천장 조형 구조물과 조명 매립 상세를 표현한 천장 상세도 1입니다.","image":"assets/cad_drawings/p3_ceiling_detail_1.png","enabled":true,"isCustom":true},{"id":"detail2","key":"detail","title":"05. 천장 상세도 2 (Ceiling Detail 2)","scale":"DETAIL","desc":"서브 구간 천장 마감과 조명 결구를 정리한 천장 상세도 2입니다.","image":"assets/cad_drawings/p3_ceiling_detail_2.png","enabled":true,"isCustom":true},{"id":"furniture1","key":"detail","title":"06. 가구 상세도 1 (Furniture Detail 1)","scale":"DETAIL","desc":"화장품 진열을 위한 맞춤형 곡선 디스플레이 집기 상세도 1입니다.","image":"assets/cad_drawings/p3_furniture_1.png","enabled":true,"isCustom":true},{"id":"furniture2","key":"detail","title":"07. 가구 상세도 2 (Furniture Detail 2)","scale":"DETAIL","desc":"체험 존과 수납 기능을 결합한 맞춤 가구 상세도 2입니다.","image":"assets/cad_drawings/p3_furniture_2.png","enabled":true,"isCustom":true}],"isCustom":true},{"id":"proj-04-fan-popup","number":"PROJECT 04","categoryTag":"상업 · K-컬처 팝업스토어","categoryName":"상업 · K-컬처 팝업스토어","title":"부채 팝업스토어","designer":"이해인","year":"작업시간: 5일","area":"264.46㎡ (80py)","location":"상업공간 · 인사동·북촌 감성 K-전통 팝업","tools":["AutoCAD","SketchUp","D5 Render","AI"],"concept":"인사동과 북촌의 정취를 현대적으로 재해석한 80평 규모의 부채 팝업스토어입니다. K팝 시대를 맞아 한국을 찾는 외국인 방문객과 젠지(Gen Z) 세대에게 한국 고유의 미감과 전통 부채의 아름다움을 세련되고 인상 깊게 전달하고자 기획했습니다.","features":["인사동·북촌의 전통 한옥 정취를 현대적 팝업 언어로 재해석한 K-컬처 공간","정자 체험존·매화존·소나무존·부채 오브제존·굿즈 판매존까지 입체적 전시 동선 구현","AI 보정 18컷 · D5 Render 원본 27컷 · AutoCAD 평면도까지 전 공정 시각화 완성"],"materials":["Korean Pine Wood","Translucent Hanji Light","Natural Granite Stone","Warm Accent Spot LED"],"renders":[{"id":"p4_ai_1","renderGroup":"ai","title":"부채 팝업스토어 메인 투시도 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_01.jpg","isCustom":true},{"id":"p4_ai_2","renderGroup":"ai","title":"공간 무드 투시도 #2 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_02.jpg","isCustom":true},{"id":"p4_ai_3","renderGroup":"ai","title":"공간 무드 투시도 #3 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_03.jpg","isCustom":true},{"id":"p4_ai_4","renderGroup":"ai","title":"공간 무드 투시도 #4 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_04.jpg","isCustom":true},{"id":"p4_ai_5","renderGroup":"ai","title":"공간 무드 투시도 #5 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_05.jpg","isCustom":true},{"id":"p4_ai_6","renderGroup":"ai","title":"공간 무드 투시도 #6 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_06.jpg","isCustom":true},{"id":"p4_ai_7","renderGroup":"ai","title":"공간 무드 투시도 #7 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_07.jpg","isCustom":true},{"id":"p4_ai_8","renderGroup":"ai","title":"공간 무드 투시도 #8 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_08.jpg","isCustom":true},{"id":"p4_ai_9","renderGroup":"ai","title":"공간 무드 투시도 #9 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_09.jpg","isCustom":true},{"id":"p4_ai_10","renderGroup":"ai","title":"공간 무드 투시도 #10 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_10.jpg","isCustom":true},{"id":"p4_ai_11","renderGroup":"ai","title":"공간 무드 투시도 #11 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_11.jpg","isCustom":true},{"id":"p4_ai_12","renderGroup":"ai","title":"공간 무드 투시도 #12 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_12.jpg","isCustom":true},{"id":"p4_ai_13","renderGroup":"ai","title":"공간 무드 투시도 #13 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_13.jpg","isCustom":true},{"id":"p4_ai_14","renderGroup":"ai","title":"공간 무드 투시도 #14 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_14.jpg","isCustom":true},{"id":"p4_ai_15","renderGroup":"ai","title":"공간 무드 투시도 #15 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_15.jpg","isCustom":true},{"id":"p4_ai_16","renderGroup":"ai","title":"공간 무드 투시도 #16 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_16.jpg","isCustom":true},{"id":"p4_ai_17","renderGroup":"ai","title":"공간 무드 투시도 #17 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_17.jpg","isCustom":true},{"id":"p4_ai_18","renderGroup":"ai","title":"공간 무드 투시도 #18 (AI 보정)","desc":"D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.","image":"assets/web_renders/p4_ai_18.jpg","isCustom":true},{"id":"p4_d5_1","renderGroup":"d5","title":"전체 공간 투시도 (D5 Render 원본)","desc":"80평 규모 부채 팝업스토어의 전체 조닝과 전통 한옥 정자·전시 동선을 한눈에 담은 D5 Render 원본입니다.","image":"assets/web_renders/p4_d5_01_overview.jpg","isCustom":true},{"id":"p4_d5_2","renderGroup":"d5","title":"입구 메인 파사드 1 (D5 Render 원본)","desc":"인사동·북촌 정취를 현대적으로 재해석한 팝업스토어 입구 파사드 투시도입니다.","image":"assets/web_renders/p4_d5_02_entrance_1.jpg","isCustom":true},{"id":"p4_d5_3","renderGroup":"d5","title":"입구 메인 파사드 2 (D5 Render 원본)","desc":"입구 동선과 외부 시선 유도를 강조한 D5 Render 원본 컷입니다.","image":"assets/web_renders/p4_d5_03_entrance_2.jpg","isCustom":true},{"id":"p4_d5_4","renderGroup":"d5","title":"입구 진입부 시점 (D5 Render 원본)","desc":"입구에서 내부 전시 공간으로 이어지는 진입부 공간감을 보여줍니다.","image":"assets/web_renders/p4_d5_04_entrance_3.jpg","isCustom":true},{"id":"p4_d5_5","renderGroup":"d5","title":"로비 주간 무드 (D5 Render 원본)","desc":"자연광이 스며드는 차분한 한지·목재 톤의 주간 로비 연출입니다.","image":"assets/web_renders/p4_d5_05_lobby_day.jpg","isCustom":true},{"id":"p4_d5_6","renderGroup":"d5","title":"로비 야간 무드 (D5 Render 원본)","desc":"따뜻한 간접 조명과 한지등이 어우러진 야간 로비 무드입니다.","image":"assets/web_renders/p4_d5_06_lobby_night.jpg","isCustom":true},{"id":"p4_d5_7","renderGroup":"d5","title":"매화존 전시 공간 (D5 Render 원본)","desc":"한국적 매화 모티프와 전통 부채 오브제를 결합한 테마 전시존입니다.","image":"assets/web_renders/p4_d5_07_plum_zone.jpg","isCustom":true},{"id":"p4_d5_8","renderGroup":"d5","title":"소나무존 전시 공간 (D5 Render 원본)","desc":"소나무의 절제된 조형미와 목재 질감을 살린 전시 구역입니다.","image":"assets/web_renders/p4_d5_08_pine_zone.jpg","isCustom":true},{"id":"p4_d5_9","renderGroup":"d5","title":"부채 오브제 디스플레이 1 (D5 Render 원본)","desc":"전통 부채의 선과 질감을 가까이에서 감상할 수 있는 집중 디스플레이 존입니다.","image":"assets/web_renders/p4_d5_09_fan_display_1.jpg","isCustom":true},{"id":"p4_d5_10","renderGroup":"d5","title":"부채 오브제 디스플레이 2 (D5 Render 원본)","desc":"조명 연출로 부채의 입체감을 부각한 디스플레이 시점입니다.","image":"assets/web_renders/p4_d5_10_fan_display_2.jpg","isCustom":true},{"id":"p4_d5_11","renderGroup":"d5","title":"정자 체험존 메인 (D5 Render 원본)","desc":"공간 중심부에 배치한 현대적 한옥 정자 체험존 투시도입니다.","image":"assets/web_renders/p4_d5_11_pavilion_exp.jpg","isCustom":true},{"id":"p4_d5_12","renderGroup":"d5","title":"정자에서 바라본 매화존 1 (D5 Render 원본)","desc":"정자 체험존 내부에서 매화존 방향으로 열리는 차경(借景) 시점입니다.","image":"assets/web_renders/p4_d5_12_pavilion_plum_1.jpg","isCustom":true},{"id":"p4_d5_13","renderGroup":"d5","title":"정자에서 바라본 매화존 2 (D5 Render 원본)","desc":"정자 프레임 너머로 매화존을 담아낸 시점입니다.","image":"assets/web_renders/p4_d5_13_pavilion_plum_2.jpg","isCustom":true},{"id":"p4_d5_14","renderGroup":"d5","title":"정자에서 바라본 부채존 1 (D5 Render 원본)","desc":"정자에서 부채 디스플레이 존을 조망한 공간 시점입니다.","image":"assets/web_renders/p4_d5_14_pavilion_fan_1.jpg","isCustom":true},{"id":"p4_d5_15","renderGroup":"d5","title":"정자에서 바라본 부채존 2 (D5 Render 원본)","desc":"정자와 부채 전시존의 동선 연결감을 보여주는 컷입니다.","image":"assets/web_renders/p4_d5_15_pavilion_fan_2.jpg","isCustom":true},{"id":"p4_d5_16","renderGroup":"d5","title":"정자에서 바라본 소나무존 1 (D5 Render 원본)","desc":"정자에서 소나무존으로 시선이 확장되는 공간 연출입니다.","image":"assets/web_renders/p4_d5_16_pavilion_pine_1.jpg","isCustom":true},{"id":"p4_d5_17","renderGroup":"d5","title":"정자에서 바라본 소나무존 2 (D5 Render 원본)","desc":"정자 기둥 프레임과 소나무존이 어우러진 시점입니다.","image":"assets/web_renders/p4_d5_17_pavilion_pine_2.jpg","isCustom":true},{"id":"p4_d5_18","renderGroup":"d5","title":"정자에서 바라본 휴식존 (D5 Render 원본)","desc":"정자에서 휴식·의자존 방향으로 연결되는 시선입니다.","image":"assets/web_renders/p4_d5_18_pavilion_chair.jpg","isCustom":true},{"id":"p4_d5_19","renderGroup":"d5","title":"휴식 · 의자존 (D5 Render 원본)","desc":"방문객이 머물며 공간을 음미할 수 있는 라운지 휴식존입니다.","image":"assets/web_renders/p4_d5_19_chair_zone.jpg","isCustom":true},{"id":"p4_d5_20","renderGroup":"d5","title":"굿즈 판매존 1 (D5 Render 원본)","desc":"전통 부채 및 K-컬처 굿즈를 진열한 판매 구역 투시도입니다.","image":"assets/web_renders/p4_d5_20_sales_zone_1.jpg","isCustom":true},{"id":"p4_d5_21","renderGroup":"d5","title":"굿즈 판매존 2 (D5 Render 원본)","desc":"판매존의 동선과 진열대 구성을 보여주는 시점입니다.","image":"assets/web_renders/p4_d5_21_sales_zone_2.jpg","isCustom":true},{"id":"p4_d5_22","renderGroup":"d5","title":"부채 판매대 디테일 1 (D5 Render 원본)","desc":"목재 집기와 조명으로 제품을 돋보이게 한 판매대 상세 컷입니다.","image":"assets/web_renders/p4_d5_22_display_table_1.jpg","isCustom":true},{"id":"p4_d5_23","renderGroup":"d5","title":"부채 판매대 디테일 2 (D5 Render 원본)","desc":"판매대 진열 구성과 마감재 질감을 담은 상세 뷰입니다.","image":"assets/web_renders/p4_d5_23_display_table_2.jpg","isCustom":true},{"id":"p4_d5_24","renderGroup":"d5","title":"카운터 · 계산대 (D5 Render 원본)","desc":"출구 동선과 연결되는 모던 한옥 감성의 카운터 디자인입니다.","image":"assets/web_renders/p4_d5_24_counter.jpg","isCustom":true},{"id":"p4_d5_25","renderGroup":"d5","title":"아트월 · 전통 회화 존 (D5 Render 원본)","desc":"한국화 감성의 아트월과 간접 조명을 연출한 포인트 공간입니다.","image":"assets/web_renders/p4_d5_25_artwork.jpg","isCustom":true},{"id":"p4_d5_26","renderGroup":"d5","title":"공간 시점 뷰 A (D5 Render 원본)","desc":"부채 팝업스토어의 공간감과 마감재 디테일을 담은 D5 Render 원본입니다.","image":"assets/web_renders/p4_d5_26_view_a.jpg","isCustom":true},{"id":"p4_d5_27","renderGroup":"d5","title":"공간 시점 뷰 B (D5 Render 원본)","desc":"부채 팝업스토어의 조명과 동선을 담은 추가 D5 Render 원본입니다.","image":"assets/web_renders/p4_d5_27_view_b.jpg","isCustom":true}],"drawings":{"id":"floor","key":"floor","title":"01. 평면도 (Floor Plan)","scale":"1:50","desc":"인사동·북촌 감성의 80평 부채 팝업스토어 전시 및 체험 동선을 계획한 2D CAD 평면도입니다.","image":"assets/cad_drawings/p4_floor.png","enabled":true,"isCustom":true},"isCustom":true}
 ];
 
     // 기본 제공 표준 샘플 도면/렌더 원본 복제본 (언제든지 복원 가능)
@@ -3510,6 +3039,8 @@
       };
     }
 
+    let selectedPrintProjectIds = new Set();
+
     function openPortfolioPrintModal() {
       const modal = document.getElementById('portfolio-print-modal');
       if (!modal) {
@@ -3518,23 +3049,85 @@
       }
       selectPortfolioPaperSize(selectedPortfolioPaperSize || 'A4');
 
-      // 예상 페이지 구성 실시간 계산
+      // 모달을 열 때 기본적으로 모든 프로젝트 체크 (이미 일부만 선택한 기록이 없고 비어있다면 전체 선택)
+      selectedPrintProjectIds = new Set(PROJECTS.map(p => p.id));
+      renderPortfolioPrintChecklist();
+      updatePortfolioPrintSummary();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderPortfolioPrintChecklist() {
+      const box = document.getElementById('portfolio-print-checklist');
+      if (!box) return;
+      box.innerHTML = PROJECTS.map((p, idx) => {
+        const plan = getProjectBoardPlan(p);
+        const checked = selectedPrintProjectIds.has(p.id);
+        return `
+          <label class="flex items-center justify-between gap-2 px-3 py-2 border ${checked ? 'border-stone-900 bg-amber-50/50' : 'border-stone-200 bg-white opacity-70'} cursor-pointer transition-all" style="border-radius:10px;">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="togglePrintProjectSelection('${p.id}', this.checked)"
+                class="w-4 h-4 accent-stone-900 cursor-pointer shrink-0"
+              />
+              <span class="font-mono text-[11px] font-bold text-amber-800 shrink-0">0${idx + 1}</span>
+              <span class="text-xs font-bold text-stone-900 truncate">${p.title}</span>
+            </span>
+            <span class="font-mono text-[10px] text-stone-500 shrink-0">${plan.pageCount}장</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function togglePrintProjectSelection(projectId, isChecked) {
+      if (isChecked) selectedPrintProjectIds.add(projectId);
+      else selectedPrintProjectIds.delete(projectId);
+      renderPortfolioPrintChecklist();
+      updatePortfolioPrintSummary();
+    }
+
+    function toggleAllPrintProjects(selectAll) {
+      selectedPrintProjectIds = selectAll ? new Set(PROJECTS.map(p => p.id)) : new Set();
+      renderPortfolioPrintChecklist();
+      updatePortfolioPrintSummary();
+    }
+
+    function updatePortfolioPrintSummary() {
+      const summaryEl = document.getElementById('portfolio-print-summary');
+      const confirmBtn = document.getElementById('portfolio-print-confirm-btn');
+      const chosen = PROJECTS.filter(p => selectedPrintProjectIds.has(p.id));
+
+      if (chosen.length === 0) {
+        if (summaryEl) {
+          summaryEl.innerHTML = `<div class="font-bold text-rose-700">출력할 프로젝트를 1개 이상 선택해 주세요.</div>`;
+        }
+        if (confirmBtn) {
+          confirmBtn.disabled = true;
+          confirmBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        }
+        return;
+      }
+
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      }
+
       let totalPages = 2; // 표지 + 목차
-      const breakdown = PROJECTS.map((p, idx) => {
+      const breakdown = chosen.map((p, idx) => {
         const plan = getProjectBoardPlan(p);
         totalPages += plan.pageCount;
         return `0${idx + 1} ${p.title} (${plan.pageCount}장)`;
       });
-      const summaryEl = document.getElementById('portfolio-print-summary');
       if (summaryEl) {
         summaryEl.innerHTML = `
-          <div class="font-bold text-stone-900 mb-1">📑 예상 출력: 총 ${totalPages}페이지 (표지 1 + 목차 1 + 프로젝트 ${totalPages - 2})</div>
+          <div class="font-bold text-stone-900 mb-1">예상 출력: 총 ${totalPages}페이지 (표지 1 + 목차 1 + 선택 ${chosen.length}개 · ${totalPages - 2}장)</div>
           <div class="text-[10px] text-stone-600 leading-snug">${breakdown.join(' · ')}</div>
         `;
       }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
     }
 
     function closePortfolioPrintModal() {
@@ -3560,8 +3153,10 @@
     }
 
     function confirmPortfolioPrint() {
+      const ids = Array.from(selectedPrintProjectIds);
+      if (ids.length === 0) return;
       closePortfolioPrintModal();
-      generatePDF('portfolio', selectedPortfolioPaperSize);
+      generatePDF('portfolio', selectedPortfolioPaperSize, ids);
     }
 
     // ========================================================
@@ -3759,7 +3354,7 @@
       `;
     }
 
-    function generatePDF(type, paperSize = 'A4') {
+    function generatePDF(type, paperSize = 'A4', selectedProjectIds = null) {
       const printArea = document.getElementById('print-area');
       const dynamicStyle = document.getElementById('dynamic-print-style');
       const isA3 = (paperSize === 'A3');
@@ -3819,11 +3414,16 @@
           }
         `;
 
+        // 선택된 프로젝트만 필터링 (미지정 시 전체 출력)
+        const targetProjects = (Array.isArray(selectedProjectIds) && selectedProjectIds.length > 0)
+          ? PROJECTS.filter(p => selectedProjectIds.includes(p.id))
+          : PROJECTS;
+
         // 총 페이지 수 & 프로젝트별 시작/종료 페이지 계산
         let totalPages = 2;
         const projectPlans = {};
         const projectPageRanges = {};
-        PROJECTS.forEach(p => {
+        targetProjects.forEach(p => {
           const plan = getProjectBoardPlan(p);
           projectPlans[p.id] = plan;
           const startPg = totalPages + 1;
@@ -3853,7 +3453,7 @@
 
             <div style="margin: auto 0; padding-left: 3%;">
               <span style="font-family: monospace; text-transform: uppercase; letter-spacing: 0.38em; color: #9A7B56; font-weight: 700; display: block; margin-bottom: 10px;" class="pf-header">
-                Selected Works · ${PROJECTS.length} Projects
+                Selected Works · ${targetProjects.length} Projects
               </span>
               <h1 class="pf-cover-title font-extrabold tracking-tighter font-display" style="color: #1C1917; line-height: 0.95; margin: 0;">
                 PORTFOLIO
@@ -3883,14 +3483,14 @@
         `);
 
         // 2. 포트폴리오 목차 페이지 (Page 2: Editorial Table of Contents)
-        const pCount = PROJECTS.length;
+        const pCount = targetProjects.length;
         let tocGridHtml = '';
 
         if (pCount <= 5) {
           const gapPx = pCount >= 5 ? (isA3 ? 12 : 8) : (isA3 ? 16 : 12);
           tocGridHtml = `
             <div style="display: grid; grid-template-columns: repeat(${Math.max(pCount, 1)}, minmax(0, 1fr)); gap: ${gapPx}px; margin: auto 0; width: 100%;">
-              ${PROJECTS.map((p, idx) => {
+              ${targetProjects.map((p, idx) => {
                 const range = projectPageRanges[p.id] || { start: 3 + idx, end: 3 + idx };
                 const pageBadge = range.start === range.end
                   ? `P.${String(range.start).padStart(2, '0')}`
@@ -3934,7 +3534,7 @@
           const cols = pCount <= 6 ? 3 : 4;
           tocGridHtml = `
             <div style="display: grid; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: ${isA3 ? 12 : 8}px; margin: auto 0; width: 100%;">
-              ${PROJECTS.map((p, idx) => {
+              ${targetProjects.map((p, idx) => {
                 const range = projectPageRanges[p.id] || { start: 3 + idx, end: 3 + idx };
                 const pageBadge = range.start === range.end
                   ? `P.${String(range.start).padStart(2, '0')}`
@@ -3983,14 +3583,14 @@
             ${tocGridHtml}
 
             <div style="border-top: 1px solid #D6CCC0; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; font-family: monospace; color: #78716C;" class="pf-footer">
-              <span>Editorial Magazine Portfolio · 총 <strong style="color: #1C1917;">${PROJECTS.length}</strong>개 프로젝트 · ${totalPages}페이지 구성</span>
+              <span>Editorial Magazine Portfolio · 총 <strong style="color: #1C1917;">${targetProjects.length}</strong>개 프로젝트 · ${totalPages}페이지 구성</span>
               <span>지원자: <strong style="color: #1C1917;">${applicantName}</strong> (${isA3 ? 'A3' : 'A4'} Landscape)</span>
             </div>
           </div>
         `);
 
-        // 3. 프로젝트별 에디토리얼 매거진 페이지 렌더링 (소규모 1장, 대규모 2장·3장 이상 자동 여유 분할)
-        PROJECTS.forEach((p, idx) => {
+        // 3. 프로젝트별 에디토리얼 매거진 페이지 렌더링 (선택된 프로젝트만 출력)
+        targetProjects.forEach((p, idx) => {
           const plan = projectPlans[p.id];
           const toolsText = (p.tools || []).slice(0, 3).join(' · ') || 'CAD · SKP · D5';
           const projNum = String(idx + 1).padStart(2, '0');

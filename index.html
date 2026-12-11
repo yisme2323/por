@@ -101,7 +101,7 @@
       body > *:not(#print-area) {
         display: none !important;
       }
-      #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal { 
+      #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal { 
         display: none !important; 
       }
       #print-area {
@@ -203,10 +203,10 @@
                 </a>
                 <button
                   type="button"
-                  onclick="generatePDF('resume')"
+                  onclick="openResumeAccessModal()"
                   class="w-full flex items-center justify-between px-4 py-2.5 text-[#2C241E] hover:bg-[#F4EDE2] font-medium transition-colors cursor-pointer text-left"
                 >
-                  <span>📄 이력서·자소서 PDF</span>
+                  <span>🔒 이력서·자소서 PDF</span>
                   <span class="text-[10px] text-[#8C7B6B]">↗</span>
                 </button>
                 <button
@@ -312,7 +312,7 @@
             이력서 (Resume)
           </div>
           <a href="#designer-profile" onclick="closeMobileMenu()" class="block px-2 py-1.5 text-xs font-medium text-[#2C241E] hover:bg-[#F4EDE2]">👤 지원자 프로필 보기</a>
-          <button type="button" onclick="closeMobileMenu(); generatePDF('resume')" class="w-full text-left px-2 py-1.5 text-xs font-medium text-[#2C241E] hover:bg-[#F4EDE2] cursor-pointer">📄 이력서·자소서 PDF 다운로드</button>
+          <button type="button" onclick="closeMobileMenu(); openResumeAccessModal()" class="w-full text-left px-2 py-1.5 text-xs font-medium text-[#2C241E] hover:bg-[#F4EDE2] cursor-pointer">🔒 이력서·자소서 PDF 다운로드</button>
           <button type="button" onclick="closeMobileMenu(); openPortfolioPrintModal()" class="w-full text-left px-2 py-1.5 text-xs font-medium text-[#2C241E] hover:bg-[#F4EDE2] cursor-pointer">📥 포트폴리오 북 PDF 다운로드 (A4/A3)</button>
         </div>
 
@@ -520,10 +520,10 @@
               
               <button 
                 type="button" 
-                onclick="generatePDF('resume')"
+                onclick="openResumeAccessModal()"
                 class="w-full py-3.5 bg-stone-950 text-white font-semibold text-center block uppercase tracking-wider hover:bg-stone-800 transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>📄 신입 이력서 &amp; 자기소개서 다운로드</span>
+                <span>🔒 신입 이력서 &amp; 자기소개서 다운로드</span>
               </button>
 
               <button 
@@ -625,6 +625,133 @@
             🖨️ 선택한 규격으로 인쇄 / PDF 저장
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⭐️ [이력서·자소서 열람 비밀번호 잠금 & 이메일 열람 요청 모달] ⭐️ -->
+  <div id="resume-access-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeResumeAccessModal()">
+    <div class="bg-[#FFFDFA] border border-[#DFD3C2] shadow-2xl w-full max-w-md overflow-hidden" onclick="event.stopPropagation()">
+      <!-- 헤더 -->
+      <div class="bg-[#2C241E] text-[#FBF7F0] px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-amber-300 block">Private Resume Access</span>
+          <h3 class="text-sm font-bold tracking-tight">🔒 이력서 · 자기소개서 열람 인증</h3>
+        </div>
+        <button type="button" onclick="closeResumeAccessModal()" class="text-stone-300 hover:text-white text-lg leading-none px-1.5 py-0.5 cursor-pointer" aria-label="닫기">✕</button>
+      </div>
+
+      <!-- 탭 전환 (비밀번호 입력 / 이메일 열람 요청) -->
+      <div class="grid grid-cols-2 border-b border-[#E6DAC8] bg-[#F6F0E6] text-xs font-bold">
+        <button
+          type="button"
+          id="resume-tab-code"
+          onclick="switchResumeAccessTab('code')"
+          class="py-2.5 text-center border-b-2 border-stone-950 bg-[#FFFDFA] text-stone-950 cursor-pointer transition-colors"
+        >
+          🔑 열람 비밀번호 입력
+        </button>
+        <button
+          type="button"
+          id="resume-tab-request"
+          onclick="switchResumeAccessTab('request')"
+          class="py-2.5 text-center border-b-2 border-transparent text-stone-500 hover:text-stone-900 cursor-pointer transition-colors"
+        >
+          📩 이메일로 열람 요청
+        </button>
+      </div>
+
+      <!-- 본문 -->
+      <div class="p-5">
+        <!-- 패널 1: 비밀번호 입력 -->
+        <form id="resume-code-panel" onsubmit="verifyResumeAccessCode(event)" class="space-y-3.5">
+          <p class="text-xs text-[#4A3E35] leading-relaxed break-keep">
+            개인정보 보호를 위해 이력서·자기소개서는 <strong>열람 비밀번호</strong>를 아시는 분만 다운로드할 수 있습니다.
+          </p>
+          <div>
+            <label for="resume-access-pin-input" class="block text-[11px] font-mono font-bold text-stone-700 mb-1">열람 비밀번호</label>
+            <input
+              id="resume-access-pin-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="전달받으신 비밀번호를 입력하세요"
+              class="w-full px-3.5 py-2.5 text-sm font-mono border border-stone-300 bg-white focus:outline-none focus:border-stone-900"
+              required
+            />
+            <p id="resume-access-error" class="hidden text-[11px] text-rose-600 font-semibold mt-1.5">
+              ❌ 비밀번호가 일치하지 않습니다. 열람 권한이 없으시다면 '이메일로 열람 요청' 탭을 이용해 주세요.
+            </p>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <button
+              type="button"
+              onclick="switchResumeAccessTab('request')"
+              class="text-[11px] text-amber-800 hover:underline font-medium cursor-pointer"
+            >
+              비밀번호가 없으신가요? 열람 요청 →
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 text-xs font-bold text-white bg-stone-950 hover:bg-stone-800 transition-colors cursor-pointer"
+            >
+              🔓 확인 및 다운로드
+            </button>
+          </div>
+        </form>
+
+        <!-- 패널 2: 이메일 열람 요청 -->
+        <form id="resume-request-panel" onsubmit="submitResumeAccessRequest(event)" class="hidden space-y-3">
+          <p class="text-xs text-[#4A3E35] leading-relaxed break-keep">
+            회신받으실 이메일과 소속(성함)을 남겨주시면 <strong>작성자에게 즉시 알림</strong>이 전송됩니다. 확인 후 열람 비밀번호 또는 이력서 PDF를 회신해 드립니다.
+          </p>
+          <div>
+            <label for="req-sender-name" class="block text-[11px] font-mono font-bold text-stone-700 mb-1">회사명 / 담당자 성함 *</label>
+            <input
+              id="req-sender-name"
+              type="text"
+              placeholder="예: OO인테리어 홍길동 팀장"
+              class="w-full px-3 py-2 text-xs border border-stone-300 bg-white focus:outline-none focus:border-stone-900"
+              required
+            />
+          </div>
+          <div>
+            <label for="req-sender-email" class="block text-[11px] font-mono font-bold text-stone-700 mb-1">회신받으실 이메일 *</label>
+            <input
+              id="req-sender-email"
+              type="email"
+              placeholder="예: hr@company.com"
+              class="w-full px-3 py-2 text-xs font-mono border border-stone-300 bg-white focus:outline-none focus:border-stone-900"
+              required
+            />
+          </div>
+          <div>
+            <label for="req-sender-note" class="block text-[11px] font-mono font-bold text-stone-700 mb-1">간단한 메모 (선택)</label>
+            <input
+              id="req-sender-note"
+              type="text"
+              placeholder="예: 신입 실내건축 디자이너 채용 검토"
+              class="w-full px-3 py-2 text-xs border border-stone-300 bg-white focus:outline-none focus:border-stone-900"
+            />
+          </div>
+          <div id="resume-request-status" class="hidden text-xs px-3 py-2 border leading-relaxed break-keep"></div>
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onclick="closeResumeAccessModal()"
+              class="px-3.5 py-2 text-xs font-medium text-stone-600 border border-stone-300 hover:border-stone-700 bg-white cursor-pointer"
+            >
+              닫기
+            </button>
+            <button
+              type="submit"
+              id="resume-request-submit-btn"
+              class="px-4 py-2 text-xs font-bold text-white bg-stone-950 hover:bg-stone-800 transition-colors cursor-pointer"
+            >
+              📩 열람 요청 보내기
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -3315,6 +3442,158 @@
       generatePDF('portfolio', selectedPortfolioPaperSize);
     }
 
+    // ========================================================
+    // ⭐️ [이력서·자소서 비밀번호 잠금(2017) & 이메일 열람 요청 알림 엔진] ⭐️
+    // ========================================================
+    const RESUME_ACCESS_PIN = "2017";
+
+    function openResumeAccessModal() {
+      // 작성자 편집 모드에서는 비밀번호 입력 없이 바로 인쇄/미리보기
+      if (typeof isEditorMode !== 'undefined' && isEditorMode) {
+        generatePDF('resume');
+        return;
+      }
+      const modal = document.getElementById('resume-access-modal');
+      if (!modal) {
+        generatePDF('resume');
+        return;
+      }
+      switchResumeAccessTab('code');
+      const pinInput = document.getElementById('resume-access-pin-input');
+      const errEl = document.getElementById('resume-access-error');
+      const statusEl = document.getElementById('resume-request-status');
+      if (pinInput) pinInput.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      if (statusEl) {
+        statusEl.classList.add('hidden');
+        statusEl.innerHTML = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => { if (pinInput) pinInput.focus(); }, 60);
+    }
+
+    function closeResumeAccessModal() {
+      const modal = document.getElementById('resume-access-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchResumeAccessTab(tab) {
+      const codeTab = document.getElementById('resume-tab-code');
+      const reqTab = document.getElementById('resume-tab-request');
+      const codePanel = document.getElementById('resume-code-panel');
+      const reqPanel = document.getElementById('resume-request-panel');
+      if (!codeTab || !reqTab || !codePanel || !reqPanel) return;
+
+      if (tab === 'request') {
+        codeTab.className = 'py-2.5 text-center border-b-2 border-transparent text-stone-500 hover:text-stone-900 cursor-pointer transition-colors';
+        reqTab.className = 'py-2.5 text-center border-b-2 border-stone-950 bg-[#FFFDFA] text-stone-950 cursor-pointer transition-colors';
+        codePanel.classList.add('hidden');
+        reqPanel.classList.remove('hidden');
+      } else {
+        codeTab.className = 'py-2.5 text-center border-b-2 border-stone-950 bg-[#FFFDFA] text-stone-950 cursor-pointer transition-colors';
+        reqTab.className = 'py-2.5 text-center border-b-2 border-transparent text-stone-500 hover:text-stone-900 cursor-pointer transition-colors';
+        reqPanel.classList.add('hidden');
+        codePanel.classList.remove('hidden');
+      }
+    }
+
+    function verifyResumeAccessCode(event) {
+      if (event) event.preventDefault();
+      const pinInput = document.getElementById('resume-access-pin-input');
+      const errEl = document.getElementById('resume-access-error');
+      const entered = (pinInput ? pinInput.value : '').trim();
+
+      if (entered === RESUME_ACCESS_PIN) {
+        if (errEl) errEl.classList.add('hidden');
+        closeResumeAccessModal();
+        generatePDF('resume');
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+        if (pinInput) {
+          pinInput.focus();
+          pinInput.select();
+        }
+      }
+    }
+
+    async function submitResumeAccessRequest(event) {
+      if (event) event.preventDefault();
+      const nameEl = document.getElementById('req-sender-name');
+      const emailEl = document.getElementById('req-sender-email');
+      const noteEl = document.getElementById('req-sender-note');
+      const statusEl = document.getElementById('resume-request-status');
+      const submitBtn = document.getElementById('resume-request-submit-btn');
+
+      const senderName = (nameEl ? nameEl.value : '').trim();
+      const senderEmail = (emailEl ? emailEl.value : '').trim();
+      const senderNote = (noteEl ? noteEl.value : '').trim() || '이력서 및 자기소개서 열람을 요청합니다.';
+      const ownerEmail = (typeof RESUME_DATA !== 'undefined' && RESUME_DATA.email) ? RESUME_DATA.email : 'yisme1@naver.com';
+
+      if (!senderName || !senderEmail) return;
+
+      const mailtoSubject = encodeURIComponent(`[포트폴리오] 이력서 열람 요청 — ${senderName}`);
+      const mailtoBody = encodeURIComponent(
+        `안녕하세요, 포트폴리오를 보고 이력서 열람을 요청드립니다.\n\n` +
+        `- 회사명/성함: ${senderName}\n` +
+        `- 회신 이메일: ${senderEmail}\n` +
+        `- 요청 메모: ${senderNote}\n`
+      );
+      const mailtoHref = `mailto:${ownerEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '전송 중...';
+      }
+      if (statusEl) {
+        statusEl.className = 'text-xs px-3 py-2 border border-stone-300 bg-stone-50 text-stone-700 leading-relaxed break-keep';
+        statusEl.textContent = '⏳ 작성자에게 열람 요청 알림을 보내는 중입니다...';
+      }
+
+      try {
+        if (window.location.protocol === 'file:') {
+          throw new Error('local-file');
+        }
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ownerEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `[포트폴리오] 이력서 열람 요청 — ${senderName}`,
+            _replyto: senderEmail,
+            _captcha: 'false',
+            회사명_및_담당자: senderName,
+            회신_이메일: senderEmail,
+            요청_메모: senderNote,
+            안내: '이 메일에 답장하시면 요청하신 분의 이메일로 바로 회신됩니다.'
+          })
+        });
+        if (!res.ok) throw new Error('http-' + res.status);
+
+        if (statusEl) {
+          statusEl.className = 'text-xs px-3 py-2.5 border border-emerald-300 bg-emerald-50 text-emerald-900 leading-relaxed break-keep';
+          statusEl.innerHTML = `✅ <strong>열람 요청이 전송되었습니다!</strong><br/>작성자가 확인 후 <strong>${senderEmail}</strong>로 열람 비밀번호 또는 이력서를 회신해 드립니다.`;
+        }
+        if (nameEl) nameEl.value = '';
+        if (emailEl) emailEl.value = '';
+        if (noteEl) noteEl.value = '';
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'text-xs px-3 py-2.5 border border-amber-300 bg-amber-50 text-amber-950 leading-relaxed break-keep';
+          statusEl.innerHTML = `💡 자동 알림 전송에 제한이 있습니다${err.message === 'local-file' ? ' (로컬 파일 미리보기 환경)' : ''}. 아래 버튼을 눌러 이메일 앱으로 바로 요청을 보내실 수 있습니다.<div class="mt-2"><a href="${mailtoHref}" class="inline-block px-3 py-1.5 bg-stone-900 text-white font-bold text-[11px] hover:bg-stone-700">✉️ 이메일로 열람 요청 보내기</a></div>`;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '📩 열람 요청 보내기';
+        }
+      }
+    }
+
     // 에디토리얼 매거진 개별 미디어 타일 렌더링 헬퍼 (AI 보정 / D5·3D 원본 / 2D CAD 배지 명확 구분)
     function renderEditorialMediaCard(item) {
       const is2D = item.type === '2d';
@@ -3378,7 +3657,7 @@
               print-color-adjust: exact !important;
             }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal { display: none !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal { display: none !important; }
             #print-area {
               display: block !important;
               width: 100% !important;
@@ -3775,7 +4054,7 @@
             @page { size: A4 portrait; margin: 8mm 10mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal { display: none !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .resume-card-page {
               width: 100% !important;

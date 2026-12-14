@@ -4726,7 +4726,7 @@
       const isAI = !!item.isAI;
       const grp = item.renderGroup || (is2D ? '2d' : '3d');
       const border = is2D ? '#D6CCC0' : (isAI ? '#DFC7A7' : '#D6D3D1');
-      const imgWrapBg = is2D ? '#FFFFFF' : '#0C0A09';
+      const imgWrapBg = is2D ? '#FFFFFF' : '#F3EFE8';
       const imgFit = is2D ? 'contain' : 'cover';
       const imgPad = is2D ? 'padding:4px;' : '';
       const wmText = ownerName ? `© ${ownerName}` : '© PORTFOLIO';
@@ -4751,7 +4751,7 @@
       return `
         <div style="display:flex; flex-direction:column; min-height:0; min-width:0; height:100%; border:1px solid ${border}; background:#FFFFFF; overflow:hidden; box-sizing:border-box;">
           <div style="flex:1 1 0%; min-height:0; position:relative; background:${imgWrapBg}; display:flex; align-items:center; justify-content:center; overflow:hidden; ${imgPad}">
-            <img src="${item.image}" alt="${item.title || ''}" style="width:100%; height:100%; object-fit:${imgFit}; display:block;" />
+            <img src="${item.image}" alt="${item.title || ''}" loading="eager" decoding="sync" style="width:100%; height:100%; object-fit:${imgFit}; display:block;" />
             <span style="position:absolute; top:5px; right:7px; font-family:monospace; font-size:7.5px; letter-spacing:0.08em; color:${wmColor}; pointer-events:none; user-select:none;">${wmText}</span>
           </div>
           <div class="pf-cap" style="flex:0 0 auto; display:flex; align-items:center; gap:5px; background:#FAFAF8; border-top:1px solid ${border}; padding:3px 6px; min-width:0;">
@@ -4763,7 +4763,104 @@
       `;
     }
 
-    function generatePDF(type, paperSize = 'A4', selectedProjectIds = null) {
+    // ⭐️ [인쇄 전 모든 고화질 이미지 로드·디코딩 완료 대기 헬퍼 (검은 화면 방지)] ⭐️
+    async function waitForPrintImages(printArea) {
+      const imgs = Array.from(printArea.querySelectorAll('img')).filter(img => {
+        const s = (img.getAttribute('src') || '').trim();
+        return s.length > 0;
+      });
+      if (imgs.length === 0) return;
+
+      let overlay = document.getElementById('print-loading-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'print-loading-overlay';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(28,25,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+        overlay.innerHTML = `
+          <div style="background:#FAF8F4;border:1.5px solid #1C1917;padding:22px 26px;max-width:360px;width:100%;text-align:center;font-family:monospace;color:#1C1917;box-shadow:0 16px 40px rgba(0,0,0,0.3);">
+            <div style="font-size:13px;font-weight:800;letter-spacing:0.06em;margin-bottom:8px;">인쇄용 고화질 이미지 준비 중...</div>
+            <div id="print-loading-count" style="font-size:12px;color:#78716C;margin-bottom:10px;">0 / ${imgs.length}</div>
+            <div style="width:100%;height:6px;background:#E5DDD0;overflow:hidden;">
+              <div id="print-loading-bar" style="width:0%;height:100%;background:#9A7B56;transition:width 0.12s ease;"></div>
+            </div>
+            <div style="font-size:10px;color:#78716C;margin-top:9px;">모든 이미지 로드 후 인쇄 창이 자동으로 열립니다.</div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+      } else {
+        overlay.style.display = 'flex';
+      }
+
+      const countEl = document.getElementById('print-loading-count');
+      const barEl = document.getElementById('print-loading-bar');
+      let done = 0;
+      const updateProgress = () => {
+        done++;
+        if (countEl) countEl.textContent = `${done} / ${imgs.length}`;
+        if (barEl) barEl.style.width = `${Math.round((done / imgs.length) * 100)}%`;
+      };
+
+      const loadSingle = (img) => new Promise((resolve) => {
+        img.loading = 'eager';
+        img.decoding = 'sync';
+        const rawSrc = img.getAttribute('src');
+        const finish = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {}).finally(() => { updateProgress(); resolve(); });
+          } else {
+            updateProgress();
+            resolve();
+          }
+        };
+
+        if (img.complete && img.naturalWidth > 0) {
+          finish();
+          return;
+        }
+
+        let retried = false;
+        let settled = false;
+        const doneOnce = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          finish();
+        };
+
+        const timer = setTimeout(doneOnce, 12000);
+        const loader = new Image();
+        loader.decoding = 'sync';
+        loader.onload = () => {
+          img.src = loader.src;
+          doneOnce();
+        };
+        loader.onerror = () => {
+          if (!retried && rawSrc && !rawSrc.startsWith('data:')) {
+            retried = true;
+            const sep = rawSrc.includes('?') ? '&' : '?';
+            loader.src = rawSrc + sep + 'print_retry=1';
+          } else {
+            doneOnce();
+          }
+        };
+        loader.src = rawSrc;
+      });
+
+      // 동시 10장씩 안정적으로 병렬 프리로드 & 디코딩
+      const CONCURRENCY = 10;
+      let cursor = 0;
+      const workers = Array.from({ length: Math.min(CONCURRENCY, imgs.length) }, async () => {
+        while (cursor < imgs.length) {
+          const idx = cursor++;
+          await loadSingle(imgs[idx]);
+        }
+      });
+      await Promise.all(workers);
+
+      if (overlay) overlay.remove();
+    }
+
+    async function generatePDF(type, paperSize = 'A4', selectedProjectIds = null) {
       const printArea = document.getElementById('print-area');
       const dynamicStyle = document.getElementById('dynamic-print-style');
       const isA3 = (paperSize === 'A3');
@@ -4786,7 +4883,7 @@
               print-color-adjust: exact !important;
             }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal { display: none !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal, #print-loading-overlay { display: none !important; }
             #print-area {
               display: block !important;
               width: 100% !important;
@@ -4917,8 +5014,8 @@
                           ${pageBadge}
                         </span>
                       </div>
-                      <div style="width: 100%; aspect-ratio: 16/10; background: #0C0A09; border: 1px solid #E5DDD0; overflow: hidden; margin-bottom: 8px;">
-                        <img src="${thumbImg}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                      <div style="width: 100%; aspect-ratio: 16/10; background: #F3EFE8; border: 1px solid #E5DDD0; overflow: hidden; margin-bottom: 8px;">
+                        <img src="${thumbImg}" alt="${p.title}" loading="eager" decoding="sync" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                       </div>
                       <span style="font-family: monospace; font-size: ${isA3 ? '10.5px' : '8px'}; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #9A7B56; display: block; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                         ${categoryShort || 'INTERIOR'}
@@ -4954,8 +5051,8 @@
 
                 return `
                   <div style="height: ${tocMultiH}; background: #FFFFFF; border: 1px solid #DDD6CC; padding: 7px; display: flex; gap: 8px; align-items: center; box-sizing: border-box;">
-                    <div style="width: ${isA3 ? '66mm' : '46mm'}; height: 100%; flex-shrink: 0; background: #0C0A09; overflow: hidden; position: relative; border: 1px solid #E5DDD0;">
-                      <img src="${thumbImg}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                    <div style="width: ${isA3 ? '66mm' : '46mm'}; height: 100%; flex-shrink: 0; background: #F3EFE8; overflow: hidden; position: relative; border: 1px solid #E5DDD0;">
+                      <img src="${thumbImg}" alt="${p.title}" loading="eager" decoding="sync" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                       <span style="position: absolute; top: 4px; left: 4px; background: #1C1917; color: #FAF8F4; font-family: monospace; font-weight: 800; font-size: ${isA3 ? '12px' : '10px'}; padding: 1px 5px;">0${idx + 1}</span>
                       <span style="position: absolute; bottom: 4px; right: 4px; background: rgba(250,248,244,0.95); color: #1C1917; font-family: monospace; font-weight: 700; font-size: ${isA3 ? '10px' : '8px'}; padding: 1px 4px; border: 1px solid #D6CCC0;">${pageBadge}</span>
                     </div>
@@ -5083,8 +5180,8 @@
 
                   <!-- 우측 70% 대형 메인 투시도 + 하단 서브 스트립 -->
                   <div style="flex: 1 1 0%; min-width: 0; min-height: 0; display: flex; flex-direction: column;" class="pf-grid-gap">
-                    <div style="flex: ${bottomSubs.length > 0 ? '1 1 66%' : '1 1 100%'}; min-height: 0; position: relative; border: 1px solid #D6CCC0; background: #0C0A09; overflow: hidden;">
-                      <img src="${pgObj.hero.image}" alt="${pgObj.hero.title}" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+                    <div style="flex: ${bottomSubs.length > 0 ? '1 1 66%' : '1 1 100%'}; min-height: 0; position: relative; border: 1px solid #D6CCC0; background: #F3EFE8; overflow: hidden;">
+                      <img src="${pgObj.hero.image}" alt="${pgObj.hero.title}" loading="eager" decoding="sync" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
                       <span style="position: absolute; top: 8px; right: 10px; font-family: monospace; font-size: ${isA3 ? '10px' : '8px'}; letter-spacing: 0.12em; color: rgba(255,255,255,0.42); pointer-events: none;">© ${applicantName} · INTERIOR PORTFOLIO</span>
                       <div class="pf-cap" style="position: absolute; left: 10px; bottom: 10px; background: rgba(28,25,23,0.88); color: #FAF8F4; padding: 3px 9px; font-family: monospace;">
                         ${heroBadge}<strong>MAIN VIEW</strong> · ${pgObj.hero.title}
@@ -5189,7 +5286,7 @@
             @page { size: A4 portrait; margin: 8mm 10mm; }
             html, body { margin: 0 !important; padding: 0 !important; background: white !important; }
             body > *:not(#print-area) { display: none !important; }
-            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal { display: none !important; }
+            #web-layout, header, footer, nav, aside, #modal-container, #upload-modal, #project-order-modal, #resume-modal, #portfolio-print-modal, #resume-access-modal, #print-loading-overlay { display: none !important; }
             #print-area { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
             .resume-card-page {
               width: 100% !important;
@@ -5417,9 +5514,11 @@
         `;
       }
 
+      await waitForPrintImages(printArea);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       setTimeout(() => {
         window.print();
-      }, 250);
+      }, 150);
     }
 
     // ========================================================

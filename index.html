@@ -187,11 +187,55 @@
     #portfolio-overview img,
     #portfolio-overview div[class*="aspect-"],
     #hero-featured-image,
+    .hero-slide-img,
     #modal-image-wrapper,
     #modal-image-wrapper > img,
     #print-area,
     #print-area * {
       border-radius: 0 !important;
+    }
+    /* 대문 배경 4작품 자동 크로스페이드 슬라이드쇼 */
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.24);
+      transform-origin: left center;
+      filter: contrast(1.04);
+      transition: opacity 1100ms ease-in-out, transform 5200ms ease-out;
+      will-change: opacity, transform;
+    }
+    .hero-slide-img.is-active {
+      opacity: 0.80;
+      transform: scale(1.18);
+    }
+    @media (min-width: 768px) {
+      .hero-slide-img {
+        transform: scale(1.30);
+      }
+      .hero-slide-img.is-active {
+        transform: scale(1.22);
+      }
+    }
+    .hero-slide-dot {
+      width: 18px;
+      height: 3px;
+      background: rgba(44, 36, 30, 0.24);
+      transition: all 400ms ease;
+      border-radius: 9999px !important;
+    }
+    .hero-slide-dot.is-active {
+      width: 32px;
+      background: #2C241E;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide-img {
+        transition: opacity 400ms ease !important;
+      }
     }
   </style>
 
@@ -435,18 +479,48 @@
       </div>
     </header>
 
-    <!-- Hero Section (작업사진 밑그림 배경 + 한국어 슬로건 + 상단 프로젝트 바로가기 바) -->
-    <section class="relative overflow-hidden border-b border-[#E5DACB] bg-[#FBF7F0]">
-      <!-- 대문 배경 밑그림: 좌측 1/3 지점부터 오른쪽 끝까지 채우며 사진 중앙부를 선명하게 부각 -->
-      <div class="absolute inset-y-0 right-0 left-0 md:left-1/3 pointer-events-none select-none overflow-hidden">
+    <!-- Hero Section (작업사진 4작품 자동 전환 배경 + 한국어 슬로건 + 상단 프로젝트 바로가기 바) -->
+    <section id="hero-showcase-section" class="relative overflow-hidden border-b border-[#E5DACB] bg-[#FBF7F0]">
+      <!-- 대문 배경 밑그림 슬라이드쇼: 의류매장 → 부채 팝업 → 베이커리 카페 → 화장품 팝업 순환 -->
+      <div id="hero-bg-slideshow" class="absolute inset-y-0 right-0 left-0 md:left-1/3 pointer-events-none select-none overflow-hidden">
         <img
           id="hero-featured-image"
           src="assets/web_renders/p2_01_entrance.jpg"
-          alt="대문 배경 작업사진 — 의류매장 3D 투시도"
-          class="w-full h-full object-cover object-center opacity-80 contrast-[1.04] origin-left scale-[1.22] md:scale-[1.30]"
+          alt="대문 배경 작업사진 1 — 의류매장 AI 3D 투시도"
+          data-slide-label="01 의류매장"
+          class="hero-slide-img is-active"
         />
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#FBF7F0_0%,rgba(251,247,240,0.82)_15%,rgba(251,247,240,0.2)_32%,rgba(251,247,240,0)_50%,rgba(251,247,240,0)_80%,rgba(251,247,240,0.22)_100%)]"></div>
+        <img
+          src="assets/web_renders/p4_ai_01.jpg"
+          alt="대문 배경 작업사진 2 — 부채 팝업스토어 입구 한옥 문살 AI 투시도"
+          data-slide-label="02 부채 팝업스토어"
+          class="hero-slide-img"
+        />
+        <img
+          src="assets/web_renders/p1_ai_01.jpg"
+          alt="대문 배경 작업사진 3 — 소규모 베이커리 카페 AI 투시도"
+          data-slide-label="03 베이커리 카페"
+          class="hero-slide-img"
+        />
+        <img
+          src="assets/web_renders/p3_01_entrance.jpg"
+          alt="대문 배경 작업사진 4 — 화장품 팝업스토어 AI 투시도"
+          data-slide-label="04 화장품 팝업스토어"
+          class="hero-slide-img"
+        />
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#FBF7F0_0%,rgba(251,247,240,0.85)_16%,rgba(251,247,240,0.28)_34%,rgba(251,247,240,0.06)_52%,rgba(251,247,240,0)_80%,rgba(251,247,240,0.22)_100%)]"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-[#FBF7F0]/35 via-transparent to-[#FBF7F0]/75"></div>
+      </div>
+
+      <!-- 대문 슬라이드 인디케이터 (클릭으로 원하는 컷 즉시 이동 가능) -->
+      <div id="hero-slide-controls" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 md:left-auto md:translate-x-0 md:right-8 z-20 inline-flex items-center gap-2.5 px-3 py-1.5 bg-[#FFFDFA]/82 backdrop-blur-sm border border-[#DFD3C2] shadow-2xs">
+        <span id="hero-slide-caption" class="font-mono text-[10px] sm:text-[11px] font-semibold text-[#57493E] tracking-wide whitespace-nowrap">01 의류매장</span>
+        <div class="inline-flex items-center gap-1.5" role="tablist" aria-label="대문 배경 프로젝트 전환">
+          <button type="button" class="hero-slide-dot is-active cursor-pointer" data-slide-idx="0" aria-label="의류매장 보기" title="의류매장"></button>
+          <button type="button" class="hero-slide-dot cursor-pointer" data-slide-idx="1" aria-label="부채 팝업스토어 보기" title="부채 팝업스토어"></button>
+          <button type="button" class="hero-slide-dot cursor-pointer" data-slide-idx="2" aria-label="베이커리 카페 보기" title="베이커리 카페"></button>
+          <button type="button" class="hero-slide-dot cursor-pointer" data-slide-idx="3" aria-label="화장품 팝업스토어 보기" title="화장품 팝업스토어"></button>
+        </div>
       </div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-24 sm:py-32">
@@ -3972,6 +4046,12 @@
     // 대문 바로 아래 ELLE DECOR 스타일 매거진 표지 배너 컬렉션 렌더링 (클릭 시 해당 프로젝트로 이동)
     function getProjectEntrancePreview(p) {
       const renders = Array.isArray(p.renders) ? p.renders : [];
+      if (p.id === 'proj-04-fan-popup') {
+        const fanHero = renders.find(r => /p4_ai_01\.jpg/i.test(r.image || '')) || renders[0];
+        if (fanHero?.image) {
+          return { image: fanHero.image, hasEntrance: true };
+        }
+      }
       const entranceIdx = renders.findIndex(r =>
         /입구|entrance/i.test(`${r.title || ''} ${r.image || ''}`)
       );
@@ -3986,6 +4066,12 @@
       if (!gridEl || !PROJECTS.length) return;
 
       const coverAccents = ['#F67E72', '#F78879', '#F48A7C', '#F29A7A', '#E8A87C'];
+      const coverMastheads = {
+        'proj-01-bakery': 'BAKERY',
+        'proj-02-apparel': 'CLOTHES',
+        'proj-03-cosmetic-popup': 'COSMETIC',
+        'proj-04-fan-popup': 'K-CRAFT'
+      };
       const coverSubtitles = {
         'proj-01-bakery': { top: 'WARM', mid: 'BAKERY', bot: 'LOUNGE' },
         'proj-02-apparel': { top: 'EXTRA-', mid: 'ORDINARY', bot: 'BOUTIQUE' },
@@ -4003,6 +4089,13 @@
             const preview = getProjectEntrancePreview(p);
             const num = String(idx + 1).padStart(2, '0');
             const accent = coverAccents[idx % coverAccents.length];
+            const masthead = coverMastheads[p.id] || 'SPATIAL';
+            const mastheadSizeClass = masthead.length >= 8
+              ? 'text-[1.72rem] sm:text-[1.88rem] lg:text-[1.45rem] xl:text-[1.80rem]'
+              : (masthead.length === 7
+                ? 'text-[1.92rem] sm:text-[2.10rem] lg:text-[1.62rem] xl:text-[1.98rem]'
+                : 'text-[2.15rem] sm:text-[2.35rem] lg:text-[1.82rem] xl:text-[2.22rem]');
+            const mastheadLettersHtml = Array.from(masthead).map(ch => `<span>${ch}</span>`).join('');
             const headline = coverSubtitles[p.id] || {
               top: 'SPATIAL',
               mid: 'INTERIOR',
@@ -4023,40 +4116,35 @@
                   <img
                     src="${preview.image}"
                     alt="${p.title} 매거진 표지"
-                    class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    class="w-full h-full object-cover ${p.id === 'proj-04-fan-popup' ? 'object-[53%_center]' : 'object-center'} transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
 
                   <!-- 잡지 타이포 가독성을 위한 상·하단 은은한 비네팅 -->
                   <div class="absolute inset-0 bg-gradient-to-b from-black/38 via-transparent to-black/68 transition-opacity duration-300 group-hover:opacity-90"></div>
 
-                  <!-- 상단 ELLE DECOR 스타일 초대형 제호 -->
+                  <!-- 상단 매거진 스타일 프로젝트별 영문 제호 (BAKERY / CLOTHES / COSMETIC / K-CRAFT) -->
                   <div class="absolute top-3 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
-                    <div class="flex items-center w-full">
+                    <div class="flex items-center w-full gap-1">
                       <span
-                        class="text-[9px] font-display font-medium tracking-[0.28em] uppercase leading-none shrink-0 mr-0.5"
+                        class="text-[8.5px] font-display font-medium tracking-[0.26em] uppercase leading-none shrink-0"
                         style="color: ${accent}; writing-mode: vertical-rl; transform: rotate(180deg); text-shadow: 0 1px 6px rgba(0,0,0,0.35);"
                       >HAEIN</span>
-                      <div class="relative flex-1 flex items-center justify-between font-display font-extralight leading-none tracking-[0.04em] text-[2.35rem] sm:text-[2.6rem] lg:text-[2.15rem] xl:text-[2.55rem]" style="color: ${accent}; text-shadow: 0 2px 10px rgba(0,0,0,0.28);">
-                        <span>D</span><span>E</span><span>C</span>
-                        <span class="relative inline-flex items-center justify-center">
-                          O
-                          <span class="absolute text-[6.5px] font-mono font-semibold tracking-[0.14em] uppercase" style="color: ${accent};">NO.${num}</span>
-                        </span>
-                        <span>R</span>
+                      <div class="relative flex-1 flex items-center justify-between font-display font-extralight leading-none tracking-[0.02em] ${mastheadSizeClass}" style="color: ${accent}; text-shadow: 0 2px 10px rgba(0,0,0,0.28);">
+                        ${mastheadLettersHtml}
                       </div>
                     </div>
                   </div>
 
                   <!-- 좌측 상단 잡지 메타 작은 텍스트 -->
-                  <div class="absolute top-[22%] left-3 text-[7.5px] leading-[1.35] font-sans text-white/85 drop-shadow-sm max-w-[68px]">
+                  <div class="absolute top-[22%] left-3 text-[7.5px] leading-[1.35] font-sans text-white/85 drop-shadow-sm max-w-[78px]">
                     <div class="font-semibold tracking-wider uppercase text-white">Spatial Issue</div>
                     <div>Interior &amp;</div>
                     <div>Architecture</div>
-                    <div class="mt-1 font-mono text-[7px] text-white/95">2026 ED.</div>
+                    <div class="mt-1 font-mono text-[7px] text-white/95">2026 · NO.${num}</div>
                   </div>
 
-                  <!-- 우측 중단 커버 스토리 타이포 (EXTRA-ORDINARY DESIGN 감성) -->
-                  <div class="absolute top-[33%] right-3 text-right leading-[1.06] pointer-events-none">
+                  <!-- 우측 중단 커버 스토리 타이포 (부채 팝업은 니치 부채 오브제를 가리지 않도록 상단 벽면으로 배치) -->
+                  <div class="absolute ${p.id === 'proj-04-fan-popup' ? 'top-[19%]' : 'top-[33%]'} right-3 text-right leading-[1.06] pointer-events-none">
                     <div class="text-[7.5px] font-mono tracking-[0.16em] uppercase text-white/85 mb-1.5 drop-shadow-sm">
                       PORTFOLIO BOOK<br/>${p.area}
                     </div>
@@ -10841,6 +10929,82 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
 
     // 모드 초기화 실행
     initPortfolioMode();
+
+    // 🖼️ [대문 배경 4작품 자동 크로스페이드 슬라이드쇼: 의류매장 → 부채 팝업 → 베이커리 카페 → 화장품 팝업] 🖼️
+    (function initHeroSlideshow() {
+      const slides = Array.from(document.querySelectorAll('#hero-bg-slideshow .hero-slide-img'));
+      const dots = Array.from(document.querySelectorAll('#hero-slide-controls .hero-slide-dot'));
+      const captionEl = document.getElementById('hero-slide-caption');
+      const controlsEl = document.getElementById('hero-slide-controls');
+      if (slides.length < 2) return;
+
+      let currentIdx = 0;
+      let timerId = null;
+      let initialTimerId = null;
+      const INITIAL_DELAY_MS = 1800;
+      const INTERVAL_MS = 3800;
+
+      function showSlide(nextIdx) {
+        currentIdx = (nextIdx + slides.length) % slides.length;
+        slides.forEach((img, idx) => {
+          img.classList.toggle('is-active', idx === currentIdx);
+        });
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('is-active', idx === currentIdx);
+        });
+        if (captionEl) {
+          captionEl.textContent = slides[currentIdx].dataset.slideLabel || '';
+        }
+      }
+
+      function startTimer(useInitialDelay = false) {
+        stopTimer();
+        if (useInitialDelay) {
+          initialTimerId = window.setTimeout(() => {
+            initialTimerId = null;
+            showSlide(currentIdx + 1);
+            timerId = window.setInterval(() => showSlide(currentIdx + 1), INTERVAL_MS);
+          }, INITIAL_DELAY_MS);
+        } else {
+          timerId = window.setInterval(() => showSlide(currentIdx + 1), INTERVAL_MS);
+        }
+      }
+
+      function stopTimer() {
+        if (initialTimerId !== null) {
+          window.clearTimeout(initialTimerId);
+          initialTimerId = null;
+        }
+        if (timerId !== null) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = parseInt(dot.dataset.slideIdx || '0', 10);
+          showSlide(idx);
+          startTimer(false);
+        });
+      });
+
+      if (controlsEl) {
+        controlsEl.addEventListener('mouseenter', stopTimer);
+        controlsEl.addEventListener('mouseleave', () => startTimer(false));
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopTimer();
+        } else {
+          startTimer(false);
+        }
+      });
+
+      showSlide(0);
+      startTimer(true);
+    })();
 
     // 🛡️ [저작권 보호: 이미지 우클릭/드래그 저장 방지 & 워터마크 작성자명 동기화] 🛡️
     (function initImageProtection() {

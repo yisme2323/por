@@ -11190,6 +11190,86 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
         }
       });
     })();
+
+    // 👁️ [관리자 전용 방문자 카운터 (Today / Total · KST 기준 · 일반 방문자 100% 은폐)] 👁️
+    (function initVisitorCounter() {
+      const NAMESPACE = 'yisme2323-por-v1';
+      const API_BASE = 'https://abacus.jasoncameron.dev';
+      const STORAGE_KEY = 'por_visit_kst_date_v1';
+
+      function getKstDateKey() {
+        const now = new Date();
+        const kst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+        const y = kst.getUTCFullYear();
+        const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(kst.getUTCDate()).padStart(2, '0');
+        return `day-${y}-${m}-${d}`;
+      }
+
+      async function fetchCount(action, key) {
+        try {
+          const res = await fetch(`${API_BASE}/${action}/${NAMESPACE}/${key}`, { cache: 'no-store' });
+          if (res.status === 404) return 0;
+          if (!res.ok) return null;
+          const data = await res.json();
+          return typeof data.value === 'number' ? data.value : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function renderVisitorBadge(todayVal, totalVal) {
+        const tStr = todayVal === null ? '-' : todayVal.toLocaleString();
+        const aStr = totalVal === null ? '-' : totalVal.toLocaleString();
+        const todayEl = document.getElementById('admin-visitor-today');
+        const totalEl = document.getElementById('admin-visitor-total');
+        if (todayEl) todayEl.textContent = tStr;
+        if (totalEl) totalEl.textContent = aStr;
+      }
+
+      window.refreshVisitorCounter = async function(showToast) {
+        const todayKey = getKstDateKey();
+        const [todayVal, totalVal] = await Promise.all([
+          fetchCount('get', todayKey),
+          fetchCount('get', 'total')
+        ]);
+        renderVisitorBadge(todayVal, totalVal);
+        if (showToast && typeof showUploadToast === 'function') {
+          const tStr = todayVal === null ? '-' : todayVal.toLocaleString();
+          const aStr = totalVal === null ? '-' : totalVal.toLocaleString();
+          showUploadToast(`방문자 현황 갱신 — 오늘 ${tStr}명 · 누적 ${aStr}명`);
+        }
+      };
+
+      async function trackAndLoad() {
+        const todayKey = getKstDateKey();
+        const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const isAdminParam = new URLSearchParams(location.search).has('admin');
+        let alreadyCounted = false;
+        try {
+          alreadyCounted = localStorage.getItem(STORAGE_KEY) === todayKey;
+        } catch (_) {}
+
+        const shouldHit = !isLocal && !isAdminParam && !alreadyCounted;
+        const action = shouldHit ? 'hit' : 'get';
+
+        const [todayVal, totalVal] = await Promise.all([
+          fetchCount(action, todayKey),
+          fetchCount(action, 'total')
+        ]);
+
+        if (shouldHit && todayVal !== null) {
+          try { localStorage.setItem(STORAGE_KEY, todayKey); } catch (_) {}
+        }
+        renderVisitorBadge(todayVal, totalVal);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', trackAndLoad);
+      } else {
+        trackAndLoad();
+      }
+    })();
   </script>
 
   <!-- 🖼️ [전체보기 화보 풀스크린 팝아웃 라이트박스 (이미지 또는 허공 클릭 시 원위치 · 60fps 최적화)] 🖼️ -->
@@ -11251,10 +11331,21 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
 
   <!-- ⭐️ [플로팅 관리자 바: 인증된 본인에게만 표시됨 (일반 방문자에게는 100% 숨김)] ⭐️ -->
   <div id="portfolio-mode-toggle-btn" class="mode-floating-btn flex items-center gap-1 shadow-2xl">
+    <button
+      type="button"
+      onclick="refreshVisitorCounter(true)"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-l-full bg-amber-950/95 hover:bg-amber-900 text-amber-200 font-mono text-xs font-semibold border-t border-b border-l border-amber-700/80 shadow-sm cursor-pointer transition-all"
+      title="관리자 전용 방문자 통계 (한국시간 기준 · 클릭 시 새로고침)"
+    >
+      <span>👁</span>
+      <span>Today <strong id="admin-visitor-today" class="text-white">-</strong></span>
+      <span class="hidden sm:inline opacity-40">/</span>
+      <span class="hidden sm:inline">Total <strong id="admin-visitor-total" class="text-white">-</strong></span>
+    </button>
     <button 
       type="button" 
       onclick="exportCurrentWebsiteHTML()" 
-      class="flex items-center gap-1.5 px-3 py-1.5 rounded-l-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold border-t border-b border-l border-emerald-400 shadow-sm cursor-pointer transition-all"
+      class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold border-t border-b border-emerald-400 shadow-sm cursor-pointer transition-all"
       title="현재 수정한 모든 내용이 영구 반영된 index.html 파일을 다운로드합니다"
     >
       <span>💾</span>

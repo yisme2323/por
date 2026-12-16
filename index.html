@@ -5618,13 +5618,13 @@
             </div>
           </div>
 
-          <!-- DYNAMIC PAGINATED COVER LETTER (자기소개서 문항별 A4 멀티페이지 분할 인쇄) -->
+          <!-- DYNAMIC PAGINATED COVER LETTER (자기소개서 A4 1장 우선 맞춤 인쇄) -->
           ${(() => {
             const coverItems = COVER_LETTER_DATA.items || [];
             const totalCoverChars = coverItems.reduce((acc, it) => acc + (it.content || '').length, 0);
 
             let coverPages = [];
-            if (totalCoverChars <= 900 && coverItems.length <= 2) {
+            if (totalCoverChars <= 2400 && coverItems.length <= 5) {
               coverPages = [coverItems];
             } else {
               for (let i = 0; i < coverItems.length; i += 2) {
@@ -5633,6 +5633,7 @@
             }
             if (coverPages.length === 0) coverPages = [[]];
 
+            const isSingleCoverPage = (coverPages.length === 1 && coverItems.length >= 3);
             const totalPrintPages = 1 + coverPages.length;
 
             return coverPages.map((pageItems, pIdx) => {
@@ -5644,10 +5645,10 @@
               <!-- PAGE ${pageNum}: 자기소개서 (${pIdx + 1}/${coverPages.length}) -->
               <div class="resume-card-page" style="page-break-after: ${isLastCoverPage ? 'avoid' : 'always'}; break-after: ${isLastCoverPage ? 'avoid' : 'page'};">
                 <div>
-                  <div class="border-b-2 border-stone-900 pb-2 flex justify-between items-end">
+                  <div class="border-b-2 border-stone-900 ${isSingleCoverPage ? 'pb-1.5' : 'pb-2'} flex justify-between items-end">
                     <div>
                       <span class="text-[10px] font-mono uppercase text-stone-500 tracking-wider">${COVER_LETTER_DATA.headerTitle || 'Interior Architect Cover Letter'}</span>
-                      <h1 class="text-2xl font-bold tracking-tight text-stone-950 mt-0.5 font-display">${COVER_LETTER_DATA.mainTitle || '자 기 소 개 서'}${isFirstCoverPage ? '' : ' <span class="text-lg font-normal text-stone-600">(계속)</span>'}</h1>
+                      <h1 class="${isSingleCoverPage ? 'text-xl' : 'text-2xl'} font-bold tracking-tight text-stone-950 mt-0.5 font-display">${COVER_LETTER_DATA.mainTitle || '자 기 소 개 서'}${isFirstCoverPage ? '' : ' <span class="text-lg font-normal text-stone-600">(계속)</span>'}</h1>
                       <p class="text-xs text-stone-600 font-light">${COVER_LETTER_DATA.subtitle || `지원자: ${RESUME_DATA.name || '김 민 재'}`}</p>
                     </div>
                     <div class="text-right text-xs font-mono text-stone-500 space-y-0.5">
@@ -5656,14 +5657,14 @@
                     </div>
                   </div>
 
-                  <div class="mt-4 space-y-4 text-xs text-stone-800 leading-relaxed font-light">
+                  <div class="${isSingleCoverPage ? 'mt-3 space-y-2.5' : 'mt-4 space-y-4'} text-xs text-stone-800 font-light">
                     ${pageItems.map(item => `
-                      <div class="space-y-1.5">
-                        <h3 class="font-bold text-stone-950 text-xs border-b border-stone-200 pb-1 font-display flex items-center justify-between">
+                      <div class="${isSingleCoverPage ? 'space-y-1' : 'space-y-1.5'}">
+                        <h3 class="font-bold text-stone-950 ${isSingleCoverPage ? 'text-[11px]' : 'text-xs'} border-b border-stone-200 pb-0.5 font-display flex items-center justify-between">
                           <span>${item.title}</span>
-                          ${item.targetChars ? `<span class="text-[10px] font-mono text-stone-500 font-normal">[공백 포함 ${(item.content || '').length}자 / 목표 ${item.targetChars}자]</span>` : ''}
+                          ${item.targetChars ? `<span class="text-[9.5px] font-mono text-stone-500 font-normal">[공백 포함 ${(item.content || '').length}자 / 목표 ${item.targetChars}자]</span>` : ''}
                         </h3>
-                        <p class="text-stone-700 text-[11px] whitespace-pre-line leading-relaxed">
+                        <p class="text-stone-700 ${isSingleCoverPage ? 'text-[10px] leading-[1.52]' : 'text-[11px] leading-relaxed'} whitespace-pre-line">
                           ${item.content}
                         </p>
                       </div>

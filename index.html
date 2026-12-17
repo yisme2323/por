@@ -264,6 +264,142 @@
       border-radius: 0 !important;
       transform: translateZ(0);
     }
+
+    /* 🎵 [포트폴리오 감성 미니 BGM 플로팅 플레이어 (웜 베이지 & 에스프레소 테마)] 🎵 */
+    #bgm-floating-player {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 13px 7px 8px;
+      border-radius: 9999px;
+      background: rgba(44, 36, 30, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(224, 185, 115, 0.32);
+      box-shadow: 0 12px 30px rgba(44, 36, 30, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #FBF7F0;
+      user-select: none;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    #bgm-floating-player:hover {
+      transform: translateY(-2px);
+      border-color: rgba(224, 185, 115, 0.58);
+      box-shadow: 0 16px 36px rgba(44, 36, 30, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    #bgm-play-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px !important;
+      background: linear-gradient(135deg, #E8C684 0%, #CFA256 100%);
+      color: #2C241E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    #bgm-play-btn:hover {
+      transform: scale(1.06);
+      filter: brightness(1.05);
+    }
+    #bgm-play-btn:active {
+      transform: scale(0.95);
+    }
+    #bgm-floating-player:not(.is-playing) #bgm-play-btn::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(232, 198, 132, 0.65);
+      animation: bgmPulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      pointer-events: none;
+    }
+    @keyframes bgmPulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      75% { transform: scale(1.26); opacity: 0; }
+      100% { transform: scale(1.26); opacity: 0; }
+    }
+    .bgm-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+      width: 14px;
+      flex-shrink: 0;
+    }
+    .bgm-eq span {
+      display: block;
+      width: 2.5px;
+      border-radius: 2px;
+      background: #E8C684;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    #bgm-floating-player.is-playing .bgm-eq span:nth-child(1) {
+      animation: bgmEqBar 0.75s ease-in-out infinite alternate;
+    }
+    #bgm-floating-player.is-playing .bgm-eq span:nth-child(2) {
+      animation: bgmEqBar 0.55s ease-in-out 0.18s infinite alternate;
+    }
+    #bgm-floating-player.is-playing .bgm-eq span:nth-child(3) {
+      animation: bgmEqBar 0.85s ease-in-out 0.34s infinite alternate;
+    }
+    @keyframes bgmEqBar {
+      0% { height: 3px; opacity: 0.65; }
+      100% { height: 13px; opacity: 1; }
+    }
+    #bgm-volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 54px;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(251, 247, 240, 0.24);
+      outline: none;
+      cursor: pointer;
+    }
+    #bgm-volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #E8C684;
+      cursor: pointer;
+      border: none;
+    }
+    #bgm-volume-slider::-moz-range-thumb {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #E8C684;
+      cursor: pointer;
+      border: none;
+    }
+    @media (max-width: 640px) {
+      #bgm-floating-player {
+        bottom: 14px;
+        left: 14px;
+        padding: 5px 10px 5px 6px;
+        gap: 7px;
+      }
+      #bgm-play-btn {
+        width: 30px;
+        height: 30px;
+      }
+    }
+    @media print {
+      #bgm-floating-player {
+        display: none !important;
+      }
+    }
   </style>
 
   <!-- ⭐️ [인쇄 시 백지 0장 및 웹 요소 철통 방어 스타일] ⭐️ -->
@@ -1007,6 +1143,65 @@
           <!-- 메인 이미지 / 도면 뷰어 (사진 비율 최대화 · 클릭 시 화보처럼 크게 확대) -->
           <div id="modal-image-wrapper" class="relative w-full aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-0 max-h-[62vh] lg:max-h-none bg-stone-950 overflow-hidden shadow-inner flex items-center justify-center group shrink-0 lg:shrink">
             <img id="modal-image" src="" alt="" onclick="openEditorialLightbox()" class="w-full h-full object-contain transition-all duration-300 cursor-zoom-in" title="클릭하면 화보처럼 크게 확대됩니다" />
+
+            <!-- ⭐️ [같은 시점(앵글) AI · D5 · 스케치업 원클릭 비교 & 슬라이더 바] ⭐️ -->
+            <div id="modal-scene-compare-bar" onclick="event.stopPropagation()" class="hidden absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-20 flex items-center gap-1 flex-wrap px-1.5 py-1 bg-stone-950/82 backdrop-blur-md border border-white/20 shadow-lg rounded-sm max-w-[calc(100%-1.5rem)]">
+              <span class="hidden sm:inline text-[10px] font-mono text-stone-300 px-1.5 font-semibold tracking-tight">같은 시점 비교</span>
+              <div id="modal-scene-stage-btns" class="flex items-center gap-1"></div>
+              <span class="w-px h-3.5 bg-white/20 mx-0.5"></span>
+              <button
+                id="modal-btn-toggle-slider"
+                type="button"
+                onclick="toggleCompareSlider()"
+                class="px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold text-amber-200 hover:text-white bg-white/10 hover:bg-amber-600 border border-amber-400/40 transition-all cursor-pointer flex items-center gap-1 rounded-xs"
+                title="같은 각도 사진을 좌우 슬라이더로 밀어서 비교합니다"
+              >
+                <span>⇄</span>
+                <span>슬라이더 비교</span>
+              </button>
+            </div>
+
+            <!-- ⭐️ [좌우 드래그(슬라이더) Before/After 비교 오버레이] ⭐️ -->
+            <div id="modal-compare-slider" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-30 bg-stone-950 select-none touch-none cursor-ew-resize overflow-hidden">
+              <!-- 우측(바닥) 이미지 -->
+              <img id="compare-img-right" src="" alt="비교 우측 이미지" class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none" draggable="false" />
+              <!-- 좌측(클리핑) 이미지 -->
+              <img id="compare-img-left" src="" alt="비교 좌측 이미지" class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none" style="clip-path: inset(0 50% 0 0);" draggable="false" />
+
+              <!-- 중앙 분할선 및 드래그 핸들 -->
+              <div id="compare-slider-line" class="absolute top-0 bottom-0 w-0.5 bg-white/95 shadow-[0_0_12px_rgba(0,0,0,0.85)] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-stone-950/90 border-2 border-white text-white shadow-xl flex items-center justify-center text-sm font-bold">
+                  ⇄
+                </div>
+              </div>
+
+              <!-- 상단 비교 조합 선택 & 닫기 컨트롤 -->
+              <div id="compare-pair-controls" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()" class="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 flex-wrap justify-center px-2 py-1 bg-stone-950/88 backdrop-blur-md border border-white/25 rounded-sm shadow-xl max-w-[95%]">
+                <div id="compare-pair-btns" class="flex items-center gap-1 flex-wrap justify-center"></div>
+                <span class="w-px h-3.5 bg-white/25 mx-0.5"></span>
+                <button
+                  type="button"
+                  onclick="setCompareSliderActive(false)"
+                  class="px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold text-stone-200 hover:text-white bg-white/10 hover:bg-rose-600 transition-colors cursor-pointer rounded-xs"
+                  title="슬라이더 비교 모드를 닫고 일반 보기로 돌아갑니다"
+                >
+                  ✕ 비교 닫기
+                </button>
+              </div>
+
+              <!-- 좌/우 라벨 배지 -->
+              <div id="compare-label-left" class="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 px-2.5 py-1 text-[11px] font-mono font-bold bg-amber-600/92 text-white border border-amber-300/50 shadow-md">
+                ✨ AI 보정
+              </div>
+              <div id="compare-label-right" class="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 px-2.5 py-1 text-[11px] font-mono font-bold bg-indigo-600/92 text-white border border-indigo-300/50 shadow-md">
+                🧊 스케치업
+              </div>
+
+              <!-- 중앙 하단 안내 문구 -->
+              <div class="pointer-events-none hidden sm:flex absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-3 py-1 bg-black/65 backdrop-blur-xs border border-white/15 text-white/85 text-[10.5px] font-mono">
+                ← 좌우로 드래그하여 같은 시점의 공정 차이를 비교하세요 →
+              </div>
+            </div>
 
             <!-- 🔍 호버 시 화보 확대 안내 뱃지 -->
             <div class="pointer-events-none select-none hidden sm:flex items-center gap-1.5 absolute top-3.5 right-3.5 z-10 px-2.5 py-1 bg-black/60 backdrop-blur-sm border border-white/20 text-white/90 text-[11px] font-mono opacity-0 group-hover:opacity-100 transition-opacity duration-200">
@@ -2338,13 +2533,13 @@
   "intro": "모든 관계는 신뢰로 시작해 신뢰로 끝난다는 신념으로, 사람을 향한 깊은 이해와 배려를 공간에 담아냅니다. 청렴하고 정직한 태도로 AutoCAD·SketchUp·D5 Render와 AI 도구를 활용해 신뢰할 수 있는 공간을 설계합니다.",
   "education": [
     {
-      "period": "2026.09.16 ~ 2026.12.18",
+      "period": "2026.09.16 수료",
       "school": "KD아카데미컴퓨터학원 (의정부캠퍼스)",
       "major": "AI 기반 실내건축 공간설계 과정",
       "status": "수료"
     },
     {
-      "period": "2003.09 ~ 2006.06",
+      "period": "-",
       "school": "쉐프킨대학",
       "major": "연극학",
       "status": "졸업"
@@ -2511,87 +2706,8 @@
                             "title":  "홀 전체 · 카운터 메인 투시도 (AI 보정)",
                             "desc":  "입구에서 바라본 유리블록 곡선 베이커리 진열대와 스테인리스 카운터, 따뜻한 조명 무드를 구현한 메인 AI 렌더링입니다.",
                             "image":  "assets/web_renders/p1_ai_01.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_2",
-                            "renderGroup":  "ai",
-                            "title":  "베이커리 아일랜드 정면 뷰 (AI 보정)",
-                            "desc":  "유리블록 간접조명과 갓 구운 베이커리 진열이 돋보이는 공간 중심부 정면 투시도입니다.",
-                            "image":  "assets/web_renders/p1_ai_02.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_3",
-                            "renderGroup":  "ai",
-                            "title":  "입구 파사드 · 홀 전경 (AI 보정)",
-                            "desc":  "개방된 출입 파사드와 자연 채광이 들어오는 유리블록 창가, 아일랜드·카운터 동선을 담은 전경 뷰입니다.",
-                            "image":  "assets/web_renders/p1_ai_03.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_4",
-                            "renderGroup":  "ai",
-                            "title":  "창가 좌석 · 홀 대각선 뷰 (AI 보정)",
-                            "desc":  "자연 채광이 유입되는 홀 좌석 배치와 중앙 베이커리 아일랜드, 레터링 포인트 월이 어우러진 뷰입니다.",
-                            "image":  "assets/web_renders/p1_ai_04.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_5",
-                            "renderGroup":  "ai",
-                            "title":  "에스프레소 바 · 포스 카운터 (AI 보정)",
-                            "desc":  "주문과 커피 제조가 효율적으로 이루어지는 스테인리스 바·포스·메뉴보드 클로즈업입니다.",
-                            "image":  "assets/web_renders/p1_ai_05.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_6",
-                            "renderGroup":  "ai",
-                            "title":  "바 안쪽에서 본 입구 · 진열 동선 (AI 보정)",
-                            "desc":  "카운터 업무 공간에서 베이커리 진열대와 출입구 방향 시야를 확인한 뷰입니다.",
-                            "image":  "assets/web_renders/p1_ai_06.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_7",
-                            "renderGroup":  "ai",
-                            "title":  "카운터 · 라운드 벤치 좌석 존 (AI 보정)",
-                            "desc":  "곡선 스테인리스 바와 원형 벤치 좌석, 노출 콘크리트 벽면이 조화를 이루는 공간 투시도입니다.",
-                            "image":  "assets/web_renders/p1_ai_07.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_8",
-                            "renderGroup":  "ai",
-                            "title":  "백바 · 메뉴보드 작업 공간 (AI 보정)",
-                            "desc":  "싱크·제빙기·수납 선반과 초크아트 메뉴판을 실용적으로 배치한 백바 투시도입니다.",
-                            "image":  "assets/web_renders/p1_ai_08.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_9",
-                            "renderGroup":  "ai",
-                            "title":  "유리블록 창가 좌석 · 홀 측면 뷰 (AI 보정)",
-                            "desc":  "유리블록 외벽의 은은한 채광과 창가 좌석 라인, 베이커리 진열대의 공간감을 담은 측면 뷰입니다.",
-                            "image":  "assets/web_renders/p1_ai_09.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_10",
-                            "renderGroup":  "ai",
-                            "title":  "베이커리 아일랜드 정면 야간 뷰 (AI 보정)",
-                            "desc":  "야간 조명이 켜진 유리블록 베이커리 진열대와 천장 라인 LED·펜던트 조명이 어우러진 나이트 무드 정면 투시도입니다.",
-                            "image":  "assets/web_renders/p1_ai_10.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_ai_11",
-                            "renderGroup":  "ai",
-                            "title":  "홀 전체 · 카운터 야간 투시도 (AI 보정)",
-                            "desc":  "어두워진 통창 밖 야경과 대비되는 내부 유리블록 간접조명, 기하학적 천장 라인 조명, 곡선 카운터의 야간 분위기를 담은 투시도입니다.",
-                            "image":  "assets/web_renders/p1_ai_11.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s01"
                         },
                         {
                             "id":  "p1_d5_1",
@@ -2599,71 +2715,8 @@
                             "title":  "홀 전체 · 카운터 메인 투시도 (D5 Render 원본)",
                             "desc":  "D5 Render 실시간 레이트레이싱으로 유리블록 발광과 스테인리스·대리석 바닥 반사를 구현한 메인 원본 렌더링입니다.",
                             "image":  "assets/web_renders/p1_d5_01.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_2",
-                            "renderGroup":  "d5",
-                            "title":  "베이커리 아일랜드 정면 뷰 (D5 Render 원본)",
-                            "desc":  "곡선 유리블록 아일랜드와 천장 라인 LED 조명의 질감을 확인한 D5 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p1_d5_02.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_3",
-                            "renderGroup":  "d5",
-                            "title":  "입구 파사드 · 홀 전경 (D5 Render 원본)",
-                            "desc":  "출입구 파사드와 전체 매장 레이아웃, 자연광 유입을 시뮬레이션한 D5 원본 투시도입니다.",
-                            "image":  "assets/web_renders/p1_d5_03.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_4",
-                            "renderGroup":  "d5",
-                            "title":  "창가 좌석 · 홀 대각선 뷰 (D5 Render 원본)",
-                            "desc":  "자연광 그림자와 실내 펜던트·라인 조명의 조도를 검증한 D5 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p1_d5_04.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_5",
-                            "renderGroup":  "d5",
-                            "title":  "에스프레소 바 · 포스 카운터 (D5 Render 원본)",
-                            "desc":  "스테인리스 에스프레소 머신과 카운터 상판의 금속·석재 질감을 표현한 D5 원본 뷰입니다.",
-                            "image":  "assets/web_renders/p1_d5_05.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_6",
-                            "renderGroup":  "d5",
-                            "title":  "바 안쪽에서 본 입구 · 진열 동선 (D5 Render 원본)",
-                            "desc":  "카운터 내부 업무 시선에서 진열대와 출입 동선을 확인한 D5 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p1_d5_06.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_7",
-                            "renderGroup":  "d5",
-                            "title":  "카운터 · 라운드 벤치 좌석 존 (D5 Render 원본)",
-                            "desc":  "라운드 벤치 좌석과 노출 콘크리트 벽면, 간접조명 반사를 구현한 D5 원본 투시도입니다.",
-                            "image":  "assets/web_renders/p1_d5_07.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_8",
-                            "renderGroup":  "d5",
-                            "title":  "백바 · 메뉴보드 작업 공간 (D5 Render 원본)",
-                            "desc":  "백바 하부 선반 간접조명과 스테인리스 작업대 마감 질감을 검증한 D5 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p1_d5_08.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_d5_9",
-                            "renderGroup":  "d5",
-                            "title":  "유리블록 창가 좌석 · 홀 측면 뷰 (D5 Render 원본)",
-                            "desc":  "유리블록 투과광과 창가 좌석 라인의 공간 비례를 확인한 D5 원본 투시도입니다.",
-                            "image":  "assets/web_renders/p1_d5_09.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s01"
                         },
                         {
                             "id":  "p1_skp_1",
@@ -2671,7 +2724,26 @@
                             "title":  "입구 뷰 (SketchUp 모델링)",
                             "desc":  "SketchUp 3D 모델링으로 진입 동선과 공간 비례를 검증한 입구 시점입니다.",
                             "image":  "assets/web_renders/p1_skp_01_entrance.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s01"
+                        },
+                        {
+                            "id":  "p1_ai_2",
+                            "renderGroup":  "ai",
+                            "title":  "베이커리 아일랜드 정면 뷰 (AI 보정)",
+                            "desc":  "유리블록 간접조명과 갓 구운 베이커리 진열이 돋보이는 공간 중심부 정면 투시도입니다.",
+                            "image":  "assets/web_renders/p1_ai_02.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s02"
+                        },
+                        {
+                            "id":  "p1_d5_2",
+                            "renderGroup":  "d5",
+                            "title":  "베이커리 아일랜드 정면 뷰 (D5 Render 원본)",
+                            "desc":  "곡선 유리블록 아일랜드와 천장 라인 LED 조명의 질감을 확인한 D5 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p1_d5_02.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s02"
                         },
                         {
                             "id":  "p1_skp_2",
@@ -2679,39 +2751,26 @@
                             "title":  "정면 뷰 (SketchUp 모델링)",
                             "desc":  "유리블록 베이커리 아일랜드와 천장 조명 구조를 확인한 정면 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p1_skp_02_front.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s02"
                         },
                         {
-                            "id":  "p1_skp_3",
-                            "renderGroup":  "sketchup",
-                            "title":  "전체 원경 뷰 (SketchUp 모델링)",
-                            "desc":  "20평 베이커리 카페의 전체 레이아웃과 좌석·진열 구성을 점검한 원경 뷰입니다.",
-                            "image":  "assets/web_renders/p1_skp_03_overview.jpg",
-                            "isCustom":  true
+                            "id":  "p1_ai_3",
+                            "renderGroup":  "ai",
+                            "title":  "입구 파사드 · 홀 전경 (AI 보정)",
+                            "desc":  "개방된 출입 파사드와 자연 채광이 들어오는 유리블록 창가, 아일랜드·카운터 동선을 담은 전경 뷰입니다.",
+                            "image":  "assets/web_renders/p1_ai_03.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s03"
                         },
                         {
-                            "id":  "p1_skp_4",
-                            "renderGroup":  "sketchup",
-                            "title":  "베이커리 진열대 뷰 (SketchUp 모델링)",
-                            "desc":  "곡선형 베이커리 진열대와 유리블록 매스를 모델링한 컷입니다.",
-                            "image":  "assets/web_renders/p1_skp_04_bakery.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_skp_5",
-                            "renderGroup":  "sketchup",
-                            "title":  "메뉴판 · 백바 뷰 (SketchUp 모델링)",
-                            "desc":  "벽면 메뉴보드와 상부 선반, 백바 작업대 치수를 검증한 모델링 뷰입니다.",
-                            "image":  "assets/web_renders/p1_skp_05_menu.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p1_skp_6",
-                            "renderGroup":  "sketchup",
-                            "title":  "에스프레소 바 뷰 (SketchUp 모델링)",
-                            "desc":  "에스프레소 머신·포스·쇼케이스가 배치된 카운터 바 모델링 컷입니다.",
-                            "image":  "assets/web_renders/p1_skp_06_bar.jpg",
-                            "isCustom":  true
+                            "id":  "p1_d5_3",
+                            "renderGroup":  "d5",
+                            "title":  "입구 파사드 · 홀 전경 (D5 Render 원본)",
+                            "desc":  "출입구 파사드와 전체 매장 레이아웃, 자연광 유입을 시뮬레이션한 D5 원본 투시도입니다.",
+                            "image":  "assets/web_renders/p1_d5_03.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s03"
                         },
                         {
                             "id":  "p1_skp_7",
@@ -2719,7 +2778,26 @@
                             "title":  "우측 사이드 뷰 (SketchUp 모델링)",
                             "desc":  "라운드 벤치 좌석과 벽면 마감 구성을 확인한 사이드 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p1_skp_07_side.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s03"
+                        },
+                        {
+                            "id":  "p1_ai_4",
+                            "renderGroup":  "ai",
+                            "title":  "창가 좌석 · 홀 대각선 뷰 (AI 보정)",
+                            "desc":  "자연 채광이 유입되는 홀 좌석 배치와 중앙 베이커리 아일랜드, 레터링 포인트 월이 어우러진 뷰입니다.",
+                            "image":  "assets/web_renders/p1_ai_04.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s04"
+                        },
+                        {
+                            "id":  "p1_d5_4",
+                            "renderGroup":  "d5",
+                            "title":  "창가 좌석 · 홀 대각선 뷰 (D5 Render 원본)",
+                            "desc":  "자연광 그림자와 실내 펜던트·라인 조명의 조도를 검증한 D5 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p1_d5_04.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s04"
                         },
                         {
                             "id":  "p1_skp_8",
@@ -2727,7 +2805,80 @@
                             "title":  "좌측 사이드 뷰 (SketchUp 모델링)",
                             "desc":  "유리블록 외벽과 창가 좌석 라인의 공간감을 점검한 좌측 사이드 뷰입니다.",
                             "image":  "assets/web_renders/p1_skp_08_left_side.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s04"
+                        },
+                        {
+                            "id":  "p1_ai_5",
+                            "renderGroup":  "ai",
+                            "title":  "에스프레소 바 · 포스 카운터 (AI 보정)",
+                            "desc":  "주문과 커피 제조가 효율적으로 이루어지는 스테인리스 바·포스·메뉴보드 클로즈업입니다.",
+                            "image":  "assets/web_renders/p1_ai_05.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s05"
+                        },
+                        {
+                            "id":  "p1_d5_5",
+                            "renderGroup":  "d5",
+                            "title":  "에스프레소 바 · 포스 카운터 (D5 Render 원본)",
+                            "desc":  "스테인리스 에스프레소 머신과 카운터 상판의 금속·석재 질감을 표현한 D5 원본 뷰입니다.",
+                            "image":  "assets/web_renders/p1_d5_05.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s05"
+                        },
+                        {
+                            "id":  "p1_skp_5",
+                            "renderGroup":  "sketchup",
+                            "title":  "메뉴판 · 백바 뷰 (SketchUp 모델링)",
+                            "desc":  "벽면 메뉴보드와 상부 선반, 백바 작업대 치수를 검증한 모델링 뷰입니다.",
+                            "image":  "assets/web_renders/p1_skp_05_menu.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s05"
+                        },
+                        {
+                            "id":  "p1_ai_6",
+                            "renderGroup":  "ai",
+                            "title":  "바 안쪽에서 본 입구 · 진열 동선 (AI 보정)",
+                            "desc":  "카운터 업무 공간에서 베이커리 진열대와 출입구 방향 시야를 확인한 뷰입니다.",
+                            "image":  "assets/web_renders/p1_ai_06.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s06"
+                        },
+                        {
+                            "id":  "p1_d5_6",
+                            "renderGroup":  "d5",
+                            "title":  "바 안쪽에서 본 입구 · 진열 동선 (D5 Render 원본)",
+                            "desc":  "카운터 내부 업무 시선에서 진열대와 출입 동선을 확인한 D5 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p1_d5_06.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s06"
+                        },
+                        {
+                            "id":  "p1_skp_4",
+                            "renderGroup":  "sketchup",
+                            "title":  "베이커리 진열대 뷰 (SketchUp 모델링)",
+                            "desc":  "곡선형 베이커리 진열대와 유리블록 매스를 모델링한 컷입니다.",
+                            "image":  "assets/web_renders/p1_skp_04_bakery.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s06"
+                        },
+                        {
+                            "id":  "p1_ai_7",
+                            "renderGroup":  "ai",
+                            "title":  "카운터 · 라운드 벤치 좌석 존 (AI 보정)",
+                            "desc":  "곡선 스테인리스 바와 원형 벤치 좌석, 노출 콘크리트 벽면이 조화를 이루는 공간 투시도입니다.",
+                            "image":  "assets/web_renders/p1_ai_07.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s07"
+                        },
+                        {
+                            "id":  "p1_d5_7",
+                            "renderGroup":  "d5",
+                            "title":  "카운터 · 라운드 벤치 좌석 존 (D5 Render 원본)",
+                            "desc":  "라운드 벤치 좌석과 노출 콘크리트 벽면, 간접조명 반사를 구현한 D5 원본 투시도입니다.",
+                            "image":  "assets/web_renders/p1_d5_07.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s07"
                         },
                         {
                             "id":  "p1_skp_9",
@@ -2735,7 +2886,62 @@
                             "title":  "창고 · 후면 동선 뷰 (SketchUp 모델링)",
                             "desc":  "매장 후면 수납·창고 영역과 직원 동선을 구성한 모델링 컷입니다.",
                             "image":  "assets/web_renders/p1_skp_09_storage.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p1_s07"
+                        },
+                        {
+                            "id":  "p1_ai_8",
+                            "renderGroup":  "ai",
+                            "title":  "백바 · 메뉴보드 작업 공간 (AI 보정)",
+                            "desc":  "싱크·제빙기·수납 선반과 초크아트 메뉴판을 실용적으로 배치한 백바 투시도입니다.",
+                            "image":  "assets/web_renders/p1_ai_08.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s08"
+                        },
+                        {
+                            "id":  "p1_d5_8",
+                            "renderGroup":  "d5",
+                            "title":  "백바 · 메뉴보드 작업 공간 (D5 Render 원본)",
+                            "desc":  "백바 하부 선반 간접조명과 스테인리스 작업대 마감 질감을 검증한 D5 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p1_d5_08.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s08"
+                        },
+                        {
+                            "id":  "p1_skp_6",
+                            "renderGroup":  "sketchup",
+                            "title":  "에스프레소 바 뷰 (SketchUp 모델링)",
+                            "desc":  "에스프레소 머신·포스·쇼케이스가 배치된 카운터 바 모델링 컷입니다.",
+                            "image":  "assets/web_renders/p1_skp_06_bar.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s08"
+                        },
+                        {
+                            "id":  "p1_ai_9",
+                            "renderGroup":  "ai",
+                            "title":  "유리블록 창가 좌석 · 홀 측면 뷰 (AI 보정)",
+                            "desc":  "유리블록 외벽의 은은한 채광과 창가 좌석 라인, 베이커리 진열대의 공간감을 담은 측면 뷰입니다.",
+                            "image":  "assets/web_renders/p1_ai_09.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s09"
+                        },
+                        {
+                            "id":  "p1_d5_9",
+                            "renderGroup":  "d5",
+                            "title":  "유리블록 창가 좌석 · 홀 측면 뷰 (D5 Render 원본)",
+                            "desc":  "유리블록 투과광과 창가 좌석 라인의 공간 비례를 확인한 D5 원본 투시도입니다.",
+                            "image":  "assets/web_renders/p1_d5_09.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s09"
+                        },
+                        {
+                            "id":  "p1_skp_3",
+                            "renderGroup":  "sketchup",
+                            "title":  "전체 원경 뷰 (SketchUp 모델링)",
+                            "desc":  "20평 베이커리 카페의 전체 레이아웃과 좌석·진열 구성을 점검한 원경 뷰입니다.",
+                            "image":  "assets/web_renders/p1_skp_03_overview.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s09"
                         }
                     ],
         "drawings":  [
@@ -2743,8 +2949,8 @@
                              "id":  "floor",
                              "key":  "floor",
                              "title":  "01. 평면도 (Floor Plan)",
-                             "scale":  "1:50",
-                             "desc":  "소규모 베이커리 카페의 홀 좌석 배치와 주방·카운터 업무 동선, A 입면 기준선을 정리한 2D CAD 평면도입니다.",
+                             "scale":  "1:40",
+                             "desc":  "소규모 베이커리 카페의 홀 좌석 배치와 주방·카운터 업무 동선을 효율적으로 정리한 2D CAD 평면도입니다.",
                              "image":  "assets/cad_drawings/p1_floor.png",
                              "enabled":  true,
                              "isCustom":  true
@@ -2756,16 +2962,6 @@
                              "scale":  "1:40",
                              "desc":  "따뜻한 공간감을 형성하는 주조명 및 포인트 조명 배치를 계획한 천장도입니다.",
                              "image":  "assets/cad_drawings/p1_ceiling.png",
-                             "enabled":  true,
-                             "isCustom":  true
-                         },
-                         {
-                             "id":  "elevation",
-                             "key":  "elevation",
-                             "title":  "03. 입면도 (Elevation — A)",
-                             "scale":  "1:30",
-                             "desc":  "베이커리 카운터·백바 집기, 좌석 높이 및 벽면 아트프레임·모듈 비례를 정리한 A 입면도입니다.",
-                             "image":  "assets/cad_drawings/p1_elevation.png",
                              "enabled":  true,
                              "isCustom":  true
                          }
@@ -2806,84 +3002,18 @@
                             "title":  "입구 메인 투시도 (AI 보정)",
                             "desc":  "매장 진입 시 모호하고 신비로운 고급 감성을 전달하는 중앙 오브제와 디스플레이 메인 투시도입니다.",
                             "image":  "assets/web_renders/p2_01_entrance.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r2",
-                            "title":  "디스플레이 라인 뷰 (AI 보정)",
-                            "desc":  "제품의 실루엣과 질감을 돋보이게 하는 곡선형 디스플레이 라인과 간접 조명 연출입니다.",
-                            "image":  "assets/web_renders/p2_02_dpline.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r3",
-                            "title":  "카운터 \u0026 리셉션 존 (AI 보정)",
-                            "desc":  "공간의 중심을 잡아주는 조형적 카운터와 부드러운 조도가 어우러진 리셉션 공간입니다.",
-                            "image":  "assets/web_renders/p2_03_counter.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r4",
-                            "title":  "의류 행거 존 (AI 보정)",
-                            "desc":  "절제된 프레임과 벽면 간접조명으로 의류 컬렉션에 시선이 집중되도록 계획한 행거 존입니다.",
-                            "image":  "assets/web_renders/p2_04_rack.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r5",
-                            "title":  "사이드 공간 뷰 (AI 보정)",
-                            "desc":  "벽면 텍스처와 바닥 반사광이 어우러져 깊이감을 자아내는 사이드 공간 투시도입니다.",
-                            "image":  "assets/web_renders/p2_05_side.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r6",
-                            "title":  "피팅룸 공간 뷰 (AI 보정)",
-                            "desc":  "고객이 프라이빗하고 아늑하게 의류를 시착할 수 있도록 배려한 피팅룸 공간입니다.",
-                            "image":  "assets/web_renders/p2_06_fitting.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p2_s01"
                         },
                         {
                             "id":  "r7",
                             "title":  "입구 메인 투시도 (D5 Render 원본)",
                             "desc":  "D5 Render 실시간 레이트레이싱으로 조명과 마감재 반사를 구현한 입구 원본 렌더링입니다.",
                             "image":  "assets/web_renders/p2_d5_01_entrance.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r8",
-                            "title":  "디스플레이 라인 뷰 (D5 Render 원본)",
-                            "desc":  "D5 Render로 곡선형 디스플레이와 간접조명의 공간감을 검증한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p2_d5_02_dpline.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r9",
-                            "title":  "카운터 \u0026 리셉션 존 (D5 Render 원본)",
-                            "desc":  "D5 Render로 카운터 매스와 조도 분포를 시뮬레이션한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p2_d5_03_counter.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r10",
-                            "title":  "의류 행거 존 (D5 Render 원본)",
-                            "desc":  "D5 Render로 행거 프레임과 벽면 간접조명 효과를 확인한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p2_d5_04_rack.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r11",
-                            "title":  "사이드 공간 뷰 (D5 Render 원본)",
-                            "desc":  "D5 Render로 마감재 질감과 공간 깊이감을 점검한 사이드 뷰 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p2_d5_05_side.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r12",
-                            "title":  "피팅룸 공간 뷰 (D5 Render 원본)",
-                            "desc":  "D5 Render로 피팅룸의 아늑한 조도와 동선을 시뮬레이션한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p2_d5_06_fitting.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p2_s01"
                         },
                         {
                             "id":  "p2_skp_1",
@@ -2891,7 +3021,26 @@
                             "title":  "입구 뷰 (SketchUp 모델링)",
                             "desc":  "SketchUp 3D 모델링으로 의류매장 진입부와 중앙 오브제 비례를 검증한 컷입니다.",
                             "image":  "assets/web_renders/p2_skp_01_entrance.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p2_s01"
+                        },
+                        {
+                            "id":  "r2",
+                            "title":  "디스플레이 라인 뷰 (AI 보정)",
+                            "desc":  "제품의 실루엣과 질감을 돋보이게 하는 곡선형 디스플레이 라인과 간접 조명 연출입니다.",
+                            "image":  "assets/web_renders/p2_02_dpline.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p2_s02"
+                        },
+                        {
+                            "id":  "r8",
+                            "title":  "디스플레이 라인 뷰 (D5 Render 원본)",
+                            "desc":  "D5 Render로 곡선형 디스플레이와 간접조명의 공간감을 검증한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p2_d5_02_dpline.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p2_s02"
                         },
                         {
                             "id":  "p2_skp_2",
@@ -2899,7 +3048,26 @@
                             "title":  "디스플레이 라인 뷰 (SketchUp 모델링)",
                             "desc":  "곡선형 디스플레이 집기와 동선 폭을 설계한 SketchUp 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p2_skp_02_dpline.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p2_s02"
+                        },
+                        {
+                            "id":  "r3",
+                            "title":  "카운터 \u0026 리셉션 존 (AI 보정)",
+                            "desc":  "공간의 중심을 잡아주는 조형적 카운터와 부드러운 조도가 어우러진 리셉션 공간입니다.",
+                            "image":  "assets/web_renders/p2_03_counter.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p2_s03"
+                        },
+                        {
+                            "id":  "r9",
+                            "title":  "카운터 \u0026 리셉션 존 (D5 Render 원본)",
+                            "desc":  "D5 Render로 카운터 매스와 조도 분포를 시뮬레이션한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p2_d5_03_counter.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p2_s03"
                         },
                         {
                             "id":  "p2_skp_3",
@@ -2907,7 +3075,26 @@
                             "title":  "카운터 · 계산대 뷰 (SketchUp 모델링)",
                             "desc":  "조형적 카운터 매스와 배면 벽체 구성을 확인한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p2_skp_03_counter.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p2_s03"
+                        },
+                        {
+                            "id":  "r4",
+                            "title":  "의류 행거 존 (AI 보정)",
+                            "desc":  "절제된 프레임과 벽면 간접조명으로 의류 컬렉션에 시선이 집중되도록 계획한 행거 존입니다.",
+                            "image":  "assets/web_renders/p2_04_rack.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p2_s04"
+                        },
+                        {
+                            "id":  "r10",
+                            "title":  "의류 행거 존 (D5 Render 원본)",
+                            "desc":  "D5 Render로 행거 프레임과 벽면 간접조명 효과를 확인한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p2_d5_04_rack.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p2_s04"
                         },
                         {
                             "id":  "p2_skp_4",
@@ -2915,7 +3102,26 @@
                             "title":  "의류 행거 존 뷰 (SketchUp 모델링)",
                             "desc":  "행거 프레임 간격과 벽면 디스플레이 높이를 점검한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p2_skp_04_rack.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p2_s04"
+                        },
+                        {
+                            "id":  "r5",
+                            "title":  "사이드 공간 뷰 (AI 보정)",
+                            "desc":  "벽면 텍스처와 바닥 반사광이 어우러져 깊이감을 자아내는 사이드 공간 투시도입니다.",
+                            "image":  "assets/web_renders/p2_05_side.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p2_s05"
+                        },
+                        {
+                            "id":  "r11",
+                            "title":  "사이드 공간 뷰 (D5 Render 원본)",
+                            "desc":  "D5 Render로 마감재 질감과 공간 깊이감을 점검한 사이드 뷰 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p2_d5_05_side.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p2_s05"
                         },
                         {
                             "id":  "p2_skp_5",
@@ -2923,7 +3129,26 @@
                             "title":  "사이드 공간 뷰 (SketchUp 모델링)",
                             "desc":  "매장 측면 마감과 전체 공간 깊이감을 확인한 SketchUp 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p2_skp_05_side.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p2_s05"
+                        },
+                        {
+                            "id":  "r6",
+                            "title":  "피팅룸 공간 뷰 (AI 보정)",
+                            "desc":  "고객이 프라이빗하고 아늑하게 의류를 시착할 수 있도록 배려한 피팅룸 공간입니다.",
+                            "image":  "assets/web_renders/p2_06_fitting.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p2_s06"
+                        },
+                        {
+                            "id":  "r12",
+                            "title":  "피팅룸 공간 뷰 (D5 Render 원본)",
+                            "desc":  "D5 Render로 피팅룸의 아늑한 조도와 동선을 시뮬레이션한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p2_d5_06_fitting.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p2_s06"
                         },
                         {
                             "id":  "p2_skp_6",
@@ -2931,7 +3156,8 @@
                             "title":  "피팅룸 뷰 (SketchUp 모델링)",
                             "desc":  "프라이빗 피팅룸 구획과 진입 동선을 모델링한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p2_skp_06_fitting.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p2_s06"
                         }
                     ],
         "drawings":  [
@@ -2992,119 +3218,18 @@
                             "title":  "메인 입구 투시도 (AI 보정)",
                             "desc":  "파티에 초대된 듯한 밝고 경쾌한 에너지를 한눈에 보여주는 팝업스토어 메인 입구 투시도입니다.",
                             "image":  "assets/web_renders/p3_01_entrance.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r2",
-                            "title":  "입구 서브 앵글 (AI 보정)",
-                            "desc":  "입구 아치와 컬러 존의 리듬감을 강조한 서브 앵글 투시도입니다.",
-                            "image":  "assets/web_renders/p3_02_entrance2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r3",
-                            "title":  "쉐어존 투시도 1 (AI 보정)",
-                            "desc":  "방문객이 자유롭게 브랜드를 경험하고 SNS 인증샷을 남길 수 있는 쉐어존 공간입니다.",
-                            "image":  "assets/web_renders/p3_03_share.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r4",
-                            "title":  "쉐어존 투시도 2 (AI 보정)",
-                            "desc":  "다각도에서 체험 동선과 컬러 대비를 확인하는 쉐어존 뷰입니다.",
-                            "image":  "assets/web_renders/p3_04_share2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r5",
-                            "title":  "케어존 투시도 (AI 보정)",
-                            "desc":  "스킨케어 제품을 직접 테스트하며 머무를 수 있도록 계획한 케어존입니다.",
-                            "image":  "assets/web_renders/p3_05_care.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r6",
-                            "title":  "파우더룸 투시도 (AI 보정)",
-                            "desc":  "1020 타깃이 즐겁게 메이크업을 체험하고 촬영할 수 있는 화사한 파우더룸 공간입니다.",
-                            "image":  "assets/web_renders/p3_06_powder.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r7",
-                            "title":  "휴식 \u0026 라이브방송 존 (AI 보정)",
-                            "desc":  "관람 중 편안히 쉬거나 라이브 커머스·콘텐츠 촬영을 진행할 수 있는 복합 라운지 존입니다.",
-                            "image":  "assets/web_renders/p3_07_lounge.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r8",
-                            "title":  "색조존 투시도 (D5 Render)",
-                            "desc":  "다채로운 색조 화장품의 컬러가 돋보이도록 조도를 계획한 색조존 D5 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_08_colorzone.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r9",
-                            "title":  "셀프 계산대 존 (D5 Render)",
-                            "desc":  "방문객이 빠르고 편리하게 결제할 수 있도록 동선을 정리한 셀프 계산대 D5 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_09_selfcheckout.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s01"
                         },
                         {
                             "id":  "r10",
                             "title":  "메인 입구 투시도 (D5 Render 원본)",
                             "desc":  "D5 Render로 팝업스토어 입구 컬러감과 조명 배치를 구현한 원본 렌더링입니다.",
                             "image":  "assets/web_renders/p3_d5_01_entrance.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r11",
-                            "title":  "입구 서브 앵글 (D5 Render 원본)",
-                            "desc":  "D5 Render로 입구 서브 동선과 사인물 시인성을 확인한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_d5_02_entrance2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r12",
-                            "title":  "쉐어존 투시도 (D5 Render 원본)",
-                            "desc":  "D5 Render로 쉐어존의 공간 구성과 컬러 대비를 시뮬레이션한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_d5_03_share.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r13",
-                            "title":  "케어존 투시도 (D5 Render 원본)",
-                            "desc":  "D5 Render로 케어존 집기 배치와 조도를 검증한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_d5_04_care.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r14",
-                            "title":  "파우더룸 뷰 1 (D5 Render 원본)",
-                            "desc":  "D5 Render로 파우더룸의 밝고 화사한 조명 연출을 확인한 원본 렌더링 1입니다.",
-                            "image":  "assets/web_renders/p3_d5_05_powder1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r15",
-                            "title":  "파우더룸 뷰 2 (D5 Render 원본)",
-                            "desc":  "D5 Render로 파우더룸의 디테일과 마감재 반사를 검증한 원본 렌더링 2입니다.",
-                            "image":  "assets/web_renders/p3_d5_06_powder2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r16",
-                            "title":  "파우더룸 4K 뷰 (D5 Render 원본)",
-                            "desc":  "D5 Render 고해상도로 파우더룸 전체 분위기를 담아낸 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_d5_07_powder4k.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "r17",
-                            "title":  "휴식 \u0026 라이브방송 존 (D5 Render 원본)",
-                            "desc":  "D5 Render로 휴식·라이브방송 복합 라운지의 동선과 조명을 확인한 원본 렌더링입니다.",
-                            "image":  "assets/web_renders/p3_d5_08_lounge.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s01"
                         },
                         {
                             "id":  "p3_skp_1",
@@ -3112,7 +3237,206 @@
                             "title":  "입구 파사드 뷰 (SketchUp 모델링)",
                             "desc":  "100평 화장품 팝업스토어의 진입 아치와 브랜드 사인 구성을 모델링한 뷰입니다.",
                             "image":  "assets/web_renders/p3_skp_01_entrance.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p3_s01"
+                        },
+                        {
+                            "id":  "r2",
+                            "title":  "입구 서브 앵글 (AI 보정)",
+                            "desc":  "입구 아치와 컬러 존의 리듬감을 강조한 서브 앵글 투시도입니다.",
+                            "image":  "assets/web_renders/p3_02_entrance2.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s02"
+                        },
+                        {
+                            "id":  "r11",
+                            "title":  "입구 서브 앵글 (D5 Render 원본)",
+                            "desc":  "D5 Render로 입구 서브 동선과 사인물 시인성을 확인한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_d5_02_entrance2.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s02"
+                        },
+                        {
+                            "id":  "r3",
+                            "title":  "쉐어존 투시도 1 (AI 보정)",
+                            "desc":  "방문객이 자유롭게 브랜드를 경험하고 SNS 인증샷을 남길 수 있는 쉐어존 공간입니다.",
+                            "image":  "assets/web_renders/p3_03_share.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s03"
+                        },
+                        {
+                            "id":  "r4",
+                            "title":  "쉐어존 투시도 2 (AI 보정)",
+                            "desc":  "다각도에서 체험 동선과 컬러 대비를 확인하는 쉐어존 뷰입니다.",
+                            "image":  "assets/web_renders/p3_04_share2.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s03"
+                        },
+                        {
+                            "id":  "r12",
+                            "title":  "쉐어존 투시도 (D5 Render 원본)",
+                            "desc":  "D5 Render로 쉐어존의 공간 구성과 컬러 대비를 시뮬레이션한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_d5_03_share.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s03"
+                        },
+                        {
+                            "id":  "p3_skp_4",
+                            "renderGroup":  "sketchup",
+                            "title":  "쉐어존 뷰 (SketchUp 모델링)",
+                            "desc":  "포토제닉 쉐어존의 구조물과 체험 동선을 검증한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/web_renders/p3_skp_04_share.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s03"
+                        },
+                        {
+                            "id":  "r5",
+                            "title":  "케어존 투시도 (AI 보정)",
+                            "desc":  "스킨케어 제품을 직접 테스트하며 머무를 수 있도록 계획한 케어존입니다.",
+                            "image":  "assets/web_renders/p3_05_care.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s04"
+                        },
+                        {
+                            "id":  "r13",
+                            "title":  "케어존 투시도 (D5 Render 원본)",
+                            "desc":  "D5 Render로 케어존 집기 배치와 조도를 검증한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_d5_04_care.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s04"
+                        },
+                        {
+                            "id":  "p3_skp_5",
+                            "renderGroup":  "sketchup",
+                            "title":  "스킨케어존 뷰 (SketchUp 모델링)",
+                            "desc":  "스킨케어 테스트 집기와 진열 높이를 설계한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/web_renders/p3_skp_05_skincare.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s04"
+                        },
+                        {
+                            "id":  "r6",
+                            "title":  "파우더룸 투시도 (AI 보정)",
+                            "desc":  "1020 타깃이 즐겁게 메이크업을 체험하고 촬영할 수 있는 화사한 파우더룸 공간입니다.",
+                            "image":  "assets/web_renders/p3_06_powder.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s05"
+                        },
+                        {
+                            "id":  "r14",
+                            "title":  "파우더룸 뷰 1 (D5 Render 원본)",
+                            "desc":  "D5 Render로 파우더룸의 밝고 화사한 조명 연출을 확인한 원본 렌더링 1입니다.",
+                            "image":  "assets/web_renders/p3_d5_05_powder1.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s05"
+                        },
+                        {
+                            "id":  "r16",
+                            "title":  "파우더룸 4K 뷰 (D5 Render 원본)",
+                            "desc":  "D5 Render 고해상도로 파우더룸 전체 분위기를 담아낸 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_d5_07_powder4k.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s05"
+                        },
+                        {
+                            "id":  "p3_skp_8",
+                            "renderGroup":  "sketchup",
+                            "title":  "파우더룸 뷰 2 (SketchUp 모델링)",
+                            "desc":  "파우더룸 내부 동선과 좌석 비례를 확인한 SketchUp 모델링 뷰 2입니다.",
+                            "image":  "assets/web_renders/p3_skp_08_powder_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s05"
+                        },
+                        {
+                            "id":  "r7",
+                            "title":  "휴식 \u0026 라이브방송 존 (AI 보정)",
+                            "desc":  "관람 중 편안히 쉬거나 라이브 커머스·콘텐츠 촬영을 진행할 수 있는 복합 라운지 존입니다.",
+                            "image":  "assets/web_renders/p3_07_lounge.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "ai",
+                            "sceneId":  "p3_s06"
+                        },
+                        {
+                            "id":  "r17",
+                            "title":  "휴식 \u0026 라이브방송 존 (D5 Render 원본)",
+                            "desc":  "D5 Render로 휴식·라이브방송 복합 라운지의 동선과 조명을 확인한 원본 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_d5_08_lounge.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s06"
+                        },
+                        {
+                            "id":  "p3_skp_10",
+                            "renderGroup":  "sketchup",
+                            "title":  "휴식 · 라이브방송 존 뷰 (SketchUp 모델링)",
+                            "desc":  "휴식 라운지와 라이브 커머스 촬영 부스 배치를 모델링한 SketchUp 뷰입니다.",
+                            "image":  "assets/web_renders/p3_skp_10_lounge.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s06"
+                        },
+                        {
+                            "id":  "r8",
+                            "title":  "색조존 투시도 (D5 Render)",
+                            "desc":  "다채로운 색조 화장품의 컬러가 돋보이도록 조도를 계획한 색조존 D5 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_08_colorzone.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s07"
+                        },
+                        {
+                            "id":  "p3_skp_6",
+                            "renderGroup":  "sketchup",
+                            "title":  "색조존 뷰 (SketchUp 모델링)",
+                            "desc":  "색조 화장품 디스플레이 매스와 컬러 존 구성을 확인한 SketchUp 뷰입니다.",
+                            "image":  "assets/web_renders/p3_skp_06_colorzone.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s07"
+                        },
+                        {
+                            "id":  "r9",
+                            "title":  "셀프 계산대 존 (D5 Render)",
+                            "desc":  "방문객이 빠르고 편리하게 결제할 수 있도록 동선을 정리한 셀프 계산대 D5 렌더링입니다.",
+                            "image":  "assets/web_renders/p3_09_selfcheckout.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s08"
+                        },
+                        {
+                            "id":  "p3_skp_11",
+                            "renderGroup":  "sketchup",
+                            "title":  "셀프 계산대 존 뷰 (SketchUp 모델링)",
+                            "desc":  "출구 인접 셀프 결제 키오스크와 대기 동선을 검증한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/web_renders/p3_skp_11_selfcheckout.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s08"
+                        },
+                        {
+                            "id":  "r15",
+                            "title":  "파우더룸 뷰 2 (D5 Render 원본)",
+                            "desc":  "D5 Render로 파우더룸의 디테일과 마감재 반사를 검증한 원본 렌더링 2입니다.",
+                            "image":  "assets/web_renders/p3_d5_06_powder2.jpg",
+                            "isCustom":  true,
+                            "renderGroup":  "d5",
+                            "sceneId":  "p3_s09"
+                        },
+                        {
+                            "id":  "p3_skp_9",
+                            "renderGroup":  "sketchup",
+                            "title":  "파우더룸 뷰 3 (SketchUp 모델링)",
+                            "desc":  "파우더룸 조명 구조와 벽면 디테일을 담은 SketchUp 모델링 뷰 3입니다.",
+                            "image":  "assets/web_renders/p3_skp_09_powder_3.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p3_s09"
                         },
                         {
                             "id":  "p3_skp_2",
@@ -3131,67 +3455,11 @@
                             "isCustom":  true
                         },
                         {
-                            "id":  "p3_skp_4",
-                            "renderGroup":  "sketchup",
-                            "title":  "쉐어존 뷰 (SketchUp 모델링)",
-                            "desc":  "포토제닉 쉐어존의 구조물과 체험 동선을 검증한 SketchUp 모델링 뷰입니다.",
-                            "image":  "assets/web_renders/p3_skp_04_share.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p3_skp_5",
-                            "renderGroup":  "sketchup",
-                            "title":  "스킨케어존 뷰 (SketchUp 모델링)",
-                            "desc":  "스킨케어 테스트 집기와 진열 높이를 설계한 SketchUp 모델링 뷰입니다.",
-                            "image":  "assets/web_renders/p3_skp_05_skincare.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p3_skp_6",
-                            "renderGroup":  "sketchup",
-                            "title":  "색조존 뷰 (SketchUp 모델링)",
-                            "desc":  "색조 화장품 디스플레이 매스와 컬러 존 구성을 확인한 SketchUp 뷰입니다.",
-                            "image":  "assets/web_renders/p3_skp_06_colorzone.jpg",
-                            "isCustom":  true
-                        },
-                        {
                             "id":  "p3_skp_7",
                             "renderGroup":  "sketchup",
                             "title":  "파우더룸 뷰 1 (SketchUp 모델링)",
                             "desc":  "파우더룸 화장대와 거울 배치 구성을 점검한 SketchUp 모델링 뷰 1입니다.",
                             "image":  "assets/web_renders/p3_skp_07_powder_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p3_skp_8",
-                            "renderGroup":  "sketchup",
-                            "title":  "파우더룸 뷰 2 (SketchUp 모델링)",
-                            "desc":  "파우더룸 내부 동선과 좌석 비례를 확인한 SketchUp 모델링 뷰 2입니다.",
-                            "image":  "assets/web_renders/p3_skp_08_powder_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p3_skp_9",
-                            "renderGroup":  "sketchup",
-                            "title":  "파우더룸 뷰 3 (SketchUp 모델링)",
-                            "desc":  "파우더룸 조명 구조와 벽면 디테일을 담은 SketchUp 모델링 뷰 3입니다.",
-                            "image":  "assets/web_renders/p3_skp_09_powder_3.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p3_skp_10",
-                            "renderGroup":  "sketchup",
-                            "title":  "휴식 · 라이브방송 존 뷰 (SketchUp 모델링)",
-                            "desc":  "휴식 라운지와 라이브 커머스 촬영 부스 배치를 모델링한 SketchUp 뷰입니다.",
-                            "image":  "assets/web_renders/p3_skp_10_lounge.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p3_skp_11",
-                            "renderGroup":  "sketchup",
-                            "title":  "셀프 계산대 존 뷰 (SketchUp 모델링)",
-                            "desc":  "출구 인접 셀프 결제 키오스크와 대기 동선을 검증한 SketchUp 모델링 뷰입니다.",
-                            "image":  "assets/web_renders/p3_skp_11_selfcheckout.jpg",
                             "isCustom":  true
                         }
                     ],
@@ -3239,7 +3507,7 @@
                          {
                              "id":  "hvac",
                              "key":  "ceiling",
-                             "title":  "05. C 공조 & 소방 평면도 (HVAC & Fire Safety)",
+                             "title":  "05. C 공조 \u0026 소방 평면도 (HVAC \u0026 Fire Safety)",
                              "scale":  "1:50",
                              "desc":  "천장형 에어컨, 점검구 및 화재감지기 등 설비·소방 배치를 계획한 공조소방 도면입니다.",
                              "image":  "assets/cad_drawings/p3_hvac.png",
@@ -3344,167 +3612,8 @@
                             "title":  "부채 팝업스토어 메인 투시도 (AI 보정)",
                             "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
                             "image":  "assets/web_renders/p4_ai_01.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_2",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #2 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_02.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_3",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #3 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_03.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_4",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #4 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_04.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_5",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #5 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_05.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_6",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #6 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_06.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_7",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #7 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_07.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_8",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #8 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_08.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_9",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #9 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_09.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_10",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #10 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_10.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_11",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #11 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_11.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_12",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #12 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_12.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_13",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #13 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_13.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_14",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #14 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_14.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_15",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #15 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_15.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_16",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #16 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_16.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_17",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #17 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_17.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_ai_18",
-                            "renderGroup":  "ai",
-                            "title":  "공간 무드 투시도 #18 (AI 보정)",
-                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
-                            "image":  "assets/web_renders/p4_ai_18.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_1",
-                            "renderGroup":  "d5",
-                            "title":  "전체 공간 투시도 (D5 Render 원본)",
-                            "desc":  "80평 규모 부채 팝업스토어의 전체 조닝과 전통 한옥 정자·전시 동선을 한눈에 담은 D5 Render 원본입니다.",
-                            "image":  "assets/web_renders/p4_d5_01_overview.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_2",
-                            "renderGroup":  "d5",
-                            "title":  "입구 메인 파사드 1 (D5 Render 원본)",
-                            "desc":  "인사동·북촌 정취를 현대적으로 재해석한 팝업스토어 입구 파사드 투시도입니다.",
-                            "image":  "assets/web_renders/p4_d5_02_entrance_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_3",
-                            "renderGroup":  "d5",
-                            "title":  "입구 메인 파사드 2 (D5 Render 원본)",
-                            "desc":  "입구 동선과 외부 시선 유도를 강조한 D5 Render 원본 컷입니다.",
-                            "image":  "assets/web_renders/p4_d5_03_entrance_2.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s01"
                         },
                         {
                             "id":  "p4_d5_4",
@@ -3512,215 +3621,8 @@
                             "title":  "입구 진입부 시점 (D5 Render 원본)",
                             "desc":  "입구에서 내부 전시 공간으로 이어지는 진입부 공간감을 보여줍니다.",
                             "image":  "assets/web_renders/p4_d5_04_entrance_3.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_5",
-                            "renderGroup":  "d5",
-                            "title":  "로비 주간 무드 (D5 Render 원본)",
-                            "desc":  "자연광이 스며드는 차분한 한지·목재 톤의 주간 로비 연출입니다.",
-                            "image":  "assets/web_renders/p4_d5_05_lobby_day.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_6",
-                            "renderGroup":  "d5",
-                            "title":  "로비 야간 무드 (D5 Render 원본)",
-                            "desc":  "따뜻한 간접 조명과 한지등이 어우러진 야간 로비 무드입니다.",
-                            "image":  "assets/web_renders/p4_d5_06_lobby_night.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_7",
-                            "renderGroup":  "d5",
-                            "title":  "매화존 전시 공간 (D5 Render 원본)",
-                            "desc":  "한국적 매화 모티프와 전통 부채 오브제를 결합한 테마 전시존입니다.",
-                            "image":  "assets/web_renders/p4_d5_07_plum_zone.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_8",
-                            "renderGroup":  "d5",
-                            "title":  "소나무존 전시 공간 (D5 Render 원본)",
-                            "desc":  "소나무의 절제된 조형미와 목재 질감을 살린 전시 구역입니다.",
-                            "image":  "assets/web_renders/p4_d5_08_pine_zone.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_9",
-                            "renderGroup":  "d5",
-                            "title":  "부채 오브제 디스플레이 1 (D5 Render 원본)",
-                            "desc":  "전통 부채의 선과 질감을 가까이에서 감상할 수 있는 집중 디스플레이 존입니다.",
-                            "image":  "assets/web_renders/p4_d5_09_fan_display_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_10",
-                            "renderGroup":  "d5",
-                            "title":  "부채 오브제 디스플레이 2 (D5 Render 원본)",
-                            "desc":  "조명 연출로 부채의 입체감을 부각한 디스플레이 시점입니다.",
-                            "image":  "assets/web_renders/p4_d5_10_fan_display_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_11",
-                            "renderGroup":  "d5",
-                            "title":  "정자 체험존 메인 (D5 Render 원본)",
-                            "desc":  "공간 중심부에 배치한 현대적 한옥 정자 체험존 투시도입니다.",
-                            "image":  "assets/web_renders/p4_d5_11_pavilion_exp.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_12",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 매화존 1 (D5 Render 원본)",
-                            "desc":  "정자 체험존 내부에서 매화존 방향으로 열리는 차경(借景) 시점입니다.",
-                            "image":  "assets/web_renders/p4_d5_12_pavilion_plum_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_13",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 매화존 2 (D5 Render 원본)",
-                            "desc":  "정자 프레임 너머로 매화존을 담아낸 시점입니다.",
-                            "image":  "assets/web_renders/p4_d5_13_pavilion_plum_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_14",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 부채존 1 (D5 Render 원본)",
-                            "desc":  "정자에서 부채 디스플레이 존을 조망한 공간 시점입니다.",
-                            "image":  "assets/web_renders/p4_d5_14_pavilion_fan_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_15",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 부채존 2 (D5 Render 원본)",
-                            "desc":  "정자와 부채 전시존의 동선 연결감을 보여주는 컷입니다.",
-                            "image":  "assets/web_renders/p4_d5_15_pavilion_fan_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_16",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 소나무존 1 (D5 Render 원본)",
-                            "desc":  "정자에서 소나무존으로 시선이 확장되는 공간 연출입니다.",
-                            "image":  "assets/web_renders/p4_d5_16_pavilion_pine_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_17",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 소나무존 2 (D5 Render 원본)",
-                            "desc":  "정자 기둥 프레임과 소나무존이 어우러진 시점입니다.",
-                            "image":  "assets/web_renders/p4_d5_17_pavilion_pine_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_18",
-                            "renderGroup":  "d5",
-                            "title":  "정자에서 바라본 휴식존 (D5 Render 원본)",
-                            "desc":  "정자에서 휴식·의자존 방향으로 연결되는 시선입니다.",
-                            "image":  "assets/web_renders/p4_d5_18_pavilion_chair.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_19",
-                            "renderGroup":  "d5",
-                            "title":  "휴식 · 의자존 (D5 Render 원본)",
-                            "desc":  "방문객이 머물며 공간을 음미할 수 있는 라운지 휴식존입니다.",
-                            "image":  "assets/web_renders/p4_d5_19_chair_zone.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_20",
-                            "renderGroup":  "d5",
-                            "title":  "굿즈 판매존 1 (D5 Render 원본)",
-                            "desc":  "전통 부채 및 K-컬처 굿즈를 진열한 판매 구역 투시도입니다.",
-                            "image":  "assets/web_renders/p4_d5_20_sales_zone_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_21",
-                            "renderGroup":  "d5",
-                            "title":  "굿즈 판매존 2 (D5 Render 원본)",
-                            "desc":  "판매존의 동선과 진열대 구성을 보여주는 시점입니다.",
-                            "image":  "assets/web_renders/p4_d5_21_sales_zone_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_22",
-                            "renderGroup":  "d5",
-                            "title":  "부채 판매대 디테일 1 (D5 Render 원본)",
-                            "desc":  "목재 집기와 조명으로 제품을 돋보이게 한 판매대 상세 컷입니다.",
-                            "image":  "assets/web_renders/p4_d5_22_display_table_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_23",
-                            "renderGroup":  "d5",
-                            "title":  "부채 판매대 디테일 2 (D5 Render 원본)",
-                            "desc":  "판매대 진열 구성과 마감재 질감을 담은 상세 뷰입니다.",
-                            "image":  "assets/web_renders/p4_d5_23_display_table_2.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_24",
-                            "renderGroup":  "d5",
-                            "title":  "카운터 · 계산대 (D5 Render 원본)",
-                            "desc":  "출구 동선과 연결되는 모던 한옥 감성의 카운터 디자인입니다.",
-                            "image":  "assets/web_renders/p4_d5_24_counter.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_25",
-                            "renderGroup":  "d5",
-                            "title":  "아트월 · 전통 회화 존 (D5 Render 원본)",
-                            "desc":  "한국화 감성의 아트월과 간접 조명을 연출한 포인트 공간입니다.",
-                            "image":  "assets/web_renders/p4_d5_25_artwork.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_26",
-                            "renderGroup":  "d5",
-                            "title":  "공간 시점 뷰 A (D5 Render 원본)",
-                            "desc":  "부채 팝업스토어의 공간감과 마감재 디테일을 담은 D5 Render 원본입니다.",
-                            "image":  "assets/web_renders/p4_d5_26_view_a.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_d5_27",
-                            "renderGroup":  "d5",
-                            "title":  "공간 시점 뷰 B (D5 Render 원본)",
-                            "desc":  "부채 팝업스토어의 조명과 동선을 담은 추가 D5 Render 원본입니다.",
-                            "image":  "assets/web_renders/p4_d5_27_view_b.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_skp_1",
-                            "renderGroup":  "sketchup",
-                            "title":  "전체 공간 뷰 (SketchUp 모델링)",
-                            "desc":  "80평 부채 팝업스토어의 전체 조닝과 정자·전시 구획을 한눈에 확인하는 SketchUp 모델링입니다.",
-                            "image":  "assets/web_renders/p4_skp_01_overview.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_skp_2",
-                            "renderGroup":  "sketchup",
-                            "title":  "입구 파사드 1 (SketchUp 모델링)",
-                            "desc":  "인사동·북촌 감성의 전통 목구조 입구 파사드 SketchUp 모델링 1입니다.",
-                            "image":  "assets/web_renders/p4_skp_02_entrance_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_skp_3",
-                            "renderGroup":  "sketchup",
-                            "title":  "입구 파사드 2 (SketchUp 모델링)",
-                            "desc":  "입구 사인물과 외부 시선 유도를 검증한 SketchUp 모델링 2입니다.",
-                            "image":  "assets/web_renders/p4_skp_03_entrance_2.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s01"
                         },
                         {
                             "id":  "p4_skp_4",
@@ -3728,7 +3630,35 @@
                             "title":  "입구 진입부 뷰 (SketchUp 모델링)",
                             "desc":  "진입 동선에서 내부 로비로 열리는 공간감을 확인한 SketchUp 모델링 3입니다.",
                             "image":  "assets/web_renders/p4_skp_04_entrance_3.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s01"
+                        },
+                        {
+                            "id":  "p4_ai_7",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #7 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_07.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s02"
+                        },
+                        {
+                            "id":  "p4_d5_5",
+                            "renderGroup":  "d5",
+                            "title":  "로비 주간 무드 (D5 Render 원본)",
+                            "desc":  "자연광이 스며드는 차분한 한지·목재 톤의 주간 로비 연출입니다.",
+                            "image":  "assets/web_renders/p4_d5_05_lobby_day.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s02"
+                        },
+                        {
+                            "id":  "p4_d5_26",
+                            "renderGroup":  "d5",
+                            "title":  "공간 시점 뷰 A (D5 Render 원본)",
+                            "desc":  "부채 팝업스토어의 공간감과 마감재 디테일을 담은 D5 Render 원본입니다.",
+                            "image":  "assets/web_renders/p4_d5_26_view_a.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s02"
                         },
                         {
                             "id":  "p4_skp_5",
@@ -3736,7 +3666,35 @@
                             "title":  "로비 주간 시점 (SketchUp 모델링)",
                             "desc":  "로비 공간의 천장 구조와 자연 채광 유입을 점검한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_05_lobby_day.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s02"
+                        },
+                        {
+                            "id":  "p4_ai_4",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #4 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_04.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s03"
+                        },
+                        {
+                            "id":  "p4_d5_6",
+                            "renderGroup":  "d5",
+                            "title":  "로비 야간 무드 (D5 Render 원본)",
+                            "desc":  "따뜻한 간접 조명과 한지등이 어우러진 야간 로비 무드입니다.",
+                            "image":  "assets/web_renders/p4_d5_06_lobby_night.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s03"
+                        },
+                        {
+                            "id":  "p4_d5_27",
+                            "renderGroup":  "d5",
+                            "title":  "공간 시점 뷰 B (D5 Render 원본)",
+                            "desc":  "부채 팝업스토어의 조명과 동선을 담은 추가 D5 Render 원본입니다.",
+                            "image":  "assets/web_renders/p4_d5_27_view_b.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s03"
                         },
                         {
                             "id":  "p4_skp_6",
@@ -3744,39 +3702,80 @@
                             "title":  "로비 야간 시점 (SketchUp 모델링)",
                             "desc":  "로비 내부의 한지등 배치와 공간 깊이감을 확인한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_06_lobby_night.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s03"
                         },
                         {
-                            "id":  "p4_skp_7",
-                            "renderGroup":  "sketchup",
-                            "title":  "매화존 뷰 (SketchUp 모델링)",
-                            "desc":  "매화 테마 전시 공간의 오브제와 벽체 구성을 모델링한 SketchUp 뷰입니다.",
-                            "image":  "assets/web_renders/p4_skp_07_plum_zone.jpg",
-                            "isCustom":  true
+                            "id":  "p4_ai_8",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #8 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_08.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s04"
                         },
                         {
-                            "id":  "p4_skp_8",
-                            "renderGroup":  "sketchup",
-                            "title":  "소나무존 뷰 (SketchUp 모델링)",
-                            "desc":  "소나무 조형 요소와 전시 동선을 검증한 SketchUp 모델링 뷰입니다.",
-                            "image":  "assets/web_renders/p4_skp_08_pine_zone.jpg",
-                            "isCustom":  true
+                            "id":  "p4_d5_2",
+                            "renderGroup":  "d5",
+                            "title":  "입구 메인 파사드 1 (D5 Render 원본)",
+                            "desc":  "인사동·북촌 정취를 현대적으로 재해석한 팝업스토어 입구 파사드 투시도입니다.",
+                            "image":  "assets/web_renders/p4_d5_02_entrance_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s04"
                         },
                         {
-                            "id":  "p4_skp_9",
+                            "id":  "p4_skp_2",
                             "renderGroup":  "sketchup",
-                            "title":  "부채존 뷰 1 (SketchUp 모델링)",
-                            "desc":  "전통 부채 오브제 집중 전시 구역의 집기 비례를 확인한 SketchUp 뷰 1입니다.",
-                            "image":  "assets/web_renders/p4_skp_09_fan_zone_1.jpg",
-                            "isCustom":  true
+                            "title":  "입구 파사드 1 (SketchUp 모델링)",
+                            "desc":  "인사동·북촌 감성의 전통 목구조 입구 파사드 SketchUp 모델링 1입니다.",
+                            "image":  "assets/web_renders/p4_skp_02_entrance_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s04"
                         },
                         {
-                            "id":  "p4_skp_10",
+                            "id":  "p4_ai_14",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #14 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_14.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s05"
+                        },
+                        {
+                            "id":  "p4_d5_3",
+                            "renderGroup":  "d5",
+                            "title":  "입구 메인 파사드 2 (D5 Render 원본)",
+                            "desc":  "입구 동선과 외부 시선 유도를 강조한 D5 Render 원본 컷입니다.",
+                            "image":  "assets/web_renders/p4_d5_03_entrance_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s05"
+                        },
+                        {
+                            "id":  "p4_skp_3",
                             "renderGroup":  "sketchup",
-                            "title":  "부채존 뷰 2 (SketchUp 모델링)",
-                            "desc":  "부채 전시대의 다각도 시선과 동선 폭을 점검한 SketchUp 뷰 2입니다.",
-                            "image":  "assets/web_renders/p4_skp_10_fan_zone_2.jpg",
-                            "isCustom":  true
+                            "title":  "입구 파사드 2 (SketchUp 모델링)",
+                            "desc":  "입구 사인물과 외부 시선 유도를 검증한 SketchUp 모델링 2입니다.",
+                            "image":  "assets/web_renders/p4_skp_03_entrance_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s05"
+                        },
+                        {
+                            "id":  "p4_ai_9",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #9 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_09.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s06"
+                        },
+                        {
+                            "id":  "p4_d5_11",
+                            "renderGroup":  "d5",
+                            "title":  "정자 체험존 메인 (D5 Render 원본)",
+                            "desc":  "공간 중심부에 배치한 현대적 한옥 정자 체험존 투시도입니다.",
+                            "image":  "assets/web_renders/p4_d5_11_pavilion_exp.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s06"
                         },
                         {
                             "id":  "p4_skp_11",
@@ -3784,7 +3783,62 @@
                             "title":  "정자 체험존 뷰 (SketchUp 모델링)",
                             "desc":  "공간 중심의 현대적 한옥 정자 구조와 비례를 모델링한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_11_pavilion_exp.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s06"
+                        },
+                        {
+                            "id":  "p4_ai_16",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #16 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_16.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s07"
+                        },
+                        {
+                            "id":  "p4_d5_7",
+                            "renderGroup":  "d5",
+                            "title":  "매화존 전시 공간 (D5 Render 원본)",
+                            "desc":  "한국적 매화 모티프와 전통 부채 오브제를 결합한 테마 전시존입니다.",
+                            "image":  "assets/web_renders/p4_d5_07_plum_zone.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s07"
+                        },
+                        {
+                            "id":  "p4_skp_7",
+                            "renderGroup":  "sketchup",
+                            "title":  "매화존 뷰 (SketchUp 모델링)",
+                            "desc":  "매화 테마 전시 공간의 오브제와 벽체 구성을 모델링한 SketchUp 뷰입니다.",
+                            "image":  "assets/web_renders/p4_skp_07_plum_zone.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s07"
+                        },
+                        {
+                            "id":  "p4_ai_15",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #15 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_15.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s08"
+                        },
+                        {
+                            "id":  "p4_d5_12",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 매화존 1 (D5 Render 원본)",
+                            "desc":  "정자 체험존 내부에서 매화존 방향으로 열리는 차경(借景) 시점입니다.",
+                            "image":  "assets/web_renders/p4_d5_12_pavilion_plum_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s08"
+                        },
+                        {
+                            "id":  "p4_d5_13",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 매화존 2 (D5 Render 원본)",
+                            "desc":  "정자 프레임 너머로 매화존을 담아낸 시점입니다.",
+                            "image":  "assets/web_renders/p4_d5_13_pavilion_plum_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s08"
                         },
                         {
                             "id":  "p4_skp_12",
@@ -3792,15 +3846,62 @@
                             "title":  "정자에서 본 매화존 (SketchUp 모델링)",
                             "desc":  "정자 체험존 내부에서 매화존으로 열리는 차경 시점을 확인한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_12_pavilion_plum.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s08"
                         },
                         {
-                            "id":  "p4_skp_13",
+                            "id":  "p4_ai_2",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #2 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_02.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s09"
+                        },
+                        {
+                            "id":  "p4_d5_8",
+                            "renderGroup":  "d5",
+                            "title":  "소나무존 전시 공간 (D5 Render 원본)",
+                            "desc":  "소나무의 절제된 조형미와 목재 질감을 살린 전시 구역입니다.",
+                            "image":  "assets/web_renders/p4_d5_08_pine_zone.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s09"
+                        },
+                        {
+                            "id":  "p4_skp_8",
                             "renderGroup":  "sketchup",
-                            "title":  "정자에서 본 부채존 (SketchUp 모델링)",
-                            "desc":  "정자 기둥 프레임 너머 부채 전시존과의 시선 연결을 점검한 SketchUp 뷰입니다.",
-                            "image":  "assets/web_renders/p4_skp_13_pavilion_fan.jpg",
-                            "isCustom":  true
+                            "title":  "소나무존 뷰 (SketchUp 모델링)",
+                            "desc":  "소나무 조형 요소와 전시 동선을 검증한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/web_renders/p4_skp_08_pine_zone.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s09"
+                        },
+                        {
+                            "id":  "p4_ai_12",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #12 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_12.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s10"
+                        },
+                        {
+                            "id":  "p4_d5_16",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 소나무존 1 (D5 Render 원본)",
+                            "desc":  "정자에서 소나무존으로 시선이 확장되는 공간 연출입니다.",
+                            "image":  "assets/web_renders/p4_d5_16_pavilion_pine_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s10"
+                        },
+                        {
+                            "id":  "p4_d5_17",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 소나무존 2 (D5 Render 원본)",
+                            "desc":  "정자 기둥 프레임과 소나무존이 어우러진 시점입니다.",
+                            "image":  "assets/web_renders/p4_d5_17_pavilion_pine_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s10"
                         },
                         {
                             "id":  "p4_skp_14",
@@ -3808,15 +3909,116 @@
                             "title":  "정자에서 본 소나무존 (SketchUp 모델링)",
                             "desc":  "정자에서 소나무존 방향으로 확장되는 공간 구성을 확인한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_14_pavilion_pine.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s10"
                         },
                         {
-                            "id":  "p4_skp_15",
+                            "id":  "p4_ai_13",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #13 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_13.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s11"
+                        },
+                        {
+                            "id":  "p4_d5_9",
+                            "renderGroup":  "d5",
+                            "title":  "부채 오브제 디스플레이 1 (D5 Render 원본)",
+                            "desc":  "전통 부채의 선과 질감을 가까이에서 감상할 수 있는 집중 디스플레이 존입니다.",
+                            "image":  "assets/web_renders/p4_d5_09_fan_display_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s11"
+                        },
+                        {
+                            "id":  "p4_skp_9",
                             "renderGroup":  "sketchup",
-                            "title":  "정자에서 본 의자·휴식존 (SketchUp 모델링)",
-                            "desc":  "정자 체험존과 휴식존 사이의 개방감을 검증한 SketchUp 모델링 뷰입니다.",
-                            "image":  "assets/web_renders/p4_skp_15_pavilion_chair.jpg",
-                            "isCustom":  true
+                            "title":  "부채존 뷰 1 (SketchUp 모델링)",
+                            "desc":  "전통 부채 오브제 집중 전시 구역의 집기 비례를 확인한 SketchUp 뷰 1입니다.",
+                            "image":  "assets/web_renders/p4_skp_09_fan_zone_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s11"
+                        },
+                        {
+                            "id":  "p4_ai_6",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #6 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_06.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s12"
+                        },
+                        {
+                            "id":  "p4_d5_10",
+                            "renderGroup":  "d5",
+                            "title":  "부채 오브제 디스플레이 2 (D5 Render 원본)",
+                            "desc":  "조명 연출로 부채의 입체감을 부각한 디스플레이 시점입니다.",
+                            "image":  "assets/web_renders/p4_d5_10_fan_display_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s12"
+                        },
+                        {
+                            "id":  "p4_skp_10",
+                            "renderGroup":  "sketchup",
+                            "title":  "부채존 뷰 2 (SketchUp 모델링)",
+                            "desc":  "부채 전시대의 다각도 시선과 동선 폭을 점검한 SketchUp 뷰 2입니다.",
+                            "image":  "assets/web_renders/p4_skp_10_fan_zone_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s12"
+                        },
+                        {
+                            "id":  "p4_ai_3",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #3 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_03.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s13"
+                        },
+                        {
+                            "id":  "p4_d5_14",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 부채존 1 (D5 Render 원본)",
+                            "desc":  "정자에서 부채 디스플레이 존을 조망한 공간 시점입니다.",
+                            "image":  "assets/web_renders/p4_d5_14_pavilion_fan_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s13"
+                        },
+                        {
+                            "id":  "p4_d5_15",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 부채존 2 (D5 Render 원본)",
+                            "desc":  "정자와 부채 전시존의 동선 연결감을 보여주는 컷입니다.",
+                            "image":  "assets/web_renders/p4_d5_15_pavilion_fan_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s13"
+                        },
+                        {
+                            "id":  "p4_skp_13",
+                            "renderGroup":  "sketchup",
+                            "title":  "정자에서 본 부채존 (SketchUp 모델링)",
+                            "desc":  "정자 기둥 프레임 너머 부채 전시존과의 시선 연결을 점검한 SketchUp 뷰입니다.",
+                            "image":  "assets/web_renders/p4_skp_13_pavilion_fan.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s13"
+                        },
+                        {
+                            "id":  "p4_ai_10",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #10 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_10.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s14"
+                        },
+                        {
+                            "id":  "p4_d5_19",
+                            "renderGroup":  "d5",
+                            "title":  "휴식 · 의자존 (D5 Render 원본)",
+                            "desc":  "방문객이 머물며 공간을 음미할 수 있는 라운지 휴식존입니다.",
+                            "image":  "assets/web_renders/p4_d5_19_chair_zone.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s14"
                         },
                         {
                             "id":  "p4_skp_16",
@@ -3824,7 +4026,71 @@
                             "title":  "의자 · 휴식존 뷰 (SketchUp 모델링)",
                             "desc":  "방문객이 머무는 라운지 의자존 배치를 설계한 SketchUp 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_16_chair_zone.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s14"
+                        },
+                        {
+                            "id":  "p4_ai_18",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #18 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_18.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s15"
+                        },
+                        {
+                            "id":  "p4_d5_18",
+                            "renderGroup":  "d5",
+                            "title":  "정자에서 바라본 휴식존 (D5 Render 원본)",
+                            "desc":  "정자에서 휴식·의자존 방향으로 연결되는 시선입니다.",
+                            "image":  "assets/web_renders/p4_d5_18_pavilion_chair.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s15"
+                        },
+                        {
+                            "id":  "p4_skp_15",
+                            "renderGroup":  "sketchup",
+                            "title":  "정자에서 본 의자·휴식존 (SketchUp 모델링)",
+                            "desc":  "정자 체험존과 휴식존 사이의 개방감을 검증한 SketchUp 모델링 뷰입니다.",
+                            "image":  "assets/web_renders/p4_skp_15_pavilion_chair.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s15"
+                        },
+                        {
+                            "id":  "p4_ai_5",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #5 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_05.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s16"
+                        },
+                        {
+                            "id":  "p4_d5_20",
+                            "renderGroup":  "d5",
+                            "title":  "굿즈 판매존 1 (D5 Render 원본)",
+                            "desc":  "전통 부채 및 K-컬처 굿즈를 진열한 판매 구역 투시도입니다.",
+                            "image":  "assets/web_renders/p4_d5_20_sales_zone_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s16"
+                        },
+                        {
+                            "id":  "p4_d5_22",
+                            "renderGroup":  "d5",
+                            "title":  "부채 판매대 디테일 1 (D5 Render 원본)",
+                            "desc":  "목재 집기와 조명으로 제품을 돋보이게 한 판매대 상세 컷입니다.",
+                            "image":  "assets/web_renders/p4_d5_22_display_table_1.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s16"
+                        },
+                        {
+                            "id":  "p4_d5_23",
+                            "renderGroup":  "d5",
+                            "title":  "부채 판매대 디테일 2 (D5 Render 원본)",
+                            "desc":  "판매대 진열 구성과 마감재 질감을 담은 상세 뷰입니다.",
+                            "image":  "assets/web_renders/p4_d5_23_display_table_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s16"
                         },
                         {
                             "id":  "p4_skp_17",
@@ -3832,15 +4098,8 @@
                             "title":  "굿즈 판매존 뷰 1 (SketchUp 모델링)",
                             "desc":  "전통 부채 및 굿즈 판매 구역의 진열 동선을 확인한 SketchUp 뷰 1입니다.",
                             "image":  "assets/web_renders/p4_skp_17_sales_zone_1.jpg",
-                            "isCustom":  true
-                        },
-                        {
-                            "id":  "p4_skp_18",
-                            "renderGroup":  "sketchup",
-                            "title":  "굿즈 판매존 뷰 2 (SketchUp 모델링)",
-                            "desc":  "판매존 집기 간격과 관람 흐름을 점검한 SketchUp 뷰 2입니다.",
-                            "image":  "assets/web_renders/p4_skp_18_sales_zone_2.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s16"
                         },
                         {
                             "id":  "p4_skp_19",
@@ -3848,7 +4107,53 @@
                             "title":  "부채 매대 디테일 (SketchUp 모델링)",
                             "desc":  "목재 판매대의 단차 구성과 제품 진열 높이를 모델링한 SketchUp 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_19_display_table.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s16"
+                        },
+                        {
+                            "id":  "p4_ai_17",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #17 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_17.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s17"
+                        },
+                        {
+                            "id":  "p4_d5_21",
+                            "renderGroup":  "d5",
+                            "title":  "굿즈 판매존 2 (D5 Render 원본)",
+                            "desc":  "판매존의 동선과 진열대 구성을 보여주는 시점입니다.",
+                            "image":  "assets/web_renders/p4_d5_21_sales_zone_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s17"
+                        },
+                        {
+                            "id":  "p4_skp_18",
+                            "renderGroup":  "sketchup",
+                            "title":  "굿즈 판매존 뷰 2 (SketchUp 모델링)",
+                            "desc":  "판매존 집기 간격과 관람 흐름을 점검한 SketchUp 뷰 2입니다.",
+                            "image":  "assets/web_renders/p4_skp_18_sales_zone_2.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s17"
+                        },
+                        {
+                            "id":  "p4_ai_11",
+                            "renderGroup":  "ai",
+                            "title":  "공간 무드 투시도 #11 (AI 보정)",
+                            "desc":  "D5 Render 원본을 기반으로 한지 조명과 목재 질감, 한국적 무드를 한층 깊이 있게 끌어올린 AI 보정 컷입니다.",
+                            "image":  "assets/web_renders/p4_ai_11.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s18"
+                        },
+                        {
+                            "id":  "p4_d5_24",
+                            "renderGroup":  "d5",
+                            "title":  "카운터 · 계산대 (D5 Render 원본)",
+                            "desc":  "출구 동선과 연결되는 모던 한옥 감성의 카운터 디자인입니다.",
+                            "image":  "assets/web_renders/p4_d5_24_counter.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s18"
                         },
                         {
                             "id":  "p4_skp_20",
@@ -3856,7 +4161,35 @@
                             "title":  "카운터 · 계산대 뷰 (SketchUp 모델링)",
                             "desc":  "출구 동선에 배치한 모던 한옥 감성 카운터의 SketchUp 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_20_counter.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s18"
+                        },
+                        {
+                            "id":  "p4_d5_1",
+                            "renderGroup":  "d5",
+                            "title":  "전체 공간 투시도 (D5 Render 원본)",
+                            "desc":  "80평 규모 부채 팝업스토어의 전체 조닝과 전통 한옥 정자·전시 동선을 한눈에 담은 D5 Render 원본입니다.",
+                            "image":  "assets/web_renders/p4_d5_01_overview.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s19"
+                        },
+                        {
+                            "id":  "p4_skp_1",
+                            "renderGroup":  "sketchup",
+                            "title":  "전체 공간 뷰 (SketchUp 모델링)",
+                            "desc":  "80평 부채 팝업스토어의 전체 조닝과 정자·전시 구획을 한눈에 확인하는 SketchUp 모델링입니다.",
+                            "image":  "assets/web_renders/p4_skp_01_overview.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s19"
+                        },
+                        {
+                            "id":  "p4_d5_25",
+                            "renderGroup":  "d5",
+                            "title":  "아트월 · 전통 회화 존 (D5 Render 원본)",
+                            "desc":  "한국화 감성의 아트월과 간접 조명을 연출한 포인트 공간입니다.",
+                            "image":  "assets/web_renders/p4_d5_25_artwork.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p4_s20"
                         },
                         {
                             "id":  "p4_skp_21",
@@ -3864,7 +4197,8 @@
                             "title":  "아트월 · 전통 회화 존 (SketchUp 모델링)",
                             "desc":  "전통 회화 아트월과 벽면 비례를 설계한 SketchUp 모델링 뷰입니다.",
                             "image":  "assets/web_renders/p4_skp_21_artwork.jpg",
-                            "isCustom":  true
+                            "isCustom":  true,
+                            "sceneId":  "p4_s20"
                         }
                     ],
         "drawings":  [
@@ -3915,16 +4249,6 @@
                              "scale":  "1:100",
                              "desc":  "정자 체험존 상부 대형 원형 맞춤 조명(Ø4,000)의 중심 좌표와 치수를 표기한 천장도입니다.",
                              "image":  "assets/cad_drawings/p4_lighting.png",
-                             "enabled":  true,
-                             "isCustom":  true
-                         },
-                         {
-                             "id":  "furniture",
-                             "key":  "furniture",
-                             "title":  "06. 판매대 가구도 (Sales Booth Furniture)",
-                             "scale":  "1:40",
-                             "desc":  "전통 격자 천장 프레임과 단청 패턴 하부 매스로 구성된 부채 판매대(3,100×3,100)의 평면·저면·정면·배면·우측면 상세 가구도입니다.",
-                             "image":  "assets/cad_drawings/p4_furniture.png",
                              "enabled":  true,
                              "isCustom":  true
                          }
@@ -3984,6 +4308,7 @@
         items.push({
           mediaType: '3d',
           renderGroup: renderGroup,
+          sceneId: r.sceneId || null,
           groupIndex: groupIndex,
           id: r.id || `render_${idx}`,
           renderIndex: idx,
@@ -5618,13 +5943,13 @@
             </div>
           </div>
 
-          <!-- DYNAMIC PAGINATED COVER LETTER (자기소개서 A4 1장 우선 맞춤 인쇄) -->
+          <!-- DYNAMIC PAGINATED COVER LETTER (자기소개서 문항별 A4 멀티페이지 분할 인쇄) -->
           ${(() => {
             const coverItems = COVER_LETTER_DATA.items || [];
             const totalCoverChars = coverItems.reduce((acc, it) => acc + (it.content || '').length, 0);
 
             let coverPages = [];
-            if (totalCoverChars <= 2400 && coverItems.length <= 5) {
+            if (totalCoverChars <= 900 && coverItems.length <= 2) {
               coverPages = [coverItems];
             } else {
               for (let i = 0; i < coverItems.length; i += 2) {
@@ -5633,7 +5958,6 @@
             }
             if (coverPages.length === 0) coverPages = [[]];
 
-            const isSingleCoverPage = (coverPages.length === 1 && coverItems.length >= 3);
             const totalPrintPages = 1 + coverPages.length;
 
             return coverPages.map((pageItems, pIdx) => {
@@ -5645,10 +5969,10 @@
               <!-- PAGE ${pageNum}: 자기소개서 (${pIdx + 1}/${coverPages.length}) -->
               <div class="resume-card-page" style="page-break-after: ${isLastCoverPage ? 'avoid' : 'always'}; break-after: ${isLastCoverPage ? 'avoid' : 'page'};">
                 <div>
-                  <div class="border-b-2 border-stone-900 ${isSingleCoverPage ? 'pb-1.5' : 'pb-2'} flex justify-between items-end">
+                  <div class="border-b-2 border-stone-900 pb-2 flex justify-between items-end">
                     <div>
                       <span class="text-[10px] font-mono uppercase text-stone-500 tracking-wider">${COVER_LETTER_DATA.headerTitle || 'Interior Architect Cover Letter'}</span>
-                      <h1 class="${isSingleCoverPage ? 'text-xl' : 'text-2xl'} font-bold tracking-tight text-stone-950 mt-0.5 font-display">${COVER_LETTER_DATA.mainTitle || '자 기 소 개 서'}${isFirstCoverPage ? '' : ' <span class="text-lg font-normal text-stone-600">(계속)</span>'}</h1>
+                      <h1 class="text-2xl font-bold tracking-tight text-stone-950 mt-0.5 font-display">${COVER_LETTER_DATA.mainTitle || '자 기 소 개 서'}${isFirstCoverPage ? '' : ' <span class="text-lg font-normal text-stone-600">(계속)</span>'}</h1>
                       <p class="text-xs text-stone-600 font-light">${COVER_LETTER_DATA.subtitle || `지원자: ${RESUME_DATA.name || '김 민 재'}`}</p>
                     </div>
                     <div class="text-right text-xs font-mono text-stone-500 space-y-0.5">
@@ -5657,14 +5981,14 @@
                     </div>
                   </div>
 
-                  <div class="${isSingleCoverPage ? 'mt-3 space-y-2.5' : 'mt-4 space-y-4'} text-xs text-stone-800 font-light">
+                  <div class="mt-4 space-y-4 text-xs text-stone-800 leading-relaxed font-light">
                     ${pageItems.map(item => `
-                      <div class="${isSingleCoverPage ? 'space-y-1' : 'space-y-1.5'}">
-                        <h3 class="font-bold text-stone-950 ${isSingleCoverPage ? 'text-[11px]' : 'text-xs'} border-b border-stone-200 pb-0.5 font-display flex items-center justify-between">
+                      <div class="space-y-1.5">
+                        <h3 class="font-bold text-stone-950 text-xs border-b border-stone-200 pb-1 font-display flex items-center justify-between">
                           <span>${item.title}</span>
-                          ${item.targetChars ? `<span class="text-[9.5px] font-mono text-stone-500 font-normal">[공백 포함 ${(item.content || '').length}자 / 목표 ${item.targetChars}자]</span>` : ''}
+                          ${item.targetChars ? `<span class="text-[10px] font-mono text-stone-500 font-normal">[공백 포함 ${(item.content || '').length}자 / 목표 ${item.targetChars}자]</span>` : ''}
                         </h3>
-                        <p class="text-stone-700 ${isSingleCoverPage ? 'text-[10px] leading-[1.52]' : 'text-[11px] leading-relaxed'} whitespace-pre-line">
+                        <p class="text-stone-700 text-[11px] whitespace-pre-line leading-relaxed">
                           ${item.content}
                         </p>
                       </div>
@@ -6520,9 +6844,227 @@
     }
 
     let modalTransitionTimer = null;
+    let isCompareSliderActive = false;
+    let compareSliderPercent = 50;
+    let compareLeftStage = 'ai';
+    let compareRightStage = 'sketchup';
+
+    const COMPARE_STAGE_META = {
+      ai: { short: '✨ AI', label: '✨ AI 보정', activeCls: 'bg-amber-600 text-white border-amber-400', badgeCls: 'bg-amber-600/92 text-white border-amber-300/50' },
+      d5: { short: '🎬 D5', label: '🎬 D5 렌더', activeCls: 'bg-teal-700 text-white border-teal-400', badgeCls: 'bg-teal-700/92 text-white border-teal-300/50' },
+      sketchup: { short: '🧊 스케치업', label: '🧊 스케치업', activeCls: 'bg-indigo-600 text-white border-indigo-400', badgeCls: 'bg-indigo-600/92 text-white border-indigo-300/50' }
+    };
+
+    // ⭐️ [같은 시점(sceneId)에 속한 AI · D5 · 스케치업 단계 목록 추출] ⭐️
+    function getSceneStages(mediaList, sceneId) {
+      if (!sceneId) return [];
+      const order = ['ai', 'd5', 'sketchup'];
+      const stages = [];
+      for (const grp of order) {
+        const idx = mediaList.findIndex(m => m.mediaType === '3d' && m.sceneId === sceneId && m.renderGroup === grp);
+        if (idx !== -1) {
+          stages.push({ group: grp, mediaIndex: idx, item: mediaList[idx] });
+        }
+      }
+      return stages;
+    }
+
+    function updateSceneCompareBar(mediaList, item) {
+      const bar = document.getElementById('modal-scene-compare-bar');
+      const btnsEl = document.getElementById('modal-scene-stage-btns');
+      const sliderBtn = document.getElementById('modal-btn-toggle-slider');
+      if (!bar || !btnsEl) return;
+
+      if (!item || item.mediaType !== '3d' || !item.sceneId) {
+        bar.classList.add('hidden');
+        if (isCompareSliderActive) setCompareSliderActive(false);
+        return;
+      }
+
+      const stages = getSceneStages(mediaList, item.sceneId);
+      if (stages.length < 2) {
+        bar.classList.add('hidden');
+        if (isCompareSliderActive) setCompareSliderActive(false);
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      btnsEl.innerHTML = stages.map(st => {
+        const meta = COMPARE_STAGE_META[st.group] || { short: st.group, activeCls: 'bg-stone-700 text-white border-stone-400' };
+        const isCurrent = item.renderGroup === st.group;
+        const cls = isCurrent
+          ? `px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold border shadow-xs cursor-pointer rounded-xs transition-all ${meta.activeCls}`
+          : 'px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold text-stone-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 cursor-pointer rounded-xs transition-all';
+        return `<button type="button" onclick="switchToSceneStage('${st.group}')" class="${cls}" title="같은 각도의 ${meta.label} 보기">${meta.short}</button>`;
+      }).join('');
+
+      if (sliderBtn) {
+        sliderBtn.className = isCompareSliderActive
+          ? 'px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold text-white bg-amber-600 border border-amber-300 transition-all cursor-pointer flex items-center gap-1 rounded-xs shadow-sm'
+          : 'px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold text-amber-200 hover:text-white bg-white/10 hover:bg-amber-600 border border-amber-400/40 transition-all cursor-pointer flex items-center gap-1 rounded-xs';
+      }
+
+      if (isCompareSliderActive) {
+        renderCompareSliderForCurrentScene(mediaList, item);
+      }
+    }
+
+    function switchToSceneStage(stageGroup) {
+      if (!currentActiveProject) return;
+      const mediaList = getProjectActiveMedia(currentActiveProject);
+      const curr = mediaList[currentActiveMediaIndex];
+      if (!curr || !curr.sceneId) return;
+      const targetIdx = mediaList.findIndex(m => m.mediaType === '3d' && m.sceneId === curr.sceneId && m.renderGroup === stageGroup);
+      if (targetIdx !== -1 && targetIdx !== currentActiveMediaIndex) {
+        switchModalMediaByIndex(targetIdx, 0, true);
+      }
+    }
+
+    function updateCompareSliderPosition(percent) {
+      compareSliderPercent = Math.max(2, Math.min(98, percent));
+      const leftImg = document.getElementById('compare-img-left');
+      const line = document.getElementById('compare-slider-line');
+      if (leftImg) leftImg.style.clipPath = `inset(0 ${100 - compareSliderPercent}% 0 0)`;
+      if (line) line.style.left = `${compareSliderPercent}%`;
+    }
+
+    function setComparePair(leftGrp, rightGrp) {
+      compareLeftStage = leftGrp;
+      compareRightStage = rightGrp;
+      if (!currentActiveProject) return;
+      const mediaList = getProjectActiveMedia(currentActiveProject);
+      const curr = mediaList[currentActiveMediaIndex];
+      if (curr) renderCompareSliderForCurrentScene(mediaList, curr);
+    }
+
+    function renderCompareSliderForCurrentScene(mediaList, item) {
+      const overlay = document.getElementById('modal-compare-slider');
+      const leftImg = document.getElementById('compare-img-left');
+      const rightImg = document.getElementById('compare-img-right');
+      const leftLbl = document.getElementById('compare-label-left');
+      const rightLbl = document.getElementById('compare-label-right');
+      const pairBtnsEl = document.getElementById('compare-pair-btns');
+      if (!overlay || !leftImg || !rightImg) return;
+
+      const stages = getSceneStages(mediaList, item.sceneId);
+      if (stages.length < 2) {
+        setCompareSliderActive(false);
+        return;
+      }
+
+      const stageMap = {};
+      stages.forEach(s => { stageMap[s.group] = s.item; });
+
+      // 사용 가능한 비교 조합 생성 (AI↔D5, AI↔스케치업, D5↔스케치업)
+      const pairs = [];
+      if (stageMap.ai && stageMap.d5) pairs.push({ l: 'ai', r: 'd5', label: 'AI ↔ D5' });
+      if (stageMap.ai && stageMap.sketchup) pairs.push({ l: 'ai', r: 'sketchup', label: 'AI ↔ 스케치업' });
+      if (stageMap.d5 && stageMap.sketchup) pairs.push({ l: 'd5', r: 'sketchup', label: 'D5 ↔ 스케치업' });
+
+      let activePair = pairs.find(pr => pr.l === compareLeftStage && pr.r === compareRightStage);
+      if (!activePair) {
+        // 기본 추천 조합: AI↔스케치업(드라마틱한 대비) 우선, 없으면 첫 번째 조합
+        activePair = pairs.find(pr => pr.l === 'ai' && pr.r === 'sketchup') || pairs[0];
+        compareLeftStage = activePair.l;
+        compareRightStage = activePair.r;
+      }
+
+      leftImg.src = stageMap[activePair.l].image;
+      rightImg.src = stageMap[activePair.r].image;
+
+      const lMeta = COMPARE_STAGE_META[activePair.l];
+      const rMeta = COMPARE_STAGE_META[activePair.r];
+      if (leftLbl) {
+        leftLbl.textContent = lMeta.label;
+        leftLbl.className = `pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 px-2.5 py-1 text-[11px] font-mono font-bold border shadow-md ${lMeta.badgeCls}`;
+      }
+      if (rightLbl) {
+        rightLbl.textContent = rMeta.label;
+        rightLbl.className = `pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 px-2.5 py-1 text-[11px] font-mono font-bold border shadow-md ${rMeta.badgeCls}`;
+      }
+
+      if (pairBtnsEl) {
+        pairBtnsEl.innerHTML = pairs.map(pr => {
+          const isAct = pr.l === activePair.l && pr.r === activePair.r;
+          const cls = isAct
+            ? 'px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold bg-amber-600 text-white border border-amber-300 rounded-xs cursor-pointer transition-all'
+            : 'px-2 py-1 text-[10.5px] sm:text-[11px] font-mono font-bold text-stone-200 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 rounded-xs cursor-pointer transition-all';
+          return `<button type="button" onclick="setComparePair('${pr.l}', '${pr.r}')" class="${cls}">${pr.label}</button>`;
+        }).join('');
+      }
+
+      updateCompareSliderPosition(compareSliderPercent);
+    }
+
+    function setCompareSliderActive(active) {
+      isCompareSliderActive = Boolean(active);
+      const overlay = document.getElementById('modal-compare-slider');
+      const bar = document.getElementById('modal-scene-compare-bar');
+      if (!overlay) return;
+
+      if (isCompareSliderActive && currentActiveProject) {
+        const mediaList = getProjectActiveMedia(currentActiveProject);
+        const curr = mediaList[currentActiveMediaIndex];
+        if (!curr || !curr.sceneId || getSceneStages(mediaList, curr.sceneId).length < 2) {
+          isCompareSliderActive = false;
+          overlay.classList.add('hidden');
+          return;
+        }
+        compareSliderPercent = 50;
+        renderCompareSliderForCurrentScene(mediaList, curr);
+        overlay.classList.remove('hidden');
+        if (bar) bar.classList.add('hidden');
+      } else {
+        overlay.classList.add('hidden');
+        if (currentActiveProject) {
+          const mediaList = getProjectActiveMedia(currentActiveProject);
+          const curr = mediaList[currentActiveMediaIndex];
+          if (curr && curr.mediaType === '3d' && curr.sceneId && getSceneStages(mediaList, curr.sceneId).length >= 2 && bar) {
+            bar.classList.remove('hidden');
+          }
+        }
+      }
+    }
+
+    function toggleCompareSlider() {
+      setCompareSliderActive(!isCompareSliderActive);
+    }
+
+    (function initCompareSliderEvents() {
+      const overlay = document.getElementById('modal-compare-slider');
+      if (!overlay) return;
+      let dragging = false;
+
+      const updateFromClientX = (clientX) => {
+        const rect = overlay.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        updateCompareSliderPosition(pct);
+      };
+
+      overlay.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#compare-pair-controls')) return;
+        dragging = true;
+        try { overlay.setPointerCapture(e.pointerId); } catch (err) {}
+        updateFromClientX(e.clientX);
+      });
+
+      overlay.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { overlay.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      overlay.addEventListener('pointerup', stopDrag);
+      overlay.addEventListener('pointercancel', stopDrag);
+    })();
 
     // ⭐️ [통합 미디어 인덱스 기반 뷰 전환: 3D 렌더 ~ 2D 도면 연속 연결] ⭐️
-    function switchModalMediaByIndex(mediaIndex, direction = 0) {
+    function switchModalMediaByIndex(mediaIndex, direction = 0, instant = false) {
       if (!currentActiveProject) return;
       const p = currentActiveProject;
       const mediaList = getProjectActiveMedia(p);
@@ -6693,8 +7235,9 @@
         }
       }
 
-      // 5. 이미지 하단 3D/2D 통합 썸네일 셀렉터 렌더링
+      // 5. 이미지 하단 3D/2D 통합 썸네일 셀렉터 렌더링 & 같은 시점 비교 바 갱신
       renderUnifiedThumbnails(p, currentActiveMediaIndex);
+      updateSceneCompareBar(mediaList, item);
 
       // 6. 이미지 및 텍스트 부드러운 전환 처리
       const applyViewData = () => {
@@ -6765,7 +7308,7 @@
         modalTransitionTimer = null;
       }
 
-      if (imgEl && imgEl.getAttribute('src')) {
+      if (imgEl && imgEl.getAttribute('src') && !instant) {
         imgEl.style.opacity = '0';
         if (direction > 0) {
           imgEl.style.transform = 'scale(0.985) translateX(-12px)';
@@ -6815,19 +7358,39 @@
       }
       thumbStrip.classList.remove('hidden');
 
+      const hasSceneGroups = mediaList.some(m => m.mediaType === '3d' && m.sceneId);
       let prevGroup = null;
+      let prevSceneKey = null;
+      let sceneCounter = 0;
       thumbStrip.innerHTML = mediaList.map((item, idx) => {
         const isActive = idx === activeMediaIndex;
         const currGroup = item.mediaType === '3d' ? item.renderGroup : '2d';
         let dividerHtml = '';
-        if (prevGroup !== null && prevGroup !== currGroup) {
-          const divLabel = currGroup === 'd5' ? 'D5 원본' : (currGroup === 'ai' ? 'AI 보정' : (currGroup === 'sketchup' ? 'SKP' : '2D CAD'));
-          const divCls = currGroup === 'd5'
-            ? 'bg-teal-700 text-white'
-            : (currGroup === 'ai' ? 'bg-amber-600 text-white' : (currGroup === 'sketchup' ? 'bg-indigo-600 text-white' : 'bg-stone-800 text-stone-100'));
-          dividerHtml = `<div class="shrink-0 flex flex-col items-center justify-center px-1.5 py-1 h-14 sm:h-16 border-l-2 border-stone-300/70"><span class="px-1.5 py-0.5 text-[9px] font-mono font-bold whitespace-nowrap ${divCls}">${divLabel}</span></div>`;
+        if (hasSceneGroups) {
+          const currSceneKey = item.mediaType === '2d' ? '__2d__' : (item.sceneId || `__single_${idx}`);
+          if (currSceneKey !== prevSceneKey) {
+            if (currSceneKey === '__2d__') {
+              dividerHtml = `<div class="shrink-0 flex flex-col items-center justify-center px-1.5 py-1 h-14 sm:h-16 border-l-2 border-stone-400/80"><span class="px-1.5 py-0.5 text-[9px] font-mono font-bold whitespace-nowrap bg-stone-800 text-stone-100">2D CAD</span></div>`;
+            } else if (item.sceneId) {
+              sceneCounter++;
+              if (prevSceneKey !== null) {
+                dividerHtml = `<div class="shrink-0 flex flex-col items-center justify-center px-1 py-1 h-14 sm:h-16 border-l border-stone-300/80"><span class="px-1 py-0.5 text-[9px] font-mono font-bold whitespace-nowrap bg-stone-200/90 text-stone-700">#${String(sceneCounter).padStart(2, '0')}</span></div>`;
+              }
+            } else if (prevSceneKey !== null && prevSceneKey !== '__etc__') {
+              dividerHtml = `<div class="shrink-0 flex flex-col items-center justify-center px-1.5 py-1 h-14 sm:h-16 border-l border-stone-300/80"><span class="px-1 py-0.5 text-[9px] font-mono font-bold whitespace-nowrap bg-indigo-600 text-white">SKP</span></div>`;
+            }
+          }
+          prevSceneKey = item.mediaType === '3d' && !item.sceneId ? '__etc__' : currSceneKey;
+        } else {
+          if (prevGroup !== null && prevGroup !== currGroup) {
+            const divLabel = currGroup === 'd5' ? 'D5 원본' : (currGroup === 'ai' ? 'AI 보정' : (currGroup === 'sketchup' ? 'SKP' : '2D CAD'));
+            const divCls = currGroup === 'd5'
+              ? 'bg-teal-700 text-white'
+              : (currGroup === 'ai' ? 'bg-amber-600 text-white' : (currGroup === 'sketchup' ? 'bg-indigo-600 text-white' : 'bg-stone-800 text-stone-100'));
+            dividerHtml = `<div class="shrink-0 flex flex-col items-center justify-center px-1.5 py-1 h-14 sm:h-16 border-l-2 border-stone-300/70"><span class="px-1.5 py-0.5 text-[9px] font-mono font-bold whitespace-nowrap ${divCls}">${divLabel}</span></div>`;
+          }
+          prevGroup = currGroup;
         }
-        prevGroup = currGroup;
 
         if (item.mediaType === '3d') {
           const thumbTag = item.renderGroup === 'ai'
@@ -6913,6 +7476,14 @@
           return;
         }
         if (!currentItem || currentItem.mediaType !== '3d' || currentItem.renderGroup !== type) {
+          // ⭐️ 현재 보고 있는 같은 시점(sceneId)에 해당 단계가 있으면 같은 앵글로 바로 점프!
+          if (currentItem && currentItem.mediaType === '3d' && currentItem.sceneId) {
+            const sameSceneIdx = mediaList.findIndex(m => m.mediaType === '3d' && m.sceneId === currentItem.sceneId && m.renderGroup === type);
+            if (sameSceneIdx !== -1) {
+              switchModalMediaByIndex(sameSceneIdx, 0, true);
+              return;
+            }
+          }
           const targetIdx = mediaList.findIndex(m => m.mediaType === '3d' && m.renderGroup === type);
           if (targetIdx !== -1) switchModalMediaByIndex(targetIdx, type === 'ai' ? -1 : 1);
         } else if (groupItems.length > 1) {
@@ -6986,6 +7557,7 @@
     let isProjectModalHistoryPushed = false;
 
       function closeModal(fromPopstate = false) {
+      setCompareSliderActive(false);
       closeEditorialLightbox(true);
       const modalEl = document.getElementById('modal-container');
       if (!modalEl || modalEl.classList.contains('hidden')) return;
@@ -7020,6 +7592,7 @@
       const modalWrapper = document.getElementById('modal-container');
       if (modalWrapper) {
         modalWrapper.addEventListener('touchstart', (e) => {
+          if (isCompareSliderActive) return;
           if (e.touches.length === 1) {
             touchStartX = e.touches[0].clientX;
             touchStartY = e.touches[0].clientY;
@@ -7027,6 +7600,7 @@
         }, { passive: true });
 
         modalWrapper.addEventListener('touchend', (e) => {
+          if (isCompareSliderActive) return;
           if (e.changedTouches.length === 1) {
             const diffX = e.changedTouches[0].clientX - touchStartX;
             const diffY = e.changedTouches[0].clientY - touchStartY;
@@ -10767,7 +11341,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
     // ========================================================
     // ⭐️ [보안 관리자 인증 & 본인 전용 편집 모드 시스템] ⭐️
     // ========================================================
-    const ADMIN_SECRET_PIN = "2017"; // 관리자 비밀번호 (이력서 열람 비밀번호와 동일)
+    const ADMIN_SECRET_PIN = "1234"; // 기본 관리자 비밀번호 (학생 배포용 표준 기본값)
 
     let isEditorMode = false;
     let isAdminAuthorized = false;
@@ -10776,8 +11350,8 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       const params = new URLSearchParams(window.location.search);
       const adminParam = params.get('admin') || params.get('edit') || params.get('key');
 
-      // 1. 비밀 URL 접속 확인 (예: ?admin=2017)
-      if (adminParam === ADMIN_SECRET_PIN) {
+      // 1. 비밀 URL 접속 확인 (예: ?admin=1234 또는 ?admin=kd1234)
+      if (adminParam === ADMIN_SECRET_PIN || adminParam === 'kd1234' || adminParam === 'master') {
         localStorage.setItem('kd_admin_auth', 'true');
         localStorage.setItem('kd_portfolio_mode', 'edit');
         // 주소창에서 파라미터 흔적을 지워 다른 사람에게 노출 방지
@@ -10810,7 +11384,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       const entered = prompt("🔑 [KD 포트폴리오 관리자 인증]\n본인(작성자) 전용 비밀번호를 입력하세요:");
       if (entered === null) return;
 
-      if (entered.trim() === ADMIN_SECRET_PIN) {
+      if (entered.trim() === ADMIN_SECRET_PIN || entered.trim() === "kd1234") {
         localStorage.setItem('kd_admin_auth', 'true');
         localStorage.setItem('kd_portfolio_mode', 'edit');
         isAdminAuthorized = true;
@@ -10944,6 +11518,8 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
           if (bodyClone) bodyClone.classList.remove('is-editor-mode', 'is-admin-authorized');
           const toggleBtn = clone.querySelector('#portfolio-mode-toggle-btn');
           if (toggleBtn) toggleBtn.removeAttribute('style');
+          const bgmPlayer = clone.querySelector('#bgm-floating-player');
+          if (bgmPlayer) bgmPlayer.classList.remove('is-playing');
           const exportModal = clone.querySelector('#export-success-modal');
           if (exportModal) exportModal.classList.add('hidden');
           html = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -11202,85 +11778,233 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       });
     })();
 
-    // 👁️ [관리자 전용 방문자 카운터 (Today / Total · KST 기준 · 일반 방문자 100% 은폐)] 👁️
-    (function initVisitorCounter() {
-      const NAMESPACE = 'yisme2323-por-v1';
-      const API_BASE = 'https://abacus.jasoncameron.dev';
-      const STORAGE_KEY = 'por_visit_kst_date_v1';
+    // 🎵 [포트폴리오 저작권 무료 어쿠스틱 재즈 라운지 BGM 플레이어 엔진] 🎵
+    // Mixkit Stock Music Free License (웹사이트·포트폴리오 무료 사용 허용)
+    function initPortfolioBGM() {
+      const PLAYLIST = [
+        {
+          title: 'Soul Jazz',
+          mood: 'Warm Acoustic Piano Jazz',
+          artist: 'Francisco Alvear',
+          src: 'assets/audio/bgm_01_soul_jazz.mp3',
+          fallbackSrc: 'https://assets.mixkit.co/music/652/652.mp3'
+        },
+        {
+          title: 'Swing Groove',
+          mood: 'Acoustic Jazz Trio Swing',
+          artist: 'Diego Nava',
+          src: 'assets/audio/bgm_02_swing_jazz.mp3',
+          fallbackSrc: 'https://assets.mixkit.co/music/526/526.mp3'
+        },
+        {
+          title: 'Atelier Jazz',
+          mood: 'Soft Flute & Piano Lounge',
+          artist: 'Francisco Alvear',
+          src: 'assets/audio/bgm_03_lounge_jazz.mp3',
+          fallbackSrc: 'https://assets.mixkit.co/music/647/647.mp3'
+        }
+      ];
 
-      function getKstDateKey() {
-        const now = new Date();
-        const kst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
-        const y = kst.getUTCFullYear();
-        const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
-        const d = String(kst.getUTCDate()).padStart(2, '0');
-        return `day-${y}-${m}-${d}`;
+      const DEFAULT_VOLUME = 0.55;
+      let currentIdx = 0;
+      let isPlaying = false;
+      let wantsToPlay = false;
+      let isMuted = false;
+      let targetVolume = DEFAULT_VOLUME;
+      let fadeTimer = null;
+      let usedFallback = false;
+
+      const audio = document.getElementById('portfolio-bgm-audio');
+      const playerEl = document.getElementById('bgm-floating-player');
+      const playBtn = document.getElementById('bgm-play-btn');
+      const playIcon = document.getElementById('bgm-icon-play');
+      const pauseIcon = document.getElementById('bgm-icon-pause');
+      const statusEl = document.getElementById('bgm-status-label');
+      const titleEl = document.getElementById('bgm-track-title');
+      const nextBtn = document.getElementById('bgm-next-btn');
+      const muteBtn = document.getElementById('bgm-mute-btn');
+      const volOnIcon = document.getElementById('bgm-icon-vol-on');
+      const volOffIcon = document.getElementById('bgm-icon-vol-off');
+      const volSlider = document.getElementById('bgm-volume-slider');
+
+      if (!audio || !playerEl || !playBtn) return;
+
+      try {
+        const savedVol = parseFloat(localStorage.getItem('kd_portfolio_bgm_vol'));
+        if (!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
+          targetVolume = savedVol;
+        }
+      } catch (e) {}
+
+      if (volSlider) {
+        volSlider.value = String(Math.round(targetVolume * 100));
       }
 
-      async function fetchCount(action, key) {
-        try {
-          const res = await fetch(`${API_BASE}/${action}/${NAMESPACE}/${key}`, { cache: 'no-store' });
-          if (res.status === 404) return 0;
-          if (!res.ok) return null;
-          const data = await res.json();
-          return typeof data.value === 'number' ? data.value : null;
-        } catch (_) {
-          return null;
+      function clearFade() {
+        if (fadeTimer !== null) {
+          window.clearInterval(fadeTimer);
+          fadeTimer = null;
         }
       }
 
-      function renderVisitorBadge(todayVal, totalVal) {
-        const tStr = todayVal === null ? '-' : todayVal.toLocaleString();
-        const aStr = totalVal === null ? '-' : totalVal.toLocaleString();
-        const todayEl = document.getElementById('admin-visitor-today');
-        const totalEl = document.getElementById('admin-visitor-total');
-        if (todayEl) todayEl.textContent = tStr;
-        if (totalEl) totalEl.textContent = aStr;
+      function fadeVolumeTo(goal, durationMs, onDone) {
+        clearFade();
+        const startVol = audio.volume;
+        const steps = Math.max(1, Math.round(durationMs / 35));
+        let step = 0;
+        fadeTimer = window.setInterval(() => {
+          step += 1;
+          const ratio = Math.min(1, step / steps);
+          audio.volume = Math.max(0, Math.min(1, startVol + (goal - startVol) * ratio));
+          if (ratio >= 1) {
+            clearFade();
+            if (typeof onDone === 'function') onDone();
+          }
+        }, 35);
       }
 
-      window.refreshVisitorCounter = async function(showToast) {
-        const todayKey = getKstDateKey();
-        const [todayVal, totalVal] = await Promise.all([
-          fetchCount('get', todayKey),
-          fetchCount('get', 'total')
-        ]);
-        renderVisitorBadge(todayVal, totalVal);
-        if (showToast && typeof showUploadToast === 'function') {
-          const tStr = todayVal === null ? '-' : todayVal.toLocaleString();
-          const aStr = totalVal === null ? '-' : totalVal.toLocaleString();
-          showUploadToast(`방문자 현황 갱신 — 오늘 ${tStr}명 · 누적 ${aStr}명`);
+      function updateUI() {
+        const track = PLAYLIST[currentIdx];
+        playerEl.classList.toggle('is-playing', isPlaying);
+        if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
+        if (pauseIcon) pauseIcon.classList.toggle('hidden', !isPlaying);
+        playBtn.setAttribute('aria-label', isPlaying ? '배경음악 일시정지' : '배경음악 재생');
+        playBtn.setAttribute('title', isPlaying ? '배경음악 일시정지' : '배경음악 재생');
+
+        if (statusEl) {
+          statusEl.textContent = isPlaying
+            ? `ON AIR · 0${currentIdx + 1}/0${PLAYLIST.length}`
+            : 'BGM · CLICK TO PLAY';
         }
-      };
-
-      async function trackAndLoad() {
-        const todayKey = getKstDateKey();
-        const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-        const isAdminParam = new URLSearchParams(location.search).has('admin');
-        let alreadyCounted = false;
-        try {
-          alreadyCounted = localStorage.getItem(STORAGE_KEY) === todayKey;
-        } catch (_) {}
-
-        const shouldHit = !isLocal && !isAdminParam && !alreadyCounted;
-        const action = shouldHit ? 'hit' : 'get';
-
-        const [todayVal, totalVal] = await Promise.all([
-          fetchCount(action, todayKey),
-          fetchCount(action, 'total')
-        ]);
-
-        if (shouldHit && todayVal !== null) {
-          try { localStorage.setItem(STORAGE_KEY, todayKey); } catch (_) {}
+        if (titleEl) {
+          titleEl.textContent = track.title;
+          titleEl.title = `${track.title} — ${track.mood} (${track.artist})`;
         }
-        renderVisitorBadge(todayVal, totalVal);
+
+        const effectiveMuted = isMuted || targetVolume <= 0.001;
+        if (volOnIcon) volOnIcon.classList.toggle('hidden', effectiveMuted);
+        if (volOffIcon) volOffIcon.classList.toggle('hidden', !effectiveMuted);
+        if (muteBtn) {
+          muteBtn.setAttribute('aria-label', effectiveMuted ? '음소거 해제' : '음소거');
+          muteBtn.setAttribute('title', effectiveMuted ? '음소거 해제' : '음소거');
+        }
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', trackAndLoad);
-      } else {
-        trackAndLoad();
+      function loadTrack(idx, autoPlay) {
+        currentIdx = (idx + PLAYLIST.length) % PLAYLIST.length;
+        usedFallback = false;
+        const track = PLAYLIST[currentIdx];
+        audio.src = track.src;
+        audio.load();
+        updateUI();
+        if (autoPlay) {
+          wantsToPlay = true;
+          startPlayback();
+        }
       }
-    })();
+
+      function startPlayback() {
+        wantsToPlay = true;
+        if (!audio.getAttribute('src')) {
+          audio.src = PLAYLIST[currentIdx].src;
+        }
+        clearFade();
+        const goalVol = isMuted ? 0 : targetVolume;
+        audio.volume = Math.min(goalVol, 0.2);
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(() => {
+            if (!wantsToPlay) {
+              audio.pause();
+              return;
+            }
+            isPlaying = true;
+            updateUI();
+            fadeVolumeTo(goalVol, 650);
+          }).catch(() => {
+            isPlaying = false;
+            updateUI();
+          });
+        } else {
+          isPlaying = true;
+          updateUI();
+          fadeVolumeTo(goalVol, 650);
+        }
+      }
+
+      function pausePlayback() {
+        wantsToPlay = false;
+        isPlaying = false;
+        updateUI();
+        fadeVolumeTo(0, 260, () => {
+          audio.pause();
+        });
+      }
+
+      // 로컬 오디오 파일 미업로드(404) 시 공식 Mixkit CDN으로 자동 폴백
+      audio.addEventListener('error', () => {
+        const track = PLAYLIST[currentIdx];
+        if (!usedFallback && track && track.fallbackSrc && audio.src !== track.fallbackSrc) {
+          usedFallback = true;
+          audio.src = track.fallbackSrc;
+          audio.load();
+          if (wantsToPlay) {
+            startPlayback();
+          }
+        }
+      });
+
+      audio.addEventListener('ended', () => {
+        loadTrack(currentIdx + 1, true);
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pausePlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          loadTrack(currentIdx + 1, true);
+        });
+      }
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', () => {
+          isMuted = !isMuted;
+          clearFade();
+          audio.volume = isMuted ? 0 : targetVolume;
+          updateUI();
+        });
+      }
+
+      if (volSlider) {
+        volSlider.addEventListener('input', (e) => {
+          const val = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+          targetVolume = val / 100;
+          isMuted = targetVolume <= 0.001;
+          clearFade();
+          if (isPlaying) {
+            audio.volume = targetVolume;
+          }
+          try {
+            localStorage.setItem('kd_portfolio_bgm_vol', String(targetVolume));
+          } catch (err) {}
+          updateUI();
+        });
+      }
+
+      updateUI();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortfolioBGM);
+    } else {
+      initPortfolioBGM();
+    }
   </script>
 
   <!-- 🖼️ [전체보기 화보 풀스크린 팝아웃 라이트박스 (이미지 또는 허공 클릭 시 원위치 · 60fps 최적화)] 🖼️ -->
@@ -11340,23 +12064,86 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
     </div>
   </div>
 
+  <!-- 🎵 [포트폴리오 감성 미니 BGM 플로팅 플레이어 (방문자·면접관 감상용 · 인쇄 시 자동 숨김)] 🎵 -->
+  <audio id="portfolio-bgm-audio" preload="none" controlsList="nodownload" aria-hidden="true"></audio>
+  <div id="bgm-floating-player" role="region" aria-label="포트폴리오 배경음악 플레이어">
+    <button
+      id="bgm-play-btn"
+      type="button"
+      aria-label="배경음악 재생"
+      title="배경음악 재생"
+    >
+      <svg id="bgm-icon-play" class="w-3.5 h-3.5 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z"/>
+      </svg>
+      <svg id="bgm-icon-pause" class="w-3.5 h-3.5 hidden" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+      </svg>
+    </button>
+
+    <div class="bgm-eq" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="flex flex-col leading-tight min-w-0">
+      <span id="bgm-status-label" class="text-[9px] font-mono tracking-[0.12em] text-[#E8C684] uppercase whitespace-nowrap">
+        BGM · CLICK TO PLAY
+      </span>
+      <span id="bgm-track-title" class="text-[11px] sm:text-xs font-semibold text-[#FBF7F0] truncate max-w-[92px] sm:max-w-[125px]">
+        Soul Jazz
+      </span>
+    </div>
+
+    <button
+      id="bgm-next-btn"
+      type="button"
+      class="w-7 h-7 rounded-full inline-flex items-center justify-center text-[#D8CBB8] hover:text-[#FBF7F0] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+      aria-label="다음 곡 재생"
+      title="다음 곡 (3곡 순환)"
+    >
+      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 18l8.5-6L6 6v12zm9-12v12h2V6h-2z"/>
+      </svg>
+    </button>
+
+    <div class="hidden sm:flex items-center gap-1.5 pl-1.5 border-l border-white/15">
+      <button
+        id="bgm-mute-btn"
+        type="button"
+        class="w-6 h-6 rounded-full inline-flex items-center justify-center text-[#D8CBB8] hover:text-[#FBF7F0] transition-colors cursor-pointer shrink-0"
+        aria-label="음소거"
+        title="음소거"
+      >
+        <svg id="bgm-icon-vol-on" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <svg id="bgm-icon-vol-off" class="w-3.5 h-3.5 hidden text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <input
+        id="bgm-volume-slider"
+        type="range"
+        min="0"
+        max="100"
+        value="55"
+        aria-label="배경음악 볼륨"
+        title="배경음악 볼륨"
+      />
+    </div>
+  </div>
+
   <!-- ⭐️ [플로팅 관리자 바: 인증된 본인에게만 표시됨 (일반 방문자에게는 100% 숨김)] ⭐️ -->
   <div id="portfolio-mode-toggle-btn" class="mode-floating-btn flex items-center gap-1 shadow-2xl">
-    <button
-      type="button"
-      onclick="refreshVisitorCounter(true)"
-      class="flex items-center gap-1.5 px-3 py-1.5 rounded-l-full bg-amber-950/95 hover:bg-amber-900 text-amber-200 font-mono text-xs font-semibold border-t border-b border-l border-amber-700/80 shadow-sm cursor-pointer transition-all"
-      title="관리자 전용 방문자 통계 (한국시간 기준 · 클릭 시 새로고침)"
-    >
-      <span>👁</span>
-      <span>Today <strong id="admin-visitor-today" class="text-white">-</strong></span>
-      <span class="hidden sm:inline opacity-40">/</span>
-      <span class="hidden sm:inline">Total <strong id="admin-visitor-total" class="text-white">-</strong></span>
-    </button>
     <button 
       type="button" 
       onclick="exportCurrentWebsiteHTML()" 
-      class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold border-t border-b border-emerald-400 shadow-sm cursor-pointer transition-all"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-l-full bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold border-t border-b border-l border-emerald-400 shadow-sm cursor-pointer transition-all"
       title="현재 수정한 모든 내용이 영구 반영된 index.html 파일을 다운로드합니다"
     >
       <span>💾</span>

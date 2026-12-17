@@ -4446,6 +4446,18 @@
           return { image: fanHero.image, hasEntrance: true };
         }
       }
+      // ⭐️ 매거진 표지는 항상 AI 보정 완성 컷을 최우선으로 선정 (스케치업/D5가 표지에 걸리지 않도록 방지)
+      const aiRenders = renders.filter(r =>
+        r.renderGroup === 'ai' ||
+        (!r.renderGroup && !/스케치업|sketchup|_skp_|d5|_d5_/i.test(`${r.title || ''} ${r.image || ''}`))
+      );
+      const aiEntrance = aiRenders.find(r => /입구|entrance/i.test(`${r.title || ''} ${r.image || ''}`));
+      if (aiEntrance?.image) {
+        return { image: aiEntrance.image, hasEntrance: true };
+      }
+      if (aiRenders[0]?.image) {
+        return { image: aiRenders[0].image, hasEntrance: false };
+      }
       const entranceIdx = renders.findIndex(r =>
         /입구|entrance/i.test(`${r.title || ''} ${r.image || ''}`)
       );

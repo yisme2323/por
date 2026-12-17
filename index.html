@@ -264,7 +264,7 @@
       border-radius: 0 !important;
       transform: translateZ(0);
     }
-
+  
     /* 🎵 [포트폴리오 감성 미니 BGM 플로팅 플레이어 (웜 베이지 & 에스프레소 테마)] 🎵 */
     #bgm-floating-player {
       position: fixed;
@@ -1163,19 +1163,15 @@
 
             <!-- ⭐️ [좌우 드래그(슬라이더) Before/After 비교 오버레이] ⭐️ -->
             <div id="modal-compare-slider" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-30 bg-stone-950 select-none touch-none cursor-ew-resize overflow-hidden">
-              <!-- 우측(바닥) 이미지 -->
               <img id="compare-img-right" src="" alt="비교 우측 이미지" class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none" draggable="false" />
-              <!-- 좌측(클리핑) 이미지 -->
               <img id="compare-img-left" src="" alt="비교 좌측 이미지" class="absolute inset-0 w-full h-full object-contain pointer-events-none select-none" style="clip-path: inset(0 50% 0 0);" draggable="false" />
 
-              <!-- 중앙 분할선 및 드래그 핸들 -->
               <div id="compare-slider-line" class="absolute top-0 bottom-0 w-0.5 bg-white/95 shadow-[0_0_12px_rgba(0,0,0,0.85)] pointer-events-none" style="left: 50%;">
                 <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-stone-950/90 border-2 border-white text-white shadow-xl flex items-center justify-center text-sm font-bold">
                   ⇄
                 </div>
               </div>
 
-              <!-- 상단 비교 조합 선택 & 닫기 컨트롤 -->
               <div id="compare-pair-controls" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()" class="absolute top-2.5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 flex-wrap justify-center px-2 py-1 bg-stone-950/88 backdrop-blur-md border border-white/25 rounded-sm shadow-xl max-w-[95%]">
                 <div id="compare-pair-btns" class="flex items-center gap-1 flex-wrap justify-center"></div>
                 <span class="w-px h-3.5 bg-white/25 mx-0.5"></span>
@@ -1189,7 +1185,6 @@
                 </button>
               </div>
 
-              <!-- 좌/우 라벨 배지 -->
               <div id="compare-label-left" class="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 px-2.5 py-1 text-[11px] font-mono font-bold bg-amber-600/92 text-white border border-amber-300/50 shadow-md">
                 ✨ AI 보정
               </div>
@@ -1197,7 +1192,6 @@
                 🧊 스케치업
               </div>
 
-              <!-- 중앙 하단 안내 문구 -->
               <div class="pointer-events-none hidden sm:flex absolute bottom-4 left-1/2 -translate-x-1/2 z-30 px-3 py-1 bg-black/65 backdrop-blur-xs border border-white/15 text-white/85 text-[10.5px] font-mono">
                 ← 좌우로 드래그하여 같은 시점의 공정 차이를 비교하세요 →
               </div>
@@ -2533,13 +2527,13 @@
   "intro": "모든 관계는 신뢰로 시작해 신뢰로 끝난다는 신념으로, 사람을 향한 깊은 이해와 배려를 공간에 담아냅니다. 청렴하고 정직한 태도로 AutoCAD·SketchUp·D5 Render와 AI 도구를 활용해 신뢰할 수 있는 공간을 설계합니다.",
   "education": [
     {
-      "period": "2026.09.16 수료",
+      "period": "2026.09.16 ~ 2026.12.18",
       "school": "KD아카데미컴퓨터학원 (의정부캠퍼스)",
       "major": "AI 기반 실내건축 공간설계 과정",
       "status": "수료"
     },
     {
-      "period": "-",
+      "period": "2003.09 ~ 2006.06",
       "school": "쉐프킨대학",
       "major": "연극학",
       "status": "졸업"
@@ -2710,6 +2704,15 @@
                             "sceneId":  "p1_s01"
                         },
                         {
+                            "id":  "p1_ai_11",
+                            "renderGroup":  "ai",
+                            "title":  "홀 전체 · 카운터 야간 투시도 (AI 보정)",
+                            "desc":  "어두워진 통창 밖 야경과 대비되는 내부 유리블록 간접조명, 기하학적 천장 라인 조명, 곡선 카운터의 야간 분위기를 담은 투시도입니다.",
+                            "image":  "assets/web_renders/p1_ai_11.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s01"
+                        },
+                        {
                             "id":  "p1_d5_1",
                             "renderGroup":  "d5",
                             "title":  "홀 전체 · 카운터 메인 투시도 (D5 Render 원본)",
@@ -2733,6 +2736,15 @@
                             "title":  "베이커리 아일랜드 정면 뷰 (AI 보정)",
                             "desc":  "유리블록 간접조명과 갓 구운 베이커리 진열이 돋보이는 공간 중심부 정면 투시도입니다.",
                             "image":  "assets/web_renders/p1_ai_02.jpg",
+                            "isCustom":  true,
+                            "sceneId":  "p1_s02"
+                        },
+                        {
+                            "id":  "p1_ai_10",
+                            "renderGroup":  "ai",
+                            "title":  "베이커리 아일랜드 정면 야간 뷰 (AI 보정)",
+                            "desc":  "야간 조명이 켜진 유리블록 베이커리 진열대와 천장 라인 LED·펜던트 조명이 어우러진 나이트 무드 정면 투시도입니다.",
+                            "image":  "assets/web_renders/p1_ai_10.jpg",
                             "isCustom":  true,
                             "sceneId":  "p1_s02"
                         },
@@ -2949,8 +2961,8 @@
                              "id":  "floor",
                              "key":  "floor",
                              "title":  "01. 평면도 (Floor Plan)",
-                             "scale":  "1:40",
-                             "desc":  "소규모 베이커리 카페의 홀 좌석 배치와 주방·카운터 업무 동선을 효율적으로 정리한 2D CAD 평면도입니다.",
+                             "scale":  "1:50",
+                             "desc":  "소규모 베이커리 카페의 홀 좌석 배치와 주방·카운터 업무 동선, A 입면 기준선을 정리한 2D CAD 평면도입니다.",
                              "image":  "assets/cad_drawings/p1_floor.png",
                              "enabled":  true,
                              "isCustom":  true
@@ -2962,6 +2974,16 @@
                              "scale":  "1:40",
                              "desc":  "따뜻한 공간감을 형성하는 주조명 및 포인트 조명 배치를 계획한 천장도입니다.",
                              "image":  "assets/cad_drawings/p1_ceiling.png",
+                             "enabled":  true,
+                             "isCustom":  true
+                         },
+                         {
+                             "id":  "elevation",
+                             "key":  "elevation",
+                             "title":  "03. 입면도 (Elevation — A)",
+                             "scale":  "1:30",
+                             "desc":  "베이커리 카운터·백바 집기, 좌석 높이 및 벽면 아트프레임·모듈 비례를 정리한 A 입면도입니다.",
+                             "image":  "assets/cad_drawings/p1_elevation.png",
                              "enabled":  true,
                              "isCustom":  true
                          }
@@ -4249,6 +4271,16 @@
                              "scale":  "1:100",
                              "desc":  "정자 체험존 상부 대형 원형 맞춤 조명(Ø4,000)의 중심 좌표와 치수를 표기한 천장도입니다.",
                              "image":  "assets/cad_drawings/p4_lighting.png",
+                             "enabled":  true,
+                             "isCustom":  true
+                         },
+                         {
+                             "id":  "furniture",
+                             "key":  "furniture",
+                             "title":  "06. 판매대 가구도 (Sales Booth Furniture)",
+                             "scale":  "1:40",
+                             "desc":  "전통 격자 천장 프레임과 단청 패턴 하부 매스로 구성된 부채 판매대(3,100×3,100)의 평면·저면·정면·배면·우측면 상세 가구도입니다.",
+                             "image":  "assets/cad_drawings/p4_furniture.png",
                              "enabled":  true,
                              "isCustom":  true
                          }
@@ -5955,13 +5987,13 @@
             </div>
           </div>
 
-          <!-- DYNAMIC PAGINATED COVER LETTER (자기소개서 문항별 A4 멀티페이지 분할 인쇄) -->
+          <!-- DYNAMIC PAGINATED COVER LETTER (자기소개서 A4 1장 우선 맞춤 인쇄) -->
           ${(() => {
             const coverItems = COVER_LETTER_DATA.items || [];
             const totalCoverChars = coverItems.reduce((acc, it) => acc + (it.content || '').length, 0);
 
             let coverPages = [];
-            if (totalCoverChars <= 900 && coverItems.length <= 2) {
+            if (totalCoverChars <= 2400 && coverItems.length <= 5) {
               coverPages = [coverItems];
             } else {
               for (let i = 0; i < coverItems.length; i += 2) {
@@ -5970,6 +6002,7 @@
             }
             if (coverPages.length === 0) coverPages = [[]];
 
+            const isSingleCoverPage = (coverPages.length === 1 && coverItems.length >= 3);
             const totalPrintPages = 1 + coverPages.length;
 
             return coverPages.map((pageItems, pIdx) => {
@@ -5981,10 +6014,10 @@
               <!-- PAGE ${pageNum}: 자기소개서 (${pIdx + 1}/${coverPages.length}) -->
               <div class="resume-card-page" style="page-break-after: ${isLastCoverPage ? 'avoid' : 'always'}; break-after: ${isLastCoverPage ? 'avoid' : 'page'};">
                 <div>
-                  <div class="border-b-2 border-stone-900 pb-2 flex justify-between items-end">
+                  <div class="border-b-2 border-stone-900 ${isSingleCoverPage ? 'pb-1.5' : 'pb-2'} flex justify-between items-end">
                     <div>
                       <span class="text-[10px] font-mono uppercase text-stone-500 tracking-wider">${COVER_LETTER_DATA.headerTitle || 'Interior Architect Cover Letter'}</span>
-                      <h1 class="text-2xl font-bold tracking-tight text-stone-950 mt-0.5 font-display">${COVER_LETTER_DATA.mainTitle || '자 기 소 개 서'}${isFirstCoverPage ? '' : ' <span class="text-lg font-normal text-stone-600">(계속)</span>'}</h1>
+                      <h1 class="${isSingleCoverPage ? 'text-xl' : 'text-2xl'} font-bold tracking-tight text-stone-950 mt-0.5 font-display">${COVER_LETTER_DATA.mainTitle || '자 기 소 개 서'}${isFirstCoverPage ? '' : ' <span class="text-lg font-normal text-stone-600">(계속)</span>'}</h1>
                       <p class="text-xs text-stone-600 font-light">${COVER_LETTER_DATA.subtitle || `지원자: ${RESUME_DATA.name || '김 민 재'}`}</p>
                     </div>
                     <div class="text-right text-xs font-mono text-stone-500 space-y-0.5">
@@ -5993,14 +6026,14 @@
                     </div>
                   </div>
 
-                  <div class="mt-4 space-y-4 text-xs text-stone-800 leading-relaxed font-light">
+                  <div class="${isSingleCoverPage ? 'mt-3 space-y-2.5' : 'mt-4 space-y-4'} text-xs text-stone-800 font-light">
                     ${pageItems.map(item => `
-                      <div class="space-y-1.5">
-                        <h3 class="font-bold text-stone-950 text-xs border-b border-stone-200 pb-1 font-display flex items-center justify-between">
+                      <div class="${isSingleCoverPage ? 'space-y-1' : 'space-y-1.5'}">
+                        <h3 class="font-bold text-stone-950 ${isSingleCoverPage ? 'text-[11px]' : 'text-xs'} border-b border-stone-200 pb-0.5 font-display flex items-center justify-between">
                           <span>${item.title}</span>
-                          ${item.targetChars ? `<span class="text-[10px] font-mono text-stone-500 font-normal">[공백 포함 ${(item.content || '').length}자 / 목표 ${item.targetChars}자]</span>` : ''}
+                          ${item.targetChars ? `<span class="text-[9.5px] font-mono text-stone-500 font-normal">[공백 포함 ${(item.content || '').length}자 / 목표 ${item.targetChars}자]</span>` : ''}
                         </h3>
-                        <p class="text-stone-700 text-[11px] whitespace-pre-line leading-relaxed">
+                        <p class="text-stone-700 ${isSingleCoverPage ? 'text-[10px] leading-[1.52]' : 'text-[11px] leading-relaxed'} whitespace-pre-line">
                           ${item.content}
                         </p>
                       </div>
@@ -6867,7 +6900,6 @@
       sketchup: { short: '🧊 스케치업', label: '🧊 스케치업', activeCls: 'bg-indigo-600 text-white border-indigo-400', badgeCls: 'bg-indigo-600/92 text-white border-indigo-300/50' }
     };
 
-    // ⭐️ [같은 시점(sceneId)에 속한 AI · D5 · 스케치업 단계 목록 추출] ⭐️
     function getSceneStages(mediaList, sceneId) {
       if (!sceneId) return [];
       const order = ['ai', 'd5', 'sketchup'];
@@ -6967,7 +6999,6 @@
       const stageMap = {};
       stages.forEach(s => { stageMap[s.group] = s.item; });
 
-      // 사용 가능한 비교 조합 생성 (AI↔D5, AI↔스케치업, D5↔스케치업)
       const pairs = [];
       if (stageMap.ai && stageMap.d5) pairs.push({ l: 'ai', r: 'd5', label: 'AI ↔ D5' });
       if (stageMap.ai && stageMap.sketchup) pairs.push({ l: 'ai', r: 'sketchup', label: 'AI ↔ 스케치업' });
@@ -6975,7 +7006,6 @@
 
       let activePair = pairs.find(pr => pr.l === compareLeftStage && pr.r === compareRightStage);
       if (!activePair) {
-        // 기본 추천 조합: AI↔스케치업(드라마틱한 대비) 우선, 없으면 첫 번째 조합
         activePair = pairs.find(pr => pr.l === 'ai' && pr.r === 'sketchup') || pairs[0];
         compareLeftStage = activePair.l;
         compareRightStage = activePair.r;
@@ -7488,7 +7518,6 @@
           return;
         }
         if (!currentItem || currentItem.mediaType !== '3d' || currentItem.renderGroup !== type) {
-          // ⭐️ 현재 보고 있는 같은 시점(sceneId)에 해당 단계가 있으면 같은 앵글로 바로 점프!
           if (currentItem && currentItem.mediaType === '3d' && currentItem.sceneId) {
             const sameSceneIdx = mediaList.findIndex(m => m.mediaType === '3d' && m.sceneId === currentItem.sceneId && m.renderGroup === type);
             if (sameSceneIdx !== -1) {
@@ -11353,7 +11382,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
     // ========================================================
     // ⭐️ [보안 관리자 인증 & 본인 전용 편집 모드 시스템] ⭐️
     // ========================================================
-    const ADMIN_SECRET_PIN = "1234"; // 기본 관리자 비밀번호 (학생 배포용 표준 기본값)
+    const ADMIN_SECRET_PIN = "2017"; // 관리자 비밀번호 (이력서 열람 비밀번호와 동일)
 
     let isEditorMode = false;
     let isAdminAuthorized = false;
@@ -11362,8 +11391,8 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       const params = new URLSearchParams(window.location.search);
       const adminParam = params.get('admin') || params.get('edit') || params.get('key');
 
-      // 1. 비밀 URL 접속 확인 (예: ?admin=1234 또는 ?admin=kd1234)
-      if (adminParam === ADMIN_SECRET_PIN || adminParam === 'kd1234' || adminParam === 'master') {
+      // 1. 비밀 URL 접속 확인 (예: ?admin=2017)
+      if (adminParam === ADMIN_SECRET_PIN) {
         localStorage.setItem('kd_admin_auth', 'true');
         localStorage.setItem('kd_portfolio_mode', 'edit');
         // 주소창에서 파라미터 흔적을 지워 다른 사람에게 노출 방지
@@ -11396,7 +11425,7 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
       const entered = prompt("🔑 [KD 포트폴리오 관리자 인증]\n본인(작성자) 전용 비밀번호를 입력하세요:");
       if (entered === null) return;
 
-      if (entered.trim() === ADMIN_SECRET_PIN || entered.trim() === "kd1234") {
+      if (entered.trim() === ADMIN_SECRET_PIN) {
         localStorage.setItem('kd_admin_auth', 'true');
         localStorage.setItem('kd_portfolio_mode', 'edit');
         isAdminAuthorized = true;
@@ -11530,8 +11559,6 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
           if (bodyClone) bodyClone.classList.remove('is-editor-mode', 'is-admin-authorized');
           const toggleBtn = clone.querySelector('#portfolio-mode-toggle-btn');
           if (toggleBtn) toggleBtn.removeAttribute('style');
-          const bgmPlayer = clone.querySelector('#bgm-floating-player');
-          if (bgmPlayer) bgmPlayer.classList.remove('is-playing');
           const exportModal = clone.querySelector('#export-success-modal');
           if (exportModal) exportModal.classList.add('hidden');
           html = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -11789,6 +11816,87 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
         }
       });
     })();
+
+    // 👁️ [관리자 전용 방문자 카운터 (Today / Total · KST 기준 · 일반 방문자 100% 은폐)] 👁️
+    (function initVisitorCounter() {
+      const NAMESPACE = 'yisme2323-por-v1';
+      const API_BASE = 'https://abacus.jasoncameron.dev';
+      const STORAGE_KEY = 'por_visit_kst_date_v1';
+
+      function getKstDateKey() {
+        const now = new Date();
+        const kst = new Date(now.getTime() + (9 * 60 * 60 * 1000));
+        const y = kst.getUTCFullYear();
+        const m = String(kst.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(kst.getUTCDate()).padStart(2, '0');
+        return `day-${y}-${m}-${d}`;
+      }
+
+      async function fetchCount(action, key) {
+        try {
+          const res = await fetch(`${API_BASE}/${action}/${NAMESPACE}/${key}`, { cache: 'no-store' });
+          if (res.status === 404) return 0;
+          if (!res.ok) return null;
+          const data = await res.json();
+          return typeof data.value === 'number' ? data.value : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function renderVisitorBadge(todayVal, totalVal) {
+        const tStr = todayVal === null ? '-' : todayVal.toLocaleString();
+        const aStr = totalVal === null ? '-' : totalVal.toLocaleString();
+        const todayEl = document.getElementById('admin-visitor-today');
+        const totalEl = document.getElementById('admin-visitor-total');
+        if (todayEl) todayEl.textContent = tStr;
+        if (totalEl) totalEl.textContent = aStr;
+      }
+
+      window.refreshVisitorCounter = async function(showToast) {
+        const todayKey = getKstDateKey();
+        const [todayVal, totalVal] = await Promise.all([
+          fetchCount('get', todayKey),
+          fetchCount('get', 'total')
+        ]);
+        renderVisitorBadge(todayVal, totalVal);
+        if (showToast && typeof showUploadToast === 'function') {
+          const tStr = todayVal === null ? '-' : todayVal.toLocaleString();
+          const aStr = totalVal === null ? '-' : totalVal.toLocaleString();
+          showUploadToast(`방문자 현황 갱신 — 오늘 ${tStr}명 · 누적 ${aStr}명`);
+        }
+      };
+
+      async function trackAndLoad() {
+        const todayKey = getKstDateKey();
+        const isLocal = location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        const isAdminParam = new URLSearchParams(location.search).has('admin');
+        let alreadyCounted = false;
+        try {
+          alreadyCounted = localStorage.getItem(STORAGE_KEY) === todayKey;
+        } catch (_) {}
+
+        const shouldHit = !isLocal && !isAdminParam && !alreadyCounted;
+        const action = shouldHit ? 'hit' : 'get';
+
+        const [todayVal, totalVal] = await Promise.all([
+          fetchCount(action, todayKey),
+          fetchCount(action, 'total')
+        ]);
+
+        if (shouldHit && todayVal !== null) {
+          try { localStorage.setItem(STORAGE_KEY, todayKey); } catch (_) {}
+        }
+        renderVisitorBadge(todayVal, totalVal);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', trackAndLoad);
+      } else {
+        trackAndLoad();
+      }
+    })();
+  
 
     // 🎵 [포트폴리오 저작권 무료 여성 보컬 재즈 라운지 BGM 플레이어 엔진] 🎵
     // Pixabay Content License (웹사이트·포트폴리오 무료 사용 허용)
@@ -12063,6 +12171,97 @@ ${sourceText || '(초안 없음. 해당 항목에 어울리는 최상의 실무 
         <span id="editorial-lightbox-title" class="text-xs sm:text-sm font-medium text-stone-100 tracking-wide"></span>
         <span id="editorial-lightbox-seq" class="text-[11px] font-mono text-stone-400"></span>
         <span class="hidden sm:inline text-[11px] font-mono text-stone-400/80">· 이미지 또는 배경 클릭 시 돌아가기</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⭐️ [플로팅 관리자 바: 인증된 본인에게만 표시됨 (일반 방문자에게는 100% 숨김)] ⭐️ -->
+  <div id="portfolio-mode-toggle-btn" class="mode-floating-btn flex items-center gap-1 shadow-2xl">
+    <button
+      type="button"
+      onclick="refreshVisitorCounter(true)"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-l-full bg-amber-950/95 hover:bg-amber-900 text-amber-200 font-mono text-xs font-semibold border-t border-b border-l border-amber-700/80 shadow-sm cursor-pointer transition-all"
+      title="관리자 전용 방문자 통계 (한국시간 기준 · 클릭 시 새로고침)"
+    >
+      <span>👁</span>
+      <span>Today <strong id="admin-visitor-today" class="text-white">-</strong></span>
+      <span class="hidden sm:inline opacity-40">/</span>
+      <span class="hidden sm:inline">Total <strong id="admin-visitor-total" class="text-white">-</strong></span>
+    </button>
+    <button 
+      type="button" 
+      onclick="exportCurrentWebsiteHTML()" 
+      class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold border-t border-b border-emerald-400 shadow-sm cursor-pointer transition-all"
+      title="현재 수정한 모든 내용이 영구 반영된 index.html 파일을 다운로드합니다"
+    >
+      <span>💾</span>
+      <span>수정본 저장</span>
+    </button>
+    <button 
+      type="button" 
+      onclick="togglePortfolioMode()" 
+      class="flex items-center gap-1.5 px-3 py-1.5 bg-stone-900/95 text-white hover:bg-stone-800 font-mono text-xs font-semibold border-t border-b border-stone-700 shadow-sm cursor-pointer transition-all"
+      title="감상 모드와 편집 모드를 전환합니다"
+    >
+      <span id="mode-toggle-icon">✏️</span>
+      <span id="mode-toggle-text">편집 모드</span>
+      <span id="mode-toggle-subtext" class="text-[10px] opacity-70 hidden sm:inline">[감상 전환]</span>
+    </button>
+    <button 
+      type="button" 
+      onclick="logoutAdmin()" 
+      class="px-2.5 py-1.5 rounded-r-full bg-stone-800 hover:bg-rose-600 text-stone-300 hover:text-white font-mono text-[11px] font-bold border-t border-b border-r border-stone-600 shadow-sm cursor-pointer transition-all"
+      title="관리자 모드를 완전히 종료하고 방문자 모드로 잠급니다"
+    >
+      <span>🔒 잠금</span>
+    </button>
+  </div>
+
+  <!-- ⭐️ [수정본 영구 저장 완료 안내 모달] ⭐️ -->
+  <div id="export-success-modal" class="fixed inset-0 z-[99999] bg-stone-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white border-2 border-stone-900 max-w-lg w-full p-6 sm:p-8 space-y-6 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-2xl shrink-0">
+          🎉
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-lg sm:text-xl font-bold text-stone-950">
+            수정본이 <code class="text-emerald-700 font-mono">index.html</code> 파일로 다운로드되었습니다!
+          </h3>
+          <p class="text-xs text-stone-500 font-mono">
+            내가 수정한 이력서, 자기소개서, 대문 문구, 프로젝트 도면 설정이 100% 영구 반영되었습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-stone-50 border border-stone-200 p-4 rounded space-y-2.5 text-xs text-stone-700 font-sans leading-relaxed">
+        <div class="font-bold text-stone-900 flex items-center gap-1.5">
+          <span>👉 [면접관에게 보이게 하는 마지막 10초]:</span>
+        </div>
+        <ol class="list-decimal pl-4 space-y-1.5">
+          <li>컴퓨터의 <strong>'다운로드'</strong> 폴더에서 방금 저장된 <code class="bg-stone-200 px-1 py-0.5 font-mono text-stone-900">index.html</code> 파일을 확인합니다.</li>
+          <li>아래 <strong>[GitHub 업로드 페이지 열기]</strong> 버튼을 누릅니다.</li>
+          <li>다운로드된 파일을 깃허브 브라우저 화면 안으로 <strong>끌어다 놓고(드래그)</strong> 맨 아래 <strong>[Commit changes]</strong>를 누르면 끝납니다!</li>
+        </ol>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-2.5 pt-2 border-t border-stone-200">
+        <button 
+          type="button" 
+          onclick="closeExportSuccessModal()" 
+          class="w-full sm:w-auto px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          닫기
+        </button>
+        <a 
+          href="https://github.com" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto px-5 py-2.5 bg-stone-950 hover:bg-stone-800 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-colors"
+        >
+          <span>🚀 내 GitHub 저장소 열기</span>
+          <span>↗</span>
+        </a>
       </div>
     </div>
   </div>
